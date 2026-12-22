@@ -6,7 +6,7 @@ import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 
 export const metadata: Metadata = {
-  title: "Solutions — Radarflow",
+  title: "Solutions",
   description:
     "Managed email outreach for commercial cleaning, IT services, staffing, marketing agencies and manufacturing, with a sample email for each.",
 };

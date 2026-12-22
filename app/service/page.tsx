@@ -7,7 +7,7 @@ import styles from "../pages.module.css";
 import { trial } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Service — Radarflow",
+  title: "Service",
   description:
     "What Radarflow handles in a B2B email campaign: learning your business, finding the buyer, writing, following up, and answering replies.",
 };

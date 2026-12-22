@@ -7,7 +7,7 @@ import styles from "../pages.module.css";
 import { trial } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Resources — Radarflow",
+  title: "Resources",
   description: `How to pick ${trial.leads} past leads worth following up with, what reply rate to expect, and answers to common questions.`,
 };
 

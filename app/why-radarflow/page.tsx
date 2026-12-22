@@ -5,7 +5,7 @@ import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 
 export const metadata: Metadata = {
-  title: "Why Radarflow — Radarflow",
+  title: { absolute: "Why Radarflow" },
   description:
     "Compare Radarflow with doing outreach yourself or running email software, and see what we will and won’t do.",
 };

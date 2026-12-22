@@ -6,7 +6,7 @@ import { RequestButton } from "../request-button";
 import { faq, pricingAnswer } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Pricing — Radarflow",
+  title: "Pricing",
   description: pricingAnswer,
 };
 
