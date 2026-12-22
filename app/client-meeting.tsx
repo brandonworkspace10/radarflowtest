@@ -4,8 +4,6 @@ import {
   CalendarDays,
   MailCheck,
   MessageSquareReply,
-  Pause,
-  Play,
   Send,
 } from "lucide-react";
 import Image from "next/image";
@@ -31,60 +29,47 @@ const activities = [
 export function ClientMeeting() {
   const video = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
-  const [enabled, setEnabled] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const [step, setStep] = useState(0);
   const activity = activities[step];
+  const playing = visible && !reduced;
 
   useEffect(() => {
     const clip = video.current;
     if (!clip) {
       return;
     }
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setEnabled(!motion.matches);
-    updateMotion();
-    motion.addEventListener("change", updateMotion);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.intersectionRatio >= 0.15);
-      },
-      { threshold: 0.15 }
-    );
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReduced(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+    });
     observer.observe(clip);
     return () => {
-      motion.removeEventListener("change", updateMotion);
+      preference.removeEventListener("change", updatePreference);
       observer.disconnect();
     };
   }, []);
 
+  // Loop whenever the scene is on screen; rest while it isn't.
   useEffect(() => {
     const clip = video.current;
-    if (!(visible && enabled && clip)) {
+    if (!(playing && clip)) {
       return;
     }
-    let active = true;
     clip.play().catch(() => {
-      // Ignore a stale rejection after leaving the section or pausing.
-      if (active) {
-        setEnabled(false);
-      }
+      // The poster shows the same scene when a browser blocks playback.
     });
-    return () => {
-      active = false;
-      clip.pause();
-    };
-  }, [visible, enabled]);
-
-  useEffect(() => {
-    if (!(playing && visible && enabled)) {
-      return;
-    }
     const cycle = window.setInterval(() => {
       setStep((current) => (current + 1) % activities.length);
     }, 3400);
-    return () => window.clearInterval(cycle);
-  }, [playing, visible, enabled]);
+    return () => {
+      clip.pause();
+      window.clearInterval(cycle);
+    };
+  }, [playing]);
 
   return (
     <figure
@@ -93,34 +78,22 @@ export function ClientMeeting() {
     >
       <video
         aria-label="Business owner meeting a client"
+        height={1208}
         loop
         muted
-        onPause={() => setPlaying(false)}
-        onPlaying={() => setPlaying(true)}
         playsInline
-        poster="/radarflow-client-meeting-poster.jpg"
-        preload="none"
+        poster="/radarflow-meeting.webp"
+        preload="metadata"
         ref={video}
+        width={1200}
       >
-        <source src="/radarflow-client-meeting.webm" type="video/webm" />
-        <source src="/radarflow-client-meeting-opt.mp4" type="video/mp4" />
+        <source src="/radarflow-meeting.webm" type="video/webm" />
+        <source src="/radarflow-meeting.mp4" type="video/mp4" />
       </video>
       <div className={styles.meetingLabel}>
         <CalendarDays aria-hidden size={17} />
         Client meeting
       </div>
-      <button
-        aria-label={enabled ? "Pause meeting example" : "Play meeting example"}
-        className={styles.playback}
-        onClick={() => setEnabled(!enabled)}
-        type="button"
-      >
-        {enabled ? (
-          <Pause aria-hidden size={15} />
-        ) : (
-          <Play aria-hidden size={15} />
-        )}
-      </button>
       <figcaption className={styles.notice}>
         <div className={styles.noticeHeader}>
           <Image alt="" height={17} src={radar} width={17} />{" "}
