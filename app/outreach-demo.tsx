@@ -267,27 +267,29 @@ export function OutreachDemo() {
     >
       <div className={styles.workspace}>
         <div className={styles.office}>
-          <Image
-            alt=""
-            className={styles.still}
-            onLoad={() => setReady(true)}
-            preload
-            src={employee}
-            unoptimized
-          />
-          <OfficeMotion playing={playing} standby={sipping} />
-          <svg
-            aria-hidden="true"
-            className={styles.display}
-            fill="none"
-            viewBox="0 120 640 720"
-          >
-            <AgentScreen step={current.id} />
-          </svg>
-          {/* Buffer while the email is being sent; play once during follow-up. */}
-          {(current.id === "email" || sipping) && !reduced && (
-            <OfficeMotion coffee playing={playing} standby={!sipping} />
-          )}
+          <div className={styles.art}>
+            <Image
+              alt=""
+              className={styles.still}
+              onLoad={() => setReady(true)}
+              preload
+              src={employee}
+              unoptimized
+            />
+            <OfficeMotion playing={playing} standby={sipping} />
+            <svg
+              aria-hidden="true"
+              className={styles.display}
+              fill="none"
+              viewBox="0 120 640 720"
+            >
+              <AgentScreen step={current.id} />
+            </svg>
+            {/* Buffer while the email is being sent; play once during follow-up. */}
+            {(current.id === "email" || sipping) && !reduced && (
+              <OfficeMotion coffee playing={playing} standby={!sipping} />
+            )}
+          </div>
           <div className={styles.badge}>Your AI employee</div>
         </div>
       </div>

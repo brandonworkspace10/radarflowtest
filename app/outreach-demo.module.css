@@ -1,7 +1,6 @@
 .demo {
   width: min(100%, 664px);
   place-self: center;
-  container-type: inline-size;
   text-align: center;
 }
 
@@ -15,6 +14,14 @@
   position: relative;
   width: clamp(62%, 300px, 85%);
   aspect-ratio: 640 / 720;
+}
+
+/* The artwork has a white ground, so blend it into the page's color. Nothing
+   between here and the page may isolate it (no container-type or z-index). */
+.art {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
 }
 
 .still,
@@ -74,7 +81,7 @@
     0 8px 20px #142e6214;
   font-weight: 650;
   color: var(--deep-blue);
-  font-size: clamp(11px, 2.35cqw, 15px);
+  font-size: clamp(11px, 0.95vw, 15px);
   letter-spacing: -0.02em;
   line-height: 1.4;
   white-space: nowrap;

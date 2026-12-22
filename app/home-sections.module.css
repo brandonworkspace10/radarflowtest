@@ -103,7 +103,6 @@
 /* The meeting and activity card share a coordinate system as the column shrinks. */
 .scene {
   position: relative;
-  container-type: inline-size;
   width: min(100%, 548px);
   margin-inline: auto;
   padding-block: min(2%, 11px) min(10%, 55px);
@@ -111,6 +110,7 @@
 
 .scene video {
   display: block;
+  mix-blend-mode: multiply;
   width: 80%;
   aspect-ratio: 1;
   margin-inline: auto;
@@ -136,7 +136,7 @@
   gap: 8px;
   padding: 0.75em 1.15em;
   color: var(--text-accent);
-  font-size: clamp(12px, 3cqw, 15px);
+  font-size: clamp(12px, 1.14vw, 15px);
   font-weight: 650;
   letter-spacing: -0.02em;
   border-radius: 100px;
@@ -146,13 +146,13 @@
   right: 3%;
   bottom: 2%;
   width: min(calc(100% - 72px), clamp(222px, 58%, 295px));
-  padding: clamp(14px, 3.7cqw, 20px);
-  border-radius: clamp(16px, 4.5cqw, 24px);
+  padding: clamp(14px, 1.41vw, 20px);
+  border-radius: clamp(16px, 1.71vw, 24px);
 }
 
 .noticeHeader {
   gap: 6px;
-  font-size: clamp(12px, 2.7cqw, 14px);
+  font-size: clamp(12px, 1.03vw, 14px);
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -165,8 +165,8 @@
 }
 
 .activity {
-  margin-block: 3cqw;
-  gap: clamp(8px, 2.4cqw, 12px);
+  margin-block: clamp(10px, 1.1vw, 16px);
+  gap: clamp(8px, 0.91vw, 12px);
   line-height: 1.35;
 }
 
@@ -187,12 +187,12 @@
 .activity strong {
   display: block;
   font-weight: 650;
-  font-size: clamp(13px, 3.45cqw, 18px);
+  font-size: clamp(13px, 1.31vw, 18px);
   letter-spacing: -0.035em;
 }
 
 .activity span {
-  font-size: clamp(12px, 2.7cqw, 14px);
+  font-size: clamp(12px, 1.03vw, 14px);
   color: var(--muted-ink);
 }
 
@@ -637,23 +637,9 @@
   }
 }
 
-@keyframes stage {
-  from {
-    translate: 0 26px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .activity {
     animation: settle 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  @supports (animation-timeline: view()) {
-    .scene {
-      animation: stage auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
   }
 }
 

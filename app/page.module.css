@@ -138,18 +138,25 @@
   padding-block: 48px 36px;
 }
 
-/* One gradient runs behind the hero and the section after it, strongest where
-   they meet: the page's blue on the left, the oak of the desk on the right. */
+/* The hero and the section after it share one slow wash, from the page's blue
+   to the oak of the desk. Nothing peaks where they meet, so no seam shows. */
 .opening {
-  background:
-    radial-gradient(ellipse 62% 21% at 4% 51%, #bfd5ff, transparent),
-    radial-gradient(ellipse 66% 19% at 100% 54%, #f3dcbf, transparent),
-    radial-gradient(ellipse 40% 12% at 52% 53%, #e9e4f1, transparent);
+  background: linear-gradient(
+    168deg,
+    #d9e6ff 0%,
+    #e6eeff 24%,
+    #f1f3fb 48%,
+    #f8f1ea 74%,
+    #f4e6d4 100%
+  );
 }
 
-/* The artwork has a white ground, so let the gradient show through it. */
-.opening figure {
-  mix-blend-mode: multiply;
+.opening .hero {
+  min-height: min(100svh - var(--header-height), 740px);
+}
+
+.opening .hero + section {
+  padding-top: clamp(16px, 3vw, 44px);
 }
 
 .copy {
@@ -650,5 +657,11 @@
   .cta {
     padding: 14px 22px 14px 25px;
     font-size: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .opening .hero {
+    min-height: auto;
   }
 }
