@@ -82,13 +82,13 @@ export function ClientMeeting() {
         loop
         muted
         playsInline
-        poster="/radarflow-meeting.webp"
+        poster="/radarflow-meeting-loop.webp"
         preload="metadata"
         ref={video}
         width={1200}
       >
-        <source src="/radarflow-meeting.webm" type="video/webm" />
-        <source src="/radarflow-meeting.mp4" type="video/mp4" />
+        <source src="/radarflow-meeting-loop.webm" type="video/webm" />
+        <source src="/radarflow-meeting-loop.mp4" type="video/mp4" />
       </video>
       <div className={styles.meetingLabel}>
         <CalendarDays aria-hidden size={17} />
