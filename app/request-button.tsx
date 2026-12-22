@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { DemoForm } from "./demo-form";
 import styles from "./page.module.css";
-import { bookingUrl } from "./site-data";
+import { bookingUrl, trial } from "./site-data";
 
 export function RequestButton({ quote = false }: { quote?: boolean }) {
   const label = quote ? "Request a custom quote" : "Book a demo";
@@ -30,7 +30,7 @@ export function RequestButton({ quote = false }: { quote?: boolean }) {
               </>
             ) : (
               <>
-                Don’t Wait for Revenue, <em>Engineer It</em>
+                See who we’d email <em>for you</em>
               </>
             )}
           </p>
@@ -42,7 +42,8 @@ export function RequestButton({ quote = false }: { quote?: boolean }) {
           {!quote && (
             <div className={styles.demoBadges}>
               <span>
-                <CalendarDays aria-hidden size={14} /> 7-day free trial
+                <CalendarDays aria-hidden size={14} /> {trial.days}-day free
+                trial
               </span>
               <span>
                 <Lock aria-hidden size={13} /> No credit card

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { HomeFooter, PricingSection, pricingAnswer } from "../home-sections";
+import { HomeFooter, PricingSection } from "../home-sections";
 import styles from "../page.module.css";
 import { RequestButton } from "../request-button";
-import { serviceMenu } from "../site-data";
+import { pricingAnswer, serviceMenu } from "../site-data";
 import { SiteHeader } from "../site-header";
 
 export const metadata: Metadata = {

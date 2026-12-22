@@ -24,12 +24,8 @@ const mailConfig = z.object({
   to: z.email(),
 });
 
-export async function submitDemo(formData: FormData) {
-  const request = requestSchema.safeParse(Object.fromEntries(formData));
-  if (!request.success) {
-    return "invalid";
-  }
-
+/** Emails a request to the team. Visitors never see provider details. */
+async function sendRequest(subject: string, replyTo: string, lines: string[]) {
   // Never send visitor details to a placeholder address or a client-supplied inbox.
   const config = mailConfig.safeParse({
     apiKey: process.env.RESEND_API_KEY,
@@ -40,8 +36,6 @@ export async function submitDemo(formData: FormData) {
     return "unavailable";
   }
 
-  const { intent, audience, volume, name, email, company, availability } =
-    request.data;
   const { apiKey, from, to } = config.data;
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -54,21 +48,9 @@ export async function submitDemo(formData: FormData) {
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: email,
-        subject: `New Radarflow ${intent} request`,
-        text: [
-          intent === "quote" ? "Custom quote request" : "Demo request",
-          "",
-          `Name: ${name}`,
-          `Work email: ${email}`,
-          `Company: ${company}`,
-          ...(intent === "demo"
-            ? [`Availability: ${availability || "Please suggest a few times."}`]
-            : []),
-          "",
-          `Audience: ${audience}`,
-          `Monthly outreach emails: ${volume}`,
-        ].join("\n"),
+        reply_to: replyTo,
+        subject,
+        text: lines.join("\n"),
       }),
     });
     if (response.ok && (await response.json()).id) {
@@ -78,4 +60,41 @@ export async function submitDemo(formData: FormData) {
     // Keep provider details and the visitor's personal information off the client.
   }
   return "failed";
+}
+
+export async function submitDemo(formData: FormData) {
+  const request = requestSchema.safeParse(Object.fromEntries(formData));
+  if (!request.success) {
+    return "invalid";
+  }
+
+  const { intent, audience, volume, name, email, company, availability } =
+    request.data;
+  return await sendRequest(`New Radarflow ${intent} request`, email, [
+    intent === "quote" ? "Custom quote request" : "Demo request",
+    "",
+    `Name: ${name}`,
+    `Work email: ${email}`,
+    `Company: ${company}`,
+    ...(intent === "demo"
+      ? [`Availability: ${availability || "Please suggest a few times."}`]
+      : []),
+    "",
+    `Audience: ${audience}`,
+    `Monthly outreach emails: ${volume}`,
+  ]);
+}
+
+export async function submitTrial(_previous: unknown, formData: FormData) {
+  const entry = formData.get("email");
+  const email = typeof entry === "string" ? entry.trim() : "";
+  if (!z.email().max(254).safeParse(email).success) {
+    return { email, result: "invalid" };
+  }
+  const result = await sendRequest("New Radarflow free trial request", email, [
+    "Free trial request",
+    "",
+    `Work email: ${email}`,
+  ]);
+  return { email, result };
 }

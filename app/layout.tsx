@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Radarflow — Your AI employee for B2B outreach",
   description:
-    "Radarflow manages B2B email outreach to new buyers or leads you already have. Request a free 7-day lead revival trial with your existing list.",
+    "Radarflow finds buyers, writes and sends the emails, follows up, and answers routine questions. Try it free on 50 of your past leads.",
 };
 
 export default function RootLayout({

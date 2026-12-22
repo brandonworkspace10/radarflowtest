@@ -4,99 +4,52 @@ import { Check } from "lucide-react";
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
-
-const plans = [
-  {
-    id: "starter",
-    name: "Starter",
-    price: "$299",
-    trial: true,
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    price: "$699",
-    trial: false,
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    price: "$1,499",
-    trial: false,
-  },
-] as const;
+import { formatNumber, peopleReached, plans, trial } from "./site-data";
 
 type PlanId = (typeof plans)[number]["id"];
 type Cell = string | true | null;
 
-const groups: readonly {
-  name: string;
-  rows: readonly { label: string; values: readonly [Cell, Cell, Cell] }[];
-}[] = [
+interface Row {
+  label: string;
+  values: readonly Cell[];
+}
+
+const everyPlan = plans.map(() => true as const);
+
+const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
-    name: "Monthly volume",
+    name: "Reach",
     rows: [
       {
-        label: "Emails sent / month",
-        values: ["1,000", "2,500", "5,000"],
+        label: "People reached a month",
+        values: plans.map(({ emails }) => `About ${peopleReached(emails)}`),
       },
       {
-        label: "Follow-up steps",
-        values: ["Unlimited", "Unlimited", "Unlimited"],
+        label: "Emails sent a month",
+        values: plans.map(({ emails }) => formatNumber(emails)),
       },
       {
-        label: "Follow-ups count toward the limit",
-        values: [true, true, true],
+        label: "Follow-ups per person",
+        values: plans.map(() => "No set limit"),
       },
     ],
   },
   {
-    name: "Lead sourcing",
+    name: "Who we write to",
     rows: [
+      { label: "Your past leads", values: everyPlan },
       {
-        label: "Use your existing list",
-        values: [true, true, true],
-      },
-      {
-        label: "Find new buyers",
-        values: [true, true, true],
+        label: "New buyers we find for you",
+        values: plans.map(({ newBuyers }) => newBuyers || null),
       },
     ],
   },
   {
-    name: "Managed outreach",
+    name: "What we handle",
     rows: [
-      { label: "Learn your business", values: [true, true, true] },
-      { label: "Write and send emails", values: [true, true, true] },
-      { label: "Handle routine replies", values: [true, true, true] },
-    ],
-  },
-  {
-    name: "Free trial",
-    rows: [
-      {
-        label: "7-day free trial",
-        values: ["70 emails, up to 10 a day", null, null],
-      },
-      {
-        label: "Trial lead list",
-        values: ["Your existing list", null, null],
-      },
-      {
-        label: "Trial follow-ups",
-        values: ["Up to 2 per contact", null, null],
-      },
-      {
-        label: "Credit card",
-        values: ["Not required", null, null],
-      },
-    ],
-  },
-  {
-    name: "Support",
-    rows: [
-      { label: "Onboarding", values: [null, null, null] },
-      { label: "Support", values: [null, null, null] },
+      { label: "Learning your business", values: everyPlan },
+      { label: "Writing and sending emails", values: everyPlan },
+      { label: "Answering routine questions", values: everyPlan },
     ],
   },
 ];
@@ -107,6 +60,16 @@ function PlanValue({ value }: { value: Cell }) {
       <>
         <Check aria-hidden className={styles.priceCheck} size={20} />
         <span className={styles.srOnly}>Included</span>
+      </>
+    );
+  }
+  if (value === null) {
+    return (
+      <>
+        <span aria-hidden className={styles.priceNone}>
+          –
+        </span>
+        <span className={styles.srOnly}>Not included</span>
       </>
     );
   }
@@ -147,7 +110,7 @@ export function PricingBoard({
               type="button"
             >
               <span>{plan.name}</span>
-              <strong>{plan.price}</strong>
+              <strong>${formatNumber(plan.price)}</strong>
               <small>/mo</small>
             </button>
           ))}
@@ -180,20 +143,25 @@ export function PricingBoard({
                   scope="col"
                 >
                   <span className={styles.planFlagSlot}>
-                    {plan.trial && (
-                      <span className={styles.planFlag}>7-day free trial</span>
+                    {plan.id === "starter" && (
+                      <span className={styles.planFlag}>
+                        {trial.days}-day free trial
+                      </span>
+                    )}
+                    {plan.id === "growth" && (
+                      <span className={styles.planFlag}>Adds new buyers</span>
                     )}
                   </span>
                   <h3 className={styles.planName} id={`tier-${plan.name}`}>
                     {plan.name}
                   </h3>
                   <span className={styles.planPrice}>
-                    {plan.price}
+                    ${formatNumber(plan.price)}
                     <small>/month</small>
                   </span>
                   <span className={styles.planBill}>Billed monthly</span>
                   <span className={styles.priceCta}>
-                    {plan.trial ? (
+                    {plan.id === "starter" ? (
                       <TrialLink />
                     ) : (
                       <DemoCta action={demoAction} />
@@ -241,8 +209,10 @@ export function PricingBoard({
         </div>
       </article>
       <p className={styles.priceFoot}>
-        Follow-ups count toward each plan’s email limit. The trial uses your
-        existing list only, and its 7 days start when the campaign launches.
+        People reached assumes 3 emails each. Follow-ups count toward each
+        plan’s email limit. The free trial covers up to {trial.leads} of your
+        past leads, with up to {trial.emailsPerLead} emails each over{" "}
+        {trial.days} days. No credit card.
       </p>
     </div>
   );

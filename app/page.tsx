@@ -2,7 +2,7 @@ import { HomeFooter, Offers, ServiceStory } from "./home-sections";
 import { OutreachDemo } from "./outreach-demo";
 import styles from "./page.module.css";
 import { RequestButton } from "./request-button";
-import { faq, serviceMenu, trialLink } from "./site-data";
+import { contact, faq, serviceMenu } from "./site-data";
 import { SiteHeader } from "./site-header";
 import { TrialSignup } from "./trial-signup";
 
@@ -22,7 +22,7 @@ export default function Page() {
               reconnects with leads you already have. We write and send the
               emails, follow up, and answer routine questions.
             </p>
-            <TrialSignup trialLink={trialLink} />
+            <TrialSignup contactEmail={contact} />
           </div>
           <OutreachDemo />
         </section>

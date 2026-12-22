@@ -300,6 +300,10 @@
   white-space: nowrap;
 }
 
+.signupHelp:empty {
+  display: none;
+}
+
 .signupHelp {
   margin-top: 8px;
   font-size: 14px;

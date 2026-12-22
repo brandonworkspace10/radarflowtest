@@ -1,17 +1,54 @@
-export const contact =
-  process.env.RADARFLOW_CONTACT_EMAIL || "hello@radarflow.com";
+export const contact = process.env.RADARFLOW_CONTACT_EMAIL;
 export const bookingUrl = process.env.RADARFLOW_BOOKING_URL;
 
-const trialRequest = `Hi Radarflow,
+/* The offer. Every page reads these, so change terms and prices here only. */
+export const trial = { days: 14, leads: 50, emailsPerLead: 3 } as const;
 
-I'd like to try the free 7-day lead revival campaign for my existing leads. Please contact me to arrange onboarding.
+export const plans = [
+  {
+    id: "starter",
+    name: "Starter",
+    price: 299,
+    emails: 1000,
+    newBuyers: false,
+    summary: "Win back leads that went quiet",
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    price: 699,
+    emails: 2500,
+    newBuyers: true,
+    summary: "Past leads, plus new buyers we find for you",
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: 1299,
+    emails: 5000,
+    newBuyers: true,
+    summary: "Everything in Growth, with twice the reach",
+  },
+] as const;
 
-Company name: `;
+const formatter = new Intl.NumberFormat("en-US");
+export const formatNumber = (value: number) => formatter.format(value);
 
-export const trialLink = `mailto:${contact}?subject=Free%207-day%20lead%20revival%20trial&body=${encodeURIComponent(trialRequest)}`;
+/** People reached when everyone gets a first email and two follow-ups. */
+export const peopleReached = (emails: number) =>
+  formatNumber(Math.floor(emails / 3 / 10) * 10);
+
+export const pricingAnswer = `${plans
+  .map(
+    ({ name, price, emails }) =>
+      `${name} is $${formatNumber(price)} a month for up to ${formatNumber(emails)} emails`
+  )
+  .join(
+    ". "
+  )}. Follow-ups count toward those limits. Growth and Pro include finding new buyers. Enterprise pricing depends on your monthly volume.`;
 
 export const leadSources =
-  "For the free trial, we review your existing list with you during onboarding. On paid plans, we can use your list, find new leads, or combine both.";
+  "The free trial and Starter use your existing leads. On Growth and Pro we can also find new buyers for you, or combine both.";
 
 export const stopRules =
   "We exclude anyone who previously opted out. On every plan, automated follow-ups stop when a contact replies or opts out.";
@@ -35,24 +72,21 @@ export const serviceMenu = [
 ] as { title: string; href: string; items: string[][] }[];
 
 export const faq = [
-  ["Do I need a lead list?", leadSources],
   [
     "How does the free trial work?",
-    "Request the trial by email with your company name. We’ll arrange onboarding with you. Your 7 days start when the campaign launches. You get 70 credits in total, with a limit of 10 sends per day. Unused sends don’t increase the next day’s limit.",
+    `Enter your work email and we’ll contact you to set it up. You send us up to ${trial.leads} past leads, and we email each one up to ${trial.emailsPerLead} times over ${trial.days} days. The ${trial.days} days start when your campaign launches, not when you sign up.`,
   ],
   [
-    "What counts as a credit?",
-    "Each initial email and each automated follow-up costs one credit. A credit covers a send, not a unique contact or guaranteed delivery. Incoming replies and our individual answers don’t use credits.",
+    "What happens when the trial ends?",
+    "The emails stop. We never ask for a card, so nothing is charged. If you want to keep going, you choose a plan.",
   ],
+  ["Do I need a lead list?", leadSources],
+  ["How much does it cost?", pricingAnswer],
   [
-    "How many follow-ups can I send?",
-    "The trial includes up to two follow-ups per contact who hasn’t replied. Both count toward the daily and total limits. Paid plans allow unlimited follow-up steps within your monthly campaign email cap.",
+    "What counts toward my email limit?",
+    "Each first email and each automatic follow-up counts as one email. The limit covers emails sent, not unique contacts or guaranteed delivery. Replies you receive and our answers to them don’t count.",
   ],
   ["When do follow-ups stop?", stopRules],
-  [
-    "How much does managed outreach cost?",
-    "Plans are priced by monthly email volume. See the pricing page for Starter, Growth, Pro, and Enterprise.",
-  ],
   [
     "Which questions can Radarflow answer?",
     "We use the information you approve about your business. If a question needs your judgment, we flag it for you.",
