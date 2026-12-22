@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import Link from "next/link";
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
@@ -78,9 +79,9 @@ function PlanValue({ value }: { value: Cell }) {
 
 function TrialLink() {
   return (
-    <a className={styles.planTrial} href="/#trial">
+    <Link className={styles.planTrial} href="/#trial">
       Request a free trial
-    </a>
+    </Link>
   );
 }
 

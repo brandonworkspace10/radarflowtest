@@ -1,16 +1,14 @@
-import { HomeFooter, Offers, ServiceStory } from "./home-sections";
+import { Meeting, Offers, ServiceStory } from "./home-sections";
 import { OutreachDemo } from "./outreach-demo";
 import styles from "./page.module.css";
-import { RequestButton } from "./request-button";
-import { contact, faq, serviceMenu } from "./site-data";
-import { SiteHeader } from "./site-header";
+import { PageShell } from "./page-shell";
+import { contact } from "./site-data";
 import { TrialSignup } from "./trial-signup";
 
 export default function Page() {
   return (
-    <div className={styles.page} id="top">
-      <SiteHeader demoAction={<RequestButton />} services={serviceMenu} />
-      <main>
+    <PageShell>
+      <div className={styles.opening}>
         <section aria-labelledby="hero-title" className={styles.hero}>
           <div className={styles.copy}>
             <p className={styles.eyebrow}>Fully managed outbound</p>
@@ -26,10 +24,10 @@ export default function Page() {
           </div>
           <OutreachDemo />
         </section>
-        <ServiceStory />
-        <Offers demoAction={<RequestButton />} faq={faq} />
-      </main>
-      <HomeFooter />
-    </div>
+        <Meeting />
+      </div>
+      <ServiceStory />
+      <Offers />
+    </PageShell>
   );
 }

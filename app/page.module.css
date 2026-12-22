@@ -16,8 +16,13 @@
   color: var(--ink);
 }
 
-.page :is(section, dl, input)[id] {
+.page :is(section, article)[id] {
   scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* Trial links land at the top of the hero, headline included. */
+.signupForm input[id] {
+  scroll-margin-top: 100vh;
 }
 
 .hero {
@@ -44,7 +49,7 @@
   top: 0;
   z-index: 10;
   border-bottom: 1px solid #eee;
-  background: rgb(255 255 255 / 95%);
+  background: #fff;
   font-family: Matter, "DM Sans Variable", sans-serif;
   font-size: 15px;
   font-weight: 500;
@@ -70,10 +75,6 @@
   gap: 4px;
 }
 
-.service {
-  position: relative;
-}
-
 .navLink {
   gap: 6px;
   padding: 10px 8px;
@@ -86,79 +87,13 @@
 }
 
 .navLink:hover,
-.navLink[aria-expanded="true"] {
+.navLink[aria-current="page"] {
   background: #275df50d;
   color: var(--accent-blue);
 }
 
-.navLink[aria-expanded="true"] svg {
-  transform: rotate(180deg);
-}
-
-.serviceDetails {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  width: 330px;
-  padding: 20px;
-  border: 1px solid #e5edfc;
-  border-radius: 14px;
-  background: white;
-  box-shadow: 0 12px 38px #14377c19;
-  font-size: 14px;
-  white-space: normal;
-}
-
-.serviceDetails div + div {
-  margin-top: 16px;
-}
-
-.serviceDetails dt {
-  margin-bottom: 3px;
-  font-weight: 650;
-}
-
-.serviceDetails dd {
-  color: #505d72;
-  font-weight: 400;
-}
-
-.serviceDetails a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  color: var(--deep-blue);
-}
-
-.serviceDetails a:hover {
-  text-decoration: underline;
-}
-
 .navActions {
   gap: 12px;
-}
-
-.resourceLink,
-.resourceMenu {
-  color: #656565;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.resourceLink:hover,
-.resourceMenu:hover {
-  color: var(--accent-blue);
-}
-
-.resourceMenu {
-  display: none;
-}
-
-@media (width > 1200px) {
-  .navLinks .resourceMenu {
-    display: none;
-  }
 }
 
 .navDemo,
@@ -201,6 +136,20 @@
   align-items: center;
   min-height: calc(100svh - var(--header-height));
   padding-block: 48px 36px;
+}
+
+/* One gradient runs behind the hero and the section after it, strongest where
+   they meet: the page's blue on the left, the oak of the desk on the right. */
+.opening {
+  background:
+    radial-gradient(ellipse 62% 21% at 4% 51%, #bfd5ff, transparent),
+    radial-gradient(ellipse 66% 19% at 100% 54%, #f3dcbf, transparent),
+    radial-gradient(ellipse 40% 12% at 52% 53%, #e9e4f1, transparent);
+}
+
+/* The artwork has a white ground, so let the gradient show through it. */
+.opening figure {
+  mix-blend-mode: multiply;
 }
 
 .copy {
@@ -579,25 +528,9 @@
     display: grid;
   }
 
-  .resourceLink {
-    display: none;
-  }
-
-  .resourceMenu {
-    display: flex;
-  }
-
   .navLink {
     width: 100%;
     justify-content: space-between;
-  }
-
-  .serviceDetails {
-    position: static;
-    width: 100%;
-    border: 0;
-    box-shadow: none;
-    padding: 12px 16px;
   }
 }
 

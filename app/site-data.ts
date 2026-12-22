@@ -53,23 +53,14 @@ export const leadSources =
 export const stopRules =
   "We exclude anyone who previously opted out. On every plan, automated follow-ups stop when a contact replies or opts out.";
 
-export const serviceMenu = [
-  {
-    title: "Service",
-    href: "/#service",
-    items: [
-      ["Lead sourcing", leadSources],
-      [
-        "Email outreach",
-        "We write and send a personal message to reconnect with an existing lead or introduce your offer to a new buyer.",
-      ],
-      [
-        "Reply handling",
-        "We answer routine questions using information you’ve approved and flag anything else for your team.",
-      ],
-    ],
-  },
-] as { title: string; href: string; items: string[][] }[];
+export const pages = [
+  ["Service", "/service"],
+  ["How it works", "/how-it-works"],
+  ["Solutions", "/solutions"],
+  ["Why Radarflow", "/why-radarflow"],
+  ["Pricing", "/pricing"],
+  ["Resources", "/resources"],
+] as const;
 
 export const faq = [
   [

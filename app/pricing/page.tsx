@@ -1,26 +1,40 @@
 import type { Metadata } from "next";
-import { HomeFooter, PricingSection } from "../home-sections";
-import styles from "../page.module.css";
+import { PricingSection, Questions } from "../home-sections";
+import landing from "../landing.module.css";
+import { PageShell } from "../page-shell";
 import { RequestButton } from "../request-button";
-import { pricingAnswer, serviceMenu } from "../site-data";
-import { SiteHeader } from "../site-header";
+import { faq, pricingAnswer } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Pricing — Radarflow",
   description: pricingAnswer,
 };
 
+const billingQuestions = [
+  "What happens when the trial ends?",
+  "What counts toward my email limit?",
+  "Do I need a lead list?",
+];
+
 export default function PricingPage() {
   return (
-    <div className={styles.page} id="top">
-      <SiteHeader demoAction={<RequestButton />} services={serviceMenu} />
-      <main>
-        <PricingSection
-          demoAction={<RequestButton />}
-          quoteAction={<RequestButton quote />}
-        />
-      </main>
-      <HomeFooter />
-    </div>
+    <PageShell>
+      <PricingSection
+        demoAction={<RequestButton />}
+        quoteAction={<RequestButton quote />}
+      />
+      <section aria-labelledby="pricing-questions" className={landing.band}>
+        <div className={`${landing.inner} ${landing.faq}`}>
+          <h2 className={landing.title} id="pricing-questions">
+            <span>Questions</span> about plans.
+          </h2>
+          <Questions
+            items={faq.filter(([question]) =>
+              billingQuestions.includes(question)
+            )}
+          />
+        </div>
+      </section>
+    </PageShell>
   );
 }

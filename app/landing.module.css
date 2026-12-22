@@ -14,7 +14,7 @@
 
 .inner {
   width: 87.5%;
-  max-width: 1240px;
+  max-width: 1320px;
   margin-inline: auto;
 }
 
@@ -81,6 +81,10 @@
   min-height: 44px;
   font-size: 17px;
   letter-spacing: -0.02em;
+}
+
+.more {
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .primary,
@@ -559,6 +563,7 @@
 /* Closing */
 .closing {
   overflow: hidden;
+  background: #0c2461;
   padding-block: clamp(64px, 7vw, 108px);
 }
 
@@ -618,7 +623,7 @@
 
 .footer {
   padding-block: 30px max(30px, env(safe-area-inset-bottom));
-  background: #0c2461;
+  background: #081a49;
   color: #d5e2ff;
   font-size: 15px;
   font-weight: 500;
@@ -635,7 +640,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 28px;
-  max-width: 1240px;
 }
 
 .footer nav {

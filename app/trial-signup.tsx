@@ -35,7 +35,7 @@ export function TrialSignup({ contactEmail }: { contactEmail?: string }) {
       </form>
       <p className={styles.trialNote} id="trial-terms">
         <Lock aria-hidden size={12} />
-        No credit card · {trial.days}-day free trial with your past leads
+        No credit card · {trial.days}-day trial with your past leads
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="trial-status">
         {state?.result === "sent" &&

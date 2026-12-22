@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUp } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   Accordion,
@@ -13,7 +14,14 @@ import radar from "./icon.svg";
 import { IndustryWalkthrough } from "./industry-walkthrough";
 import styles from "./landing.module.css";
 import { PricingBoard } from "./pricing-board";
-import { formatNumber, peopleReached, plans, trial } from "./site-data";
+import {
+  faq,
+  formatNumber,
+  pages,
+  peopleReached,
+  plans,
+  trial,
+} from "./site-data";
 
 const sources = [
   {
@@ -23,7 +31,7 @@ const sources = [
     give: "Your list of past leads",
     when: "Free trial and every plan",
     link: "Start with the free trial",
-    href: "#free-trial",
+    href: "/#free-trial",
   },
   {
     name: "Buyers you haven’t met",
@@ -51,34 +59,96 @@ const handledByYou = [
   "Take the meeting",
 ] as const;
 
+export function Meeting() {
+  return (
+    <section
+      aria-labelledby="service-title"
+      className={`${styles.band} ${styles.meeting}`}
+      id="service"
+    >
+      <div className={styles.inner}>
+        <div>
+          <h2 className={styles.title} id="service-title">
+            <span>You’re with a client.</span> The outreach still goes out.
+          </h2>
+          <p className={styles.lead}>
+            Most outreach stops the week you get busy. Radarflow keeps writing
+            to buyers, following up, and sorting replies while you do the work
+            you’re paid for.
+          </p>
+          <Link className={styles.textLink} href="/how-it-works">
+            See how it works
+          </Link>
+        </div>
+        <div className={shared.wrapTokens}>
+          <ClientMeeting />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function LeadSources() {
+  return (
+    <div className={styles.sources}>
+      {sources.map(({ name, artwork, text, give, when, link, href }) => (
+        <article data-artwork={artwork} key={name}>
+          <Image
+            alt=""
+            height={800}
+            src={`/radarflow-${artwork}.webp`}
+            unoptimized
+            width={1000}
+          />
+          <h3>{name}</h3>
+          <p>{text}</p>
+          <dl>
+            <div>
+              <dt>You give us</dt>
+              <dd>{give}</dd>
+            </div>
+            <div>
+              <dt>Included in</dt>
+              <dd>{when}</dd>
+            </div>
+          </dl>
+          <Link className={styles.textLink} href={href}>
+            {link}
+          </Link>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function WorkSplit() {
+  return (
+    <div className={styles.split}>
+      <div>
+        <h3>
+          <Image alt="" height={26} src={radar} width={26} /> Radarflow
+        </h3>
+        <ul>
+          {handledByRadarflow.map((task) => (
+            <li key={task}>{task}</li>
+          ))}
+        </ul>
+      </div>
+      <div className={styles.you}>
+        <h3>You</h3>
+        <ul>
+          {handledByYou.map((task) => (
+            <li key={task}>{task}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export function ServiceStory() {
   return (
     <>
-      <section
-        aria-labelledby="service-title"
-        className={`${styles.band} ${styles.meeting}`}
-        id="service"
-      >
-        <div className={styles.inner}>
-          <div>
-            <h2 className={styles.title} id="service-title">
-              <span>You’re with a client.</span> The outreach still goes out.
-            </h2>
-            <p className={styles.lead}>
-              Most outreach stops the week you get busy. Radarflow keeps writing
-              to buyers, following up, and sorting replies while you do the work
-              you’re paid for.
-            </p>
-            <a className={styles.textLink} href="#how-it-works">
-              See a sample campaign
-            </a>
-          </div>
-          <div className={shared.wrapTokens}>
-            <ClientMeeting />
-          </div>
-        </div>
-      </section>
-
       <section
         aria-labelledby="example-title"
         className={`${styles.band} ${styles.blue}`}
@@ -101,34 +171,8 @@ export function ServiceStory() {
           <h2 className={styles.title} id="solutions-title">
             <span>Two places to find</span> your next customer.
           </h2>
-          <div className={styles.sources}>
-            {sources.map(({ name, artwork, text, give, when, link, href }) => (
-              <article data-artwork={artwork} key={name}>
-                <Image
-                  alt=""
-                  height={800}
-                  src={`/radarflow-${artwork}.webp`}
-                  unoptimized
-                  width={1000}
-                />
-                <h3>{name}</h3>
-                <p>{text}</p>
-                <dl>
-                  <div>
-                    <dt>You give us</dt>
-                    <dd>{give}</dd>
-                  </div>
-                  <div>
-                    <dt>Included in</dt>
-                    <dd>{when}</dd>
-                  </div>
-                </dl>
-                <a className={styles.textLink} href={href}>
-                  {link}
-                </a>
-              </article>
-            ))}
-          </div>
+          <LeadSources />
+          <More href="/solutions">See examples by industry</More>
         </div>
       </section>
 
@@ -141,37 +185,31 @@ export function ServiceStory() {
           <h2 className={styles.title} id="why-title">
             <span>We do the busywork.</span> You make the decisions.
           </h2>
-          <div className={styles.split}>
-            <div>
-              <h3>
-                <Image alt="" height={26} src={radar} width={26} /> Radarflow
-              </h3>
-              <ul>
-                {handledByRadarflow.map((task) => (
-                  <li key={task}>{task}</li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.you}>
-              <h3>You</h3>
-              <ul>
-                {handledByYou.map((task) => (
-                  <li key={task}>{task}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <WorkSplit />
+          <More href="/why-radarflow">
+            Compare Radarflow with doing it yourself
+          </More>
         </div>
       </section>
     </>
   );
 }
 
-function TrialLink({ children }: { children: ReactNode }) {
+function More({ children, href }: { children: ReactNode; href: string }) {
   return (
-    <a className={styles.primary} href="/#trial">
+    <p className={styles.more}>
+      <Link className={styles.textLink} href={href}>
+        {children}
+      </Link>
+    </p>
+  );
+}
+
+export function TrialLink({ children }: { children: ReactNode }) {
+  return (
+    <Link className={styles.primary} href="/#trial">
       {children} <ArrowRight aria-hidden size={18} />
-    </a>
+    </Link>
   );
 }
 
@@ -187,8 +225,8 @@ function TrialOffer() {
         <div className={styles.trial}>
           <div>
             <h2 className={styles.title} id="free-trial-title">
-              <span>Give us {trial.leads} old leads.</span> We’ll follow up for
-              free.
+              <span>Give us {trial.leads} old leads.</span> We’ll follow up
+              for&nbsp;free.
             </h2>
             <p className={styles.lead}>
               Send the quotes and inquiries that went quiet. We write to each
@@ -224,7 +262,7 @@ function TrialOffer() {
           </ul>
           <p className={styles.small}>
             People reached assumes a first email and two follow-ups each.{" "}
-            <a href="/pricing">Compare plans</a>
+            <Link href="/pricing">Compare plans</Link>
           </p>
         </div>
       </div>
@@ -261,13 +299,28 @@ export function PricingSection({
   );
 }
 
-export function Offers({
-  demoAction,
-  faq,
+export function Questions({
+  items = faq,
 }: {
-  demoAction: ReactNode;
-  faq: readonly (readonly [string, string])[];
+  items?: readonly (readonly [string, string])[];
 }) {
+  return (
+    <Accordion>
+      {items.map(([question, answer]) => (
+        <AccordionItem key={question} value={question}>
+          <AccordionTrigger className="cursor-pointer items-center gap-4 py-5 text-left font-semibold text-lg tracking-tight transition-none hover:no-underline">
+            {question}
+          </AccordionTrigger>
+          <AccordionContent className="pr-5 pb-6 text-base leading-relaxed">
+            {answer}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+
+export function Offers() {
   return (
     <>
       <TrialOffer />
@@ -277,56 +330,53 @@ export function Offers({
         id="resources"
       >
         <div className={`${styles.inner} ${styles.faq}`}>
-          <h2 className={styles.title} id="faq-title">
-            <span>Before you</span> get started.
-          </h2>
-          <Accordion>
-            {faq.map(([question, answer]) => (
-              <AccordionItem key={question} value={question}>
-                <AccordionTrigger className="cursor-pointer items-center gap-4 py-5 text-left font-semibold text-lg tracking-tight transition-none hover:no-underline">
-                  {question}
-                </AccordionTrigger>
-                <AccordionContent className="pr-5 pb-6 text-base leading-relaxed">
-                  {answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-      <section
-        aria-labelledby="closing-title"
-        className={`${styles.band} ${styles.blue} ${styles.closing}`}
-      >
-        <div className={styles.inner}>
           <div>
-            <h2 className={styles.title} id="closing-title">
-              <span>Send us the leads</span> that went quiet.
+            <h2 className={styles.title} id="faq-title">
+              <span>Before you</span> get started.
             </h2>
-            <p className={styles.lead}>
-              We’ll follow up with {trial.leads} of them, free. Or book a demo
-              to see how we’d find new buyers.
-            </p>
-            <div className={styles.actions}>
-              <TrialLink>Request a free trial</TrialLink>
-              {demoAction}
-            </div>
+            <More href="/resources">See all questions and guides</More>
           </div>
-          <div aria-hidden="true" className={styles.letter}>
-            {["sleeve", "stationery", "envelope"].map((layer) => (
-              <Image
-                alt=""
-                height={720}
-                key={layer}
-                src={`/radarflow-${layer}.webp`}
-                unoptimized
-                width={900}
-              />
-            ))}
-          </div>
+          <Questions items={faq.slice(0, 5)} />
         </div>
       </section>
     </>
+  );
+}
+
+export function Closing({ demoAction }: { demoAction: ReactNode }) {
+  return (
+    <section
+      aria-labelledby="closing-title"
+      className={`${styles.band} ${styles.blue} ${styles.closing}`}
+    >
+      <div className={styles.inner}>
+        <div>
+          <h2 className={styles.title} id="closing-title">
+            <span>Send us the leads</span> that went quiet.
+          </h2>
+          <p className={styles.lead}>
+            We’ll follow up with {trial.leads} of them, free. Or book a demo to
+            see how we’d find new buyers.
+          </p>
+          <div className={styles.actions}>
+            <TrialLink>Request a free trial</TrialLink>
+            {demoAction}
+          </div>
+        </div>
+        <div aria-hidden="true" className={styles.letter}>
+          {["sleeve", "stationery", "envelope"].map((layer) => (
+            <Image
+              alt=""
+              height={720}
+              key={layer}
+              src={`/radarflow-${layer}.webp`}
+              unoptimized
+              width={900}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -334,16 +384,15 @@ export function HomeFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <a className={styles.brand} href="/" translate="no">
+        <Link className={styles.brand} href="/" translate="no">
           <Image alt="" height={28} src={radar} width={28} /> Radarflow
-        </a>
+        </Link>
         <nav aria-label="Footer">
-          <a href="/#service">Service</a>
-          <a href="/#how-it-works">How it works</a>
-          <a href="/#solutions">Solutions</a>
-          <a href="/#why-radarflow">Why Radarflow</a>
-          <a href="/pricing">Pricing</a>
-          <a href="/#resources">Resources</a>
+          {pages.map(([label, href]) => (
+            <Link href={href} key={href}>
+              {label}
+            </Link>
+          ))}
         </nav>
         <a href="#top">
           Back to top <ArrowUp aria-hidden size={16} />

@@ -1,0 +1,129 @@
+import { Check } from "lucide-react";
+import type { Metadata } from "next";
+import { examples } from "../examples";
+import landing from "../landing.module.css";
+import { PageIntro, PageShell } from "../page-shell";
+import styles from "../pages.module.css";
+import { trial } from "../site-data";
+
+export const metadata: Metadata = {
+  title: "Service — Radarflow",
+  description:
+    "What Radarflow handles in a B2B email campaign: learning your business, finding the buyer, writing, following up, and answering replies.",
+};
+
+const [sample] = examples;
+
+const brief = [
+  ["What you sell", "After-hours office cleaning"],
+  ["Who buys it", "Property managers with several buildings"],
+  ["What we can say", "We bring supplies, including green products"],
+  ["Ask me first", "Pricing across more than one building"],
+] as const;
+
+const matches = [
+  ["Facilities manager", "Office property management firm"],
+  ["Practice manager", "Group of medical offices"],
+  ["Operations director", "Coworking space operator"],
+  ["Business manager", "Private school"],
+] as const;
+
+const jobs = [
+  {
+    title: "Learn your business",
+    text: "Before we write a single email, we learn what you sell, who you serve and how you talk to customers. You approve the facts, and we only use what you’ve approved.",
+    panel: (
+      <dl className={styles.brief}>
+        {brief.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    ),
+  },
+  {
+    title: "Find the buyer",
+    text: "Start with your past leads, or have us find companies that fit your description. For new companies, we work out who can approve the purchase and write to that person.",
+    panel: (
+      <ul className={styles.matches}>
+        {matches.map(([buyer, company]) => (
+          <li key={company}>
+            <Check aria-hidden size={18} />
+            <span>
+              <strong>{buyer}</strong>
+              {company}
+            </span>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    title: "Write and send the email",
+    text: "Each email is written for the buyer’s role and company. For a past lead, we pick up from the original conversation instead of starting over.",
+    panel: (
+      <div className={styles.letter}>
+        <span>To: {sample.buyer}</span>
+        <strong>{sample.subject}</strong>
+        <p>{sample.first}</p>
+      </div>
+    ),
+  },
+  {
+    title: "Follow up on schedule",
+    text: "People miss emails. We follow up for you, and the sequence stops as soon as someone replies or opts out.",
+    panel: (
+      <ol className={styles.schedule}>
+        <li>First email</li>
+        <li>First follow-up</li>
+        <li>Second follow-up</li>
+        <li data-stop="true">They reply, and the follow-ups stop</li>
+      </ol>
+    ),
+  },
+  {
+    title: "Handle the replies",
+    text: "We answer routine questions using details you’ve approved. If a question needs your judgment, we flag it and wait for you.",
+    panel: (
+      <div className={styles.replies}>
+        <p>{sample.question}</p>
+        <p data-from="radarflow">{sample.answer}</p>
+        <p>{sample.decision}</p>
+        <p data-from="flag">Flagged for you</p>
+      </div>
+    ),
+  },
+] as const;
+
+export default function ServicePage() {
+  return (
+    <PageShell>
+      <PageIntro light="Five jobs." strong="One employee does them all.">
+        Radarflow runs your email outreach from the first bit of research to the
+        last reply. Here’s what gets done, using a cleaning company as the
+        example.
+      </PageIntro>
+      <section className={`${landing.band} ${styles.flush}`}>
+        <ol className={`${landing.inner} ${styles.jobs}`}>
+          {jobs.map(({ title, text, panel }, index) => (
+            <li key={title}>
+              <div>
+                <h2>
+                  <span>{index + 1}</span> {title}
+                </h2>
+                <p>{text}</p>
+              </div>
+              <div className={styles.panel}>{panel}</div>
+            </li>
+          ))}
+        </ol>
+        <p className={`${landing.inner} ${styles.note}`}>
+          The cleaning company and its emails are samples. The free trial covers
+          past leads, with up to {trial.emailsPerLead} emails each.
+        </p>
+      </section>
+    </PageShell>
+  );
+}
