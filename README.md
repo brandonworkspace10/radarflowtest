@@ -78,6 +78,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Radarflow trial, demo and quote requests
+
+Before launch, set `RADARFLOW_CONTACT_EMAIL` to a monitored inbox for trial requests. The trial form opens a draft in the visitor’s email app; they must send it to request onboarding.
+
+The **Book a demo** and **Request a custom quote** popups send requests through [Resend](https://resend.com/) with different subject lines. Set these server-only variables in `.env.local` for development and in the hosting environment for production:
+
+- `RADARFLOW_DEMO_EMAIL`: the company inbox that receives demo and quote requests.
+- `RESEND_FROM_EMAIL`: a sender address on your verified Resend domain.
+- `RESEND_API_KEY`: a Resend API key with sending permission.
+
+Restart the dev server or redeploy after configuration. Submit a test request and confirm that replying addresses the visitor. Until all three values are configured, the form reports that requests are unavailable. It does not store or queue submissions.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
