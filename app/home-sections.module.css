@@ -62,6 +62,10 @@
     linear-gradient(var(--surface-accent), var(--surface-subtle));
 }
 
+.center h1 {
+  margin-inline: auto;
+}
+
 .center {
   max-width: 900px;
   margin: 0 auto clamp(32px, 4vw, 56px);

@@ -1,3 +1,4 @@
+export const siteUrl = "https://www.radarflow.tech";
 export const contact = process.env.RADARFLOW_CONTACT_EMAIL;
 export const bookingUrl = process.env.RADARFLOW_BOOKING_URL;
 
