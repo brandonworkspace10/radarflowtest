@@ -32,7 +32,7 @@ const promises = [
   },
   {
     title: "We don’t promise results",
-    text: "Each buyer decides whether to reply. That’s why the trial is free and doesn’t need a card.",
+    text: "Each buyer decides whether to reply. That’s why you start with a 30-day pilot, not a contract.",
   },
 ] as const;
 
@@ -93,7 +93,7 @@ export default function WhyPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="promises-title">
-            <span>What your AI employee</span> won’t do.
+            <span>What we</span> won’t do.
           </h2>
           <div className={styles.promises}>
             {promises.map(({ title, text }) => (

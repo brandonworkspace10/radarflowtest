@@ -4,7 +4,7 @@ import { examples } from "../examples";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
-import { trial } from "../site-data";
+import { pilot } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Service",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "What Radarflow handles in a B2B email campaign: learning your business, finding the buyer, writing, following up, and answering replies.",
 };
 
-const [sample] = examples;
+const sample = examples.find(({ id }) => id === "cleaning") ?? examples[0];
 
 const brief = [
   ["What you sell", "After-hours office cleaning"],
@@ -100,7 +100,7 @@ const jobs = [
 export default function ServicePage() {
   return (
     <PageShell>
-      <PageIntro light="Five jobs." strong="One employee does them all.">
+      <PageIntro light="Five jobs." strong="We do them all.">
         Radarflow runs your email outreach from the first bit of research to the
         last reply. Here’s what gets done, using a cleaning company as the
         example.
@@ -120,8 +120,8 @@ export default function ServicePage() {
           ))}
         </ol>
         <p className={`${landing.inner} ${styles.note}`}>
-          The cleaning company and its emails are samples. The free trial covers
-          past leads, with up to {trial.emailsPerLead} emails each.
+          The cleaning company and its emails are samples. The pilot covers past
+          leads, with up to {pilot.emailsPerLead} emails each.
         </p>
       </section>
     </PageShell>

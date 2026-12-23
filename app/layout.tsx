@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Radarflow", type: "website", url: "./" },
   twitter: { card: "summary_large_image" },
   title: {
-    default: "Radarflow: your AI employee for B2B outreach",
+    default: "Radarflow: we follow up on your old quotes for you",
     template: "%s | Radarflow",
   },
   description:
-    "Radarflow finds buyers, writes and sends the emails, follows up, and answers routine questions. Try it free on 50 of your past leads.",
+    "A fully managed service that writes, sends and follows up by email with leads that went quiet. Start with a $500, 30-day pilot.",
 };
 
 export default function RootLayout({

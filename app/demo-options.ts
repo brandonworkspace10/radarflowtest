@@ -5,6 +5,7 @@ export const demoAudiences = [
 ] as const;
 
 export const enterpriseVolumes = [
+  "2,501–5,000",
   "5,001–10,000",
   "More than 10,000",
   "Not sure yet",
@@ -12,6 +13,6 @@ export const enterpriseVolumes = [
 
 export const demoVolumes = [
   "Up to 1,000",
-  "1,001–5,000",
+  "1,001–2,500",
   ...enterpriseVolumes,
 ] as const;

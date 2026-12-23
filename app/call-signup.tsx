@@ -3,11 +3,11 @@
 import { ArrowRight, Lock } from "lucide-react";
 import { useActionState } from "react";
 import styles from "./page.module.css";
-import { trial } from "./site-data";
-import { submitTrial } from "./submit-demo";
+import { formatNumber, pilot } from "./site-data";
+import { submitCall } from "./submit-demo";
 
-export function TrialSignup({ contactEmail }: { contactEmail?: string }) {
-  const [state, action, pending] = useActionState(submitTrial, null);
+export function CallSignup({ contactEmail }: { contactEmail?: string }) {
+  const [state, action, pending] = useActionState(submitCall, null);
   const instead = contactEmail
     ? `Email ${contactEmail} instead.`
     : "Please try again later.";
@@ -16,11 +16,11 @@ export function TrialSignup({ contactEmail }: { contactEmail?: string }) {
     <div className={styles.signup}>
       <form action={action} className={styles.signupForm}>
         <input
-          aria-describedby="trial-terms trial-status"
+          aria-describedby="call-terms call-status"
           aria-label="Work email"
           autoComplete="email"
           defaultValue={state?.email}
-          id="trial"
+          id="call"
           key={state?.email}
           maxLength={254}
           name="email"
@@ -29,17 +29,17 @@ export function TrialSignup({ contactEmail }: { contactEmail?: string }) {
           type="email"
         />
         <button className={styles.cta} disabled={pending} type="submit">
-          {pending ? "Sending…" : "Sign up free"}{" "}
+          {pending ? "Sending…" : "Book a call"}{" "}
           <ArrowRight aria-hidden size={18} />
         </button>
       </form>
-      <p className={styles.trialNote} id="trial-terms">
-        <Lock aria-hidden size={12} />
-        No credit card · {trial.days}-day trial with your past leads
+      <p className={styles.trialNote} id="call-terms">
+        <Lock aria-hidden size={12} />${formatNumber(pilot.price)} for a{" "}
+        {pilot.days}-day pilot · Calls are free
       </p>
-      <p aria-live="polite" className={styles.signupHelp} id="trial-status">
+      <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {state?.result === "sent" &&
-          `Request sent. We’ll write to ${state.email} to set up your trial.`}
+          `Request sent. We’ll write to ${state.email} to set up your call.`}
         {state?.result === "invalid" && "Enter a valid work email address."}
         {(state?.result === "unavailable" || state?.result === "failed") &&
           `We couldn’t send your request. ${instead}`}

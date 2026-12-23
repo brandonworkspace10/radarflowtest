@@ -1,14 +1,14 @@
 import { Check, X } from "lucide-react";
 import type { Metadata } from "next";
-import { Questions, TrialLink } from "../home-sections";
+import { CallLink, Questions } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
-import { trial } from "../site-data";
+import { pilot } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: `How to pick ${trial.leads} past leads worth following up with, what reply rate to expect, and answers to common questions.`,
+  description: `How to pick ${pilot.leads} past leads worth following up with, what reply rate to expect, and answers to common questions.`,
 };
 
 const include = [
@@ -37,7 +37,7 @@ export default function ResourcesPage() {
   return (
     <PageShell>
       <PageIntro light="Get more from" strong="the leads you have.">
-        Two short guides to read before you start a trial, and answers to the
+        Two short guides to read before you start a pilot, and answers to the
         questions people ask most.
       </PageIntro>
       <section
@@ -47,7 +47,7 @@ export default function ResourcesPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="list-title">
-            <span>How to pick</span> your {trial.leads} leads.
+            <span>How to pick</span> your {pilot.leads} leads.
           </h2>
           <p className={landing.lead}>
             Look through your inbox, your quotes and your CRM. You want people
@@ -87,7 +87,7 @@ export default function ResourcesPage() {
           <p className={styles.note}>
             Missing a few details is fine. Send what you have.
           </p>
-          <TrialLink>Request a free trial</TrialLink>
+          <CallLink>Book a call</CallLink>
         </div>
       </section>
       <section

@@ -13,7 +13,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader demoAction={<RequestButton />} />
       <main>
         {children}
-        <Closing demoAction={<RequestButton />} />
+        <Closing />
       </main>
       <HomeFooter />
     </div>

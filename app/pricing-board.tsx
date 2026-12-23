@@ -1,11 +1,10 @@
 "use client";
 
 import { Check } from "lucide-react";
-import Link from "next/link";
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
-import { formatNumber, peopleReached, plans, trial } from "./site-data";
+import { formatNumber, peopleReached, pilot, plans } from "./site-data";
 
 type PlanId = (typeof plans)[number]["id"];
 type Cell = string | true | null;
@@ -22,16 +21,22 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
     name: "Reach",
     rows: [
       {
-        label: "People reached a month",
-        values: plans.map(({ emails }) => `About ${peopleReached(emails)}`),
+        label: "People reached",
+        values: plans.map(
+          ({ id, emails }) =>
+            `About ${peopleReached(emails)}${id === "monthly" ? " a month" : ""}`
+        ),
       },
       {
-        label: "Emails sent a month",
-        values: plans.map(({ emails }) => formatNumber(emails)),
+        label: "Emails sent",
+        values: plans.map(
+          ({ id, emails }) =>
+            `Up to ${formatNumber(emails)}${id === "monthly" ? " a month" : ""}`
+        ),
       },
       {
         label: "Follow-ups per person",
-        values: plans.map(() => "No set limit"),
+        values: plans.map(({ followUps }) => followUps),
       },
     ],
   },
@@ -77,14 +82,6 @@ function PlanValue({ value }: { value: Cell }) {
   return value;
 }
 
-function TrialLink() {
-  return (
-    <Link className={styles.planTrial} href="/#trial">
-      Request a free trial
-    </Link>
-  );
-}
-
 function DemoCta({ action }: { action: ReactNode }) {
   return isValidElement(action) ? cloneElement(action) : action;
 }
@@ -96,7 +93,7 @@ export function PricingBoard({
   demoAction: ReactNode;
   quoteAction: ReactNode;
 }) {
-  const [selected, setSelected] = useState<PlanId>("starter");
+  const [selected, setSelected] = useState<PlanId>("pilot");
 
   return (
     <div className={styles.priceStack}>
@@ -112,28 +109,24 @@ export function PricingBoard({
             >
               <span>{plan.name}</span>
               <strong>${formatNumber(plan.price)}</strong>
-              <small>/mo</small>
+              <small>{plan.id === "monthly" ? "/mo" : ""}</small>
             </button>
           ))}
           <p>Tap a plan to compare.</p>
           <div className={styles.mobileAction}>
-            {selected === "starter" ? (
-              <TrialLink />
-            ) : (
-              <DemoCta action={demoAction} />
-            )}
+            <DemoCta action={demoAction} />
           </div>
         </div>
         <table className={styles.priceTable}>
           <caption className={styles.srOnly}>
-            Monthly outreach plans and what each one includes
+            The pilot, the monthly plan and what each one includes
           </caption>
           <thead>
             <tr>
               <th scope="col">
-                <span className={styles.choosePlan}>Choose your plan</span>
+                <span className={styles.choosePlan}>Fully managed</span>
                 <span className={styles.chooseNote}>
-                  Everything each plan includes.
+                  What you get with each.
                 </span>
               </th>
               {plans.map((plan) => (
@@ -144,12 +137,10 @@ export function PricingBoard({
                   scope="col"
                 >
                   <span className={styles.planFlagSlot}>
-                    {plan.id === "starter" && (
-                      <span className={styles.planFlag}>
-                        {trial.days}-day free trial
-                      </span>
+                    {plan.id === "pilot" && (
+                      <span className={styles.planFlag}>Start here</span>
                     )}
-                    {plan.id === "growth" && (
+                    {plan.id === "monthly" && (
                       <span className={styles.planFlag}>Adds new buyers</span>
                     )}
                   </span>
@@ -158,15 +149,11 @@ export function PricingBoard({
                   </h3>
                   <span className={styles.planPrice}>
                     ${formatNumber(plan.price)}
-                    <small>/month</small>
+                    <small> {plan.term}</small>
                   </span>
-                  <span className={styles.planBill}>Billed monthly</span>
+                  <span className={styles.planBill}>{plan.billing}</span>
                   <span className={styles.priceCta}>
-                    {plan.id === "starter" ? (
-                      <TrialLink />
-                    ) : (
-                      <DemoCta action={demoAction} />
-                    )}
+                    <DemoCta action={demoAction} />
                   </span>
                 </th>
               ))}
@@ -175,7 +162,7 @@ export function PricingBoard({
           {groups.map((group) => (
             <tbody key={group.name}>
               <tr className={styles.priceGroup}>
-                <th colSpan={4} scope="colgroup">
+                <th colSpan={plans.length + 1} scope="colgroup">
                   {group.name}
                 </th>
               </tr>
@@ -199,9 +186,9 @@ export function PricingBoard({
       </div>
       <article className={styles.enterpriseBand}>
         <div>
-          <p className={styles.enterpriseKicker}>Beyond the published plans</p>
-          <h3 id="tier-Enterprise">Enterprise</h3>
-          <p>Higher monthly email volume.</p>
+          <p className={styles.enterpriseKicker}>Need more than that?</p>
+          <h3 id="tier-higher-volume">Higher volume</h3>
+          <p>More than {formatNumber(plans[1].emails)} emails a month.</p>
         </div>
         <div className={styles.enterpriseBuy}>
           <p className={styles.planPrice}>Custom</p>
@@ -210,10 +197,10 @@ export function PricingBoard({
         </div>
       </article>
       <p className={styles.priceFoot}>
-        People reached assumes 3 emails each. Follow-ups count toward each
-        plan’s email limit. The free trial covers up to {trial.leads} of your
-        past leads, with up to {trial.emailsPerLead} emails each over{" "}
-        {trial.days} days. No credit card.
+        People reached assumes 3 emails each. Follow-ups count toward the email
+        limit. The pilot covers up to {pilot.leads} of your past leads, with up
+        to {pilot.emailsPerLead} emails each. The {pilot.days} days start when
+        your first email goes out.
       </p>
     </div>
   );

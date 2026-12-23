@@ -79,12 +79,7 @@ export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
             ))}
           </div>
         </div>
-        <div className={styles.navActions}>
-          {demoAction}
-          <Link className={styles.navTrial} href="/#trial">
-            Try it for free
-          </Link>
-        </div>
+        <div className={styles.navActions}>{demoAction}</div>
       </nav>
     </header>
   );

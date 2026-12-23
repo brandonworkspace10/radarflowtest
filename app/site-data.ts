@@ -3,34 +3,39 @@ export const contact = process.env.RADARFLOW_CONTACT_EMAIL;
 export const bookingUrl = process.env.RADARFLOW_BOOKING_URL;
 
 /* The offer. Every page reads these, so change terms and prices here only. */
-export const trial = { days: 14, leads: 50, emailsPerLead: 3 } as const;
+export const pilot = {
+  price: 500,
+  days: 30,
+  leads: 100,
+  emailsPerLead: 3,
+} as const;
 
 export const plans = [
   {
-    id: "starter",
-    name: "Starter",
-    price: 299,
-    emails: 1000,
+    id: "pilot",
+    name: "Pilot",
+    price: pilot.price,
+    term: `for ${pilot.days} days`,
+    billing: "One payment, no renewal",
+    emails: pilot.leads * pilot.emailsPerLead,
+    followUps: `Up to ${pilot.emailsPerLead - 1}`,
     newBuyers: false,
-    summary: "Win back leads that went quiet",
+    summary: "We follow up with leads that went quiet",
   },
   {
-    id: "growth",
-    name: "Growth",
-    price: 699,
+    id: "monthly",
+    name: "Monthly",
+    price: 1500,
+    term: "a month",
+    billing: "Billed monthly",
     emails: 2500,
+    followUps: "No set limit",
     newBuyers: true,
     summary: "Past leads, plus new buyers we find for you",
   },
-  {
-    id: "pro",
-    name: "Pro",
-    price: 1299,
-    emails: 5000,
-    newBuyers: true,
-    summary: "Everything in Growth, with twice the reach",
-  },
 ] as const;
+
+const [, monthly] = plans;
 
 const formatter = new Intl.NumberFormat("en-US");
 export const formatNumber = (value: number) => formatter.format(value);
@@ -39,17 +44,10 @@ export const formatNumber = (value: number) => formatter.format(value);
 export const peopleReached = (emails: number) =>
   formatNumber(Math.floor(emails / 3 / 10) * 10);
 
-export const pricingAnswer = `${plans
-  .map(
-    ({ name, price, emails }) =>
-      `${name} is $${formatNumber(price)} a month for up to ${formatNumber(emails)} emails`
-  )
-  .join(
-    ". "
-  )}. Follow-ups count toward those limits. Growth and Pro include finding new buyers. Enterprise pricing depends on your monthly volume.`;
+export const pricingAnswer = `The pilot is $${formatNumber(pilot.price)} for ${pilot.days} days and covers up to ${pilot.leads} past leads. After that, it’s $${formatNumber(monthly.price)} a month for up to ${formatNumber(monthly.emails)} emails, including follow-ups and finding new buyers. Both are fully managed.`;
 
 export const leadSources =
-  "The free trial and Starter use your existing leads. On Growth and Pro we can also find new buyers for you, or combine both.";
+  "For the pilot, yes. It uses leads you already have, like old quotes and past inquiries. On the monthly plan we can also find new buyers for you, or do both.";
 
 export const stopRules =
   "We exclude anyone who previously opted out. On every plan, automated follow-ups stop when a contact replies or opts out.";
@@ -65,15 +63,23 @@ export const pages = [
 
 export const faq = [
   [
-    "How does the free trial work?",
-    `Enter your work email and we’ll contact you to set it up. You send us up to ${trial.leads} past leads, and we email each one up to ${trial.emailsPerLead} times over ${trial.days} days. The ${trial.days} days start when your campaign launches, not when you sign up.`,
+    "Is this software?",
+    "No. It’s a service, and there’s nothing for you to log in to or learn. We use AI to help write and send the emails. You approve the facts we can use, and we run the outreach for you.",
   ],
   [
-    "What happens when the trial ends?",
-    "The emails stop. We never ask for a card, so nothing is charged. If you want to keep going, you choose a plan.",
+    "How does the pilot work?",
+    `Book a call first. If it’s a fit, the pilot is $${formatNumber(pilot.price)}. You send us up to ${pilot.leads} past leads, and we email each one up to ${pilot.emailsPerLead} times. The ${pilot.days} days start when your first email goes out, not when you pay.`,
+  ],
+  [
+    `What happens after the ${pilot.days} days?`,
+    `The emails stop, and nothing renews on its own. If you want to keep going, it’s $${formatNumber(monthly.price)} a month.`,
+  ],
+  ["How much does it cost?", pricingAnswer],
+  [
+    "Are replies or bookings guaranteed?",
+    "No. We manage the outreach, but each buyer decides whether to respond or move forward.",
   ],
   ["Do I need a lead list?", leadSources],
-  ["How much does it cost?", pricingAnswer],
   [
     "What counts toward my email limit?",
     "Each first email and each automatic follow-up counts as one email. The limit covers emails sent, not unique contacts or guaranteed delivery. Replies you receive and our answers to them don’t count.",
@@ -82,9 +88,5 @@ export const faq = [
   [
     "Which questions can Radarflow answer?",
     "We use the information you approve about your business. If a question needs your judgment, we flag it for you.",
-  ],
-  [
-    "Are replies or bookings guaranteed?",
-    "No. We manage the outreach, but each buyer decides whether to respond or move forward.",
   ],
 ] as const;

@@ -1,6 +1,23 @@
 /** Sample campaigns. Written as illustrations, not real customers. */
 export const examples = [
   {
+    id: "pest-control",
+    industry: "Pest control",
+    company: "Restaurant with a recent pest citation",
+    buyer: "Owner or general manager",
+    reason:
+      "Inspection results are public, and a cited kitchen needs help before the next visit.",
+    subject: "Kitchen pest control, after hours",
+    first:
+      "Who handles pest control for your kitchen? We treat restaurants after closing and leave a written service report you can keep on file.",
+    followUp:
+      "Would it help to see the list of what we check in a restaurant kitchen?",
+    question: "Can you come after we close?",
+    answer:
+      "Yes, we do most restaurant visits at night, so you don’t lose any service time.",
+    decision: "Can you beat what we pay our current company?",
+  },
+  {
     id: "cleaning",
     industry: "Commercial cleaning",
     company: "Office property management firm",

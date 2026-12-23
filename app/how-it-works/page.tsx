@@ -3,23 +3,23 @@ import { IndustryWalkthrough } from "../industry-walkthrough";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
-import { trial } from "../site-data";
+import { formatNumber, pilot, plans } from "../site-data";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: `How a Radarflow trial runs, from sending up to ${trial.leads} past leads to seeing who replies over ${trial.days} days.`,
+  description: `How a Radarflow pilot runs, from sending up to ${pilot.leads} past leads to seeing who replies over ${pilot.days} days.`,
 };
 
 const steps = [
   {
-    who: "You",
-    title: "Request the trial",
-    text: "Enter your work email. We’ll write back to set things up. No credit card.",
+    who: "Both of us",
+    title: "Book a call",
+    text: `We look at what you sell and who went quiet. If it’s a fit, the pilot is $${formatNumber(pilot.price)}.`,
   },
   {
     who: "Both of us",
     title: "Go through your list",
-    text: `Send up to ${trial.leads} past leads. We review the list with you and leave out anyone who has opted out.`,
+    text: `Send up to ${pilot.leads} past leads. We review the list with you and leave out anyone who has opted out.`,
   },
   {
     who: "You",
@@ -29,7 +29,7 @@ const steps = [
   {
     who: "Radarflow",
     title: "The campaign launches",
-    text: `Your ${trial.days} days start now, not when you signed up. Each lead gets up to ${trial.emailsPerLead} emails.`,
+    text: `Your ${pilot.days} days start with the first email, not when you pay. Each lead gets up to ${pilot.emailsPerLead} emails.`,
   },
   {
     who: "Radarflow",
@@ -39,7 +39,7 @@ const steps = [
   {
     who: "You",
     title: "Decide what’s next",
-    text: "The trial ends on its own and nothing is charged. If it worked for you, choose a plan and keep going.",
+    text: `The pilot ends on its own and nothing renews. If it worked for you, keep going for $${formatNumber(plans[1].price)} a month.`,
   },
 ] as const;
 
@@ -47,8 +47,8 @@ export default function HowItWorksPage() {
   return (
     <PageShell>
       <PageIntro light="From your old leads" strong="to real replies.">
-        Here’s how a free trial runs, step by step, and who does the work at
-        each point.
+        Here’s how a pilot runs, step by step, and who does the work at each
+        point.
       </PageIntro>
       <section className={`${landing.band} ${styles.flush}`}>
         <ol className={`${landing.inner} ${styles.steps}`}>

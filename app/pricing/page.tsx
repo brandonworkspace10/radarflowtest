@@ -3,15 +3,16 @@ import { PricingSection, Questions } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageShell } from "../page-shell";
 import { RequestButton } from "../request-button";
-import { faq, pricingAnswer } from "../site-data";
+import { faq, pilot, pricingAnswer } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description: pricingAnswer,
 };
 
-const billingQuestions = [
-  "What happens when the trial ends?",
+const billingQuestions: readonly string[] = [
+  "Is this software?",
+  `What happens after the ${pilot.days} days?`,
   "What counts toward my email limit?",
   "Do I need a lead list?",
 ];
@@ -26,7 +27,7 @@ export default function PricingPage() {
       <section aria-labelledby="pricing-questions" className={landing.band}>
         <div className={`${landing.inner} ${landing.faq}`}>
           <h2 className={landing.title} id="pricing-questions">
-            <span>Questions</span> about plans.
+            <span>Questions</span> about pricing.
           </h2>
           <Questions
             items={faq.filter(([question]) =>

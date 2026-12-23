@@ -34,7 +34,7 @@ const steps = [
     color: "#087f66",
     title: "Still writing every email by hand?",
     detail:
-      "Your AI employee writes and sends an introduction tailored to each buyer’s role and company.",
+      "Radarflow writes and sends an introduction tailored to each buyer’s role and company.",
     seconds: 5.5,
   },
   {
@@ -259,7 +259,7 @@ export function OutreachDemo() {
 
   return (
     <figure
-      aria-label="How your AI employee manages B2B outreach"
+      aria-label="How Radarflow manages your outreach"
       className={styles.demo}
       data-playing={playing}
       data-ready={ready}
@@ -290,7 +290,7 @@ export function OutreachDemo() {
               <OfficeMotion coffee playing={playing} standby={!sipping} />
             )}
           </div>
-          <div className={styles.badge}>Your AI employee</div>
+          <div className={styles.badge}>Radarflow, on your follow-ups</div>
         </div>
       </div>
     </figure>

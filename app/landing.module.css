@@ -474,10 +474,10 @@
   margin-block: 30px 20px;
 }
 
-/* One contact card for each lead in the trial */
+/* One contact card for each lead in the pilot */
 .leads {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(20, minmax(0, 1fr));
   gap: clamp(5px, 0.7vw, 10px);
 }
 

@@ -70,29 +70,33 @@ export async function submitDemo(formData: FormData) {
 
   const { intent, audience, volume, name, email, company, availability } =
     request.data;
-  return await sendRequest(`New Radarflow ${intent} request`, email, [
-    intent === "quote" ? "Custom quote request" : "Demo request",
-    "",
-    `Name: ${name}`,
-    `Work email: ${email}`,
-    `Company: ${company}`,
-    ...(intent === "demo"
-      ? [`Availability: ${availability || "Please suggest a few times."}`]
-      : []),
-    "",
-    `Audience: ${audience}`,
-    `Monthly outreach emails: ${volume}`,
-  ]);
+  return await sendRequest(
+    `New Radarflow ${intent === "quote" ? "quote" : "call"} request`,
+    email,
+    [
+      intent === "quote" ? "Custom quote request" : "Call request",
+      "",
+      `Name: ${name}`,
+      `Work email: ${email}`,
+      `Company: ${company}`,
+      ...(intent === "demo"
+        ? [`Availability: ${availability || "Please suggest a few times."}`]
+        : []),
+      "",
+      `Audience: ${audience}`,
+      `Monthly outreach emails: ${volume}`,
+    ]
+  );
 }
 
-export async function submitTrial(_previous: unknown, formData: FormData) {
+export async function submitCall(_previous: unknown, formData: FormData) {
   const entry = formData.get("email");
   const email = typeof entry === "string" ? entry.trim() : "";
   if (!z.email().max(254).safeParse(email).success) {
     return { email, result: "invalid" };
   }
-  const result = await sendRequest("New Radarflow free trial request", email, [
-    "Free trial request",
+  const result = await sendRequest("New Radarflow call request", email, [
+    "Call request (homepage form)",
     "",
     `Work email: ${email}`,
   ]);

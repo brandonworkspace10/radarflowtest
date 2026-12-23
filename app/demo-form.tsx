@@ -111,7 +111,7 @@ export function DemoForm({
         <CheckCircle2 aria-hidden className="text-emerald-600" size={40} />
         <div aria-live="polite">
           <h3 className={styles.demoStep}>
-            {quote ? "Quote" : "Demo"} request submitted
+            {quote ? "Quote" : "Call"} request submitted
           </h3>
           <p className="mt-2 text-slate-600">{nextStep}</p>
         </div>

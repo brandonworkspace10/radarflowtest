@@ -8,7 +8,7 @@ import styles from "../pages.module.css";
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Managed email outreach for commercial cleaning, IT services, staffing, marketing agencies and manufacturing, with a sample email for each.",
+    "Managed email outreach for pest control, commercial cleaning, IT services, staffing, marketing agencies and manufacturing, with a sample email for each.",
 };
 
 export default function SolutionsPage() {
@@ -59,7 +59,7 @@ export default function SolutionsPage() {
             )}
           </div>
           <p className={styles.note}>
-            Don’t see yours? These are examples, not a limit. Book a demo and
+            Don’t see yours? These are examples, not a limit. Book a call and
             tell us who you sell to.
           </p>
         </div>

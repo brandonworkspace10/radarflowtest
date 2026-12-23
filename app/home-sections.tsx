@@ -19,8 +19,8 @@ import {
   formatNumber,
   pages,
   peopleReached,
+  pilot,
   plans,
-  trial,
 } from "./site-data";
 
 const sources = [
@@ -29,17 +29,17 @@ const sources = [
     artwork: "contacts",
     text: "Old quotes, past inquiries, people who said “maybe next quarter.” We pick up from the original conversation.",
     give: "Your list of past leads",
-    when: "Free trial and every plan",
-    link: "Start with the free trial",
-    href: "/#free-trial",
+    when: "The pilot and the monthly plan",
+    link: "Start with a pilot",
+    href: "/#pilot",
   },
   {
     name: "Buyers you haven’t met",
     artwork: "buyers",
     text: "Tell us which companies you want. We work out who makes the buying decision and write to that person.",
     give: "A description of your ideal customer",
-    when: "Growth and Pro",
-    link: "See the plans",
+    when: "The monthly plan",
+    link: "See pricing",
     href: "/pricing",
   },
 ] as const;
@@ -205,38 +205,39 @@ function More({ children, href }: { children: ReactNode; href: string }) {
   );
 }
 
-export function TrialLink({ children }: { children: ReactNode }) {
+export function CallLink({ children }: { children: ReactNode }) {
   return (
-    <Link className={styles.primary} href="/#trial">
+    <Link className={styles.primary} href="/#call">
       {children} <ArrowRight aria-hidden size={18} />
     </Link>
   );
 }
 
-function TrialOffer() {
-  const leads = Array.from({ length: trial.leads }, (_, index) => index);
+function PilotOffer() {
+  const leads = Array.from({ length: pilot.leads }, (_, index) => index);
   return (
     <section
-      aria-labelledby="free-trial-title"
+      aria-labelledby="pilot-title"
       className={`${styles.band} ${styles.oak}`}
-      id="free-trial"
+      id="pilot"
     >
       <div className={styles.inner}>
         <div className={styles.trial}>
           <div>
-            <h2 className={styles.title} id="free-trial-title">
-              <span>Give us {trial.leads} old leads.</span> We’ll follow up
-              for&nbsp;free.
+            <h2 className={styles.title} id="pilot-title">
+              <span>Give us {pilot.leads} old leads.</span> We’ll work them for{" "}
+              {pilot.days}&nbsp;days.
             </h2>
             <p className={styles.lead}>
               Send the quotes and inquiries that went quiet. We write to each
-              person up to {trial.emailsPerLead} times over {trial.days} days,
-              and you see who’s still interested before you pay for anything.
+              person up to {pilot.emailsPerLead} times and answer the routine
+              replies. You see who’s still interested before you commit to
+              anything monthly.
             </p>
-            <TrialLink>Request a free trial</TrialLink>
+            <CallLink>Book a call</CallLink>
             <p className={styles.small}>
-              No credit card. The {trial.days} days start when your campaign
-              launches, not when you sign up.
+              ${formatNumber(pilot.price)}, paid once. The {pilot.days} days
+              start when your first email goes out, not when you pay.
             </p>
           </div>
           <div aria-hidden="true" className={styles.leads}>
@@ -246,23 +247,26 @@ function TrialOffer() {
           </div>
         </div>
         <div className={styles.plans}>
-          <h3>Keep going from ${formatNumber(plans[0].price)} a month</h3>
+          <h3>What it costs</h3>
           <ul>
-            {plans.map(({ id, name, price, emails, summary }) => (
+            {plans.map(({ id, name, price, term, emails, summary }) => (
               <li key={id}>
                 <strong>{name}</strong>
                 <span className={styles.price}>
                   ${formatNumber(price)}
-                  <small> a month</small>
+                  <small> {term}</small>
                 </span>
                 <span>{summary}</span>
-                <span>About {peopleReached(emails)} people a month</span>
+                <span>
+                  About {peopleReached(emails)} people
+                  {id === "monthly" && " a month"}
+                </span>
               </li>
             ))}
           </ul>
           <p className={styles.small}>
             People reached assumes a first email and two follow-ups each.{" "}
-            <Link href="/pricing">Compare plans</Link>
+            <Link href="/pricing">See what’s included</Link>
           </p>
         </div>
       </div>
@@ -286,11 +290,13 @@ export function PricingSection({
       <div className={shared.wrap}>
         <div className={shared.center}>
           <h1 className={styles.title} id="pricing-title">
-            <span>One service.</span> Pick how much we send.
+            <span>Start with ${formatNumber(plans[0].price)}.</span> Then $
+            {formatNumber(plans[1].price)} a month.
           </h1>
           <p className={shared.intro}>
-            Every plan is fully managed. Start with the leads you already have,
-            or choose Growth to reach new buyers too.
+            We do all the work on both. The pilot follows up with leads you
+            already have. The monthly plan keeps that going and finds new buyers
+            too.
           </p>
         </div>
         <PricingBoard demoAction={demoAction} quoteAction={quoteAction} />
@@ -323,7 +329,7 @@ export function Questions({
 export function Offers() {
   return (
     <>
-      <TrialOffer />
+      <PilotOffer />
       <section
         aria-labelledby="faq-title"
         className={styles.band}
@@ -343,7 +349,7 @@ export function Offers() {
   );
 }
 
-export function Closing({ demoAction }: { demoAction: ReactNode }) {
+export function Closing() {
   return (
     <section
       aria-labelledby="closing-title"
@@ -355,12 +361,12 @@ export function Closing({ demoAction }: { demoAction: ReactNode }) {
             <span>Send us the leads</span> that went quiet.
           </h2>
           <p className={styles.lead}>
-            We’ll follow up with {trial.leads} of them, free. Or book a demo to
-            see how we’d find new buyers.
+            We’ll follow up with {pilot.leads} of them over {pilot.days} days
+            for ${formatNumber(pilot.price)}. Book a call and we’ll tell you if
+            your list is worth it.
           </p>
           <div className={styles.actions}>
-            <TrialLink>Request a free trial</TrialLink>
-            {demoAction}
+            <CallLink>Book a call</CallLink>
           </div>
         </div>
         <div aria-hidden="true" className={styles.letter}>
