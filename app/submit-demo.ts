@@ -1,22 +1,53 @@
 "use server";
 
+import { createHash } from "node:crypto";
+import { cookies } from "next/headers";
 import { z } from "zod";
-import { demoAudiences, demoVolumes } from "./demo-options";
+import {
+  callTimes,
+  callWindowDays,
+  demoAudiences,
+  demoVolumes,
+} from "./demo-options";
+import { type Row, teamEmail, visitorEmail } from "./request-emails";
 
 const singleLine = z
   .string()
   .trim()
   .regex(/^[^\r\n]*$/);
 
-const requestSchema = z.object({
-  intent: z.enum(["demo", "quote"]),
+const dayInMs = 86_400_000;
+
+/** A weekday from today to the end of the booking window. */
+const callDay = z.iso.date().refine((value) => {
+  const day = new Date(`${value}T12:00:00Z`);
+  const daysAway = (day.getTime() - Date.now()) / dayInMs;
+  const weekday = day.getUTCDay();
+  return (
+    weekday !== 0 &&
+    weekday !== 6 &&
+    daysAway > -1 &&
+    daysAway < callWindowDays + 2
+  );
+});
+
+const contactFields = {
   audience: z.enum(demoAudiences),
   volume: z.enum(demoVolumes),
   name: singleLine.min(1).max(100),
   email: z.email().max(254),
   company: singleLine.min(1).max(120),
-  availability: singleLine.max(200).optional(),
-});
+};
+
+const requestSchema = z.discriminatedUnion("intent", [
+  z.object({ intent: z.literal("quote"), ...contactFields }),
+  z.object({
+    intent: z.literal("demo"),
+    ...contactFields,
+    day: callDay,
+    time: z.enum(callTimes),
+  }),
+]);
 
 const mailConfig = z.object({
   apiKey: z.string().trim().min(1),
@@ -24,81 +55,233 @@ const mailConfig = z.object({
   to: z.email(),
 });
 
-/** Emails a request to the team. Visitors never see provider details. */
-async function sendRequest(subject: string, replyTo: string, lines: string[]) {
-  // Never send visitor details to a placeholder address or a client-supplied inbox.
-  const config = mailConfig.safeParse({
-    apiKey: process.env.RESEND_API_KEY,
-    from: process.env.RESEND_FROM_EMAIL,
-    to: process.env.RADARFLOW_DEMO_EMAIL,
-  });
-  if (!config.success) {
-    return "unavailable";
-  }
+interface Email {
+  to: string;
+  subject: string;
+  replyTo?: string;
+  html: string;
+  text: string;
+}
 
-  const { apiKey, from, to } = config.data;
+interface RequestResult {
+  status: "sent" | "duplicate" | "failed" | "unavailable" | "invalid";
+  ticket?: string;
+}
+
+export type RequestForm = "signup" | "demo" | "quote";
+
+const sentCookie = "radarflow_requests";
+const rememberForSeconds = 60 * 60 * 24 * 180;
+
+async function sendEmail(
+  { apiKey, from }: z.infer<typeof mailConfig>,
+  key: string,
+  { replyTo, to, ...email }: Email
+) {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        // Resend refuses a second email with the same key for 24 hours.
+        "Idempotency-Key": key,
       },
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
-        from,
+        ...email,
+        from: `Radarflow <${from}>`,
         to: [to],
         reply_to: replyTo,
-        subject,
-        text: lines.join("\n"),
       }),
     });
     if (response.ok && (await response.json()).id) {
       return "sent";
     }
+    if (response.status === 409) {
+      return "duplicate";
+    }
+    console.error(`Resend refused a website email: ${response.status}`);
   } catch {
-    // Keep provider details and the visitor's personal information off the client.
+    // Keep provider details and the visitor's personal information out of logs.
+    console.error("Could not reach Resend for a website email");
   }
   return "failed";
 }
 
-export async function submitDemo(formData: FormData) {
-  const request = requestSchema.safeParse(Object.fromEntries(formData));
-  if (!request.success) {
-    return "invalid";
+// Never send visitor details to a placeholder address or a client-supplied inbox.
+const readConfig = () =>
+  mailConfig.safeParse({
+    apiKey: process.env.RESEND_API_KEY,
+    from: process.env.RESEND_FROM_EMAIL,
+    to: process.env.RADARFLOW_DEMO_EMAIL,
+  });
+
+const shortHash = (value: string) =>
+  createHash("sha256").update(value).digest("hex").slice(0, 32);
+
+const requestKey = (form: RequestForm, visitor: string) =>
+  shortHash(`${form}:${visitor.toLowerCase()}`);
+
+/** The same form and address always give the same ticket, so repeats and notes match. */
+const ticketFor = (key: string) =>
+  `RF-${String(Number.parseInt(key.slice(0, 12), 16) % 1_000_000).padStart(6, "0")}`;
+
+async function readSentKeys() {
+  const jar = await cookies();
+  return jar.get(sentCookie)?.value.split(".") ?? [];
+}
+
+/** Emails the team, then the visitor. One request per form and address. */
+async function sendRequest(
+  form: RequestForm,
+  visitor: string,
+  team: { heading: string; from: string; rows: Row[] },
+  slot?: string
+): Promise<RequestResult> {
+  const config = readConfig();
+  if (!config.success) {
+    return { status: "unavailable" };
   }
 
-  const { intent, audience, volume, name, email, company, availability } =
-    request.data;
+  const key = requestKey(form, visitor);
+  const ticket = ticketFor(key);
+  const alreadySent = await readSentKeys();
+  if (alreadySent.includes(key)) {
+    return { status: "duplicate", ticket };
+  }
+
+  const status = await sendEmail(config.data, `team-${key}`, {
+    ...teamEmail(team.heading, [["Ticket", ticket], ...team.rows]),
+    to: config.data.to,
+    replyTo: visitor,
+    subject: `[${ticket}] ${team.heading}: ${team.from}`,
+  });
+  if (status === "failed") {
+    return { status };
+  }
+
+  const jar = await cookies();
+  jar.set(sentCookie, [...alreadySent, key].slice(-20).join("."), {
+    httpOnly: true,
+    maxAge: rememberForSeconds,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+  if (status === "sent") {
+    const quote = form === "quote";
+    // The request already reached the team, so a failed confirmation is not an error.
+    await sendEmail(config.data, `visitor-${key}`, {
+      ...visitorEmail(quote, ticket, slot),
+      to: visitor,
+      subject: `[${ticket}] We got your ${quote ? "quote" : "call"} request`,
+    });
+  }
+  return { status, ticket };
+}
+
+export async function submitDemo(formData: FormData): Promise<RequestResult> {
+  const parsed = requestSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { status: "invalid" };
+  }
+
+  const request = parsed.data;
+  const quote = request.intent === "quote";
+  const slot =
+    request.intent === "demo"
+      ? `${new Date(`${request.day}T12:00:00Z`).toLocaleDateString("en-US", {
+          dateStyle: "full",
+          timeZone: "UTC",
+        })} at ${request.time} ET`
+      : undefined;
+  const heading = quote ? "New quote request" : "New call request";
+
   return await sendRequest(
-    `New Radarflow ${intent === "quote" ? "quote" : "call"} request`,
-    email,
-    [
-      intent === "quote" ? "Custom quote request" : "Call request",
-      "",
-      `Name: ${name}`,
-      `Work email: ${email}`,
-      `Company: ${company}`,
-      ...(intent === "demo"
-        ? [`Availability: ${availability || "Please suggest a few times."}`]
-        : []),
-      "",
-      `Audience: ${audience}`,
-      `Monthly outreach emails: ${volume}`,
-    ]
+    request.intent,
+    request.email,
+    {
+      heading,
+      from: request.company,
+      rows: [
+        ...(slot ? [["Time they picked", slot] as const] : []),
+        ["Name", request.name],
+        ["Work email", request.email],
+        ["Company", request.company],
+        ["Who they want to reach", request.audience],
+        ["Emails a month", request.volume],
+      ],
+    },
+    slot
   );
 }
 
-export async function submitCall(_previous: unknown, formData: FormData) {
+export async function submitCall(
+  _previous: unknown,
+  formData: FormData
+): Promise<RequestResult & { email: string }> {
   const entry = formData.get("email");
   const email = typeof entry === "string" ? entry.trim() : "";
   if (!z.email().max(254).safeParse(email).success) {
-    return { email, result: "invalid" };
+    return { email, status: "invalid" };
   }
-  const result = await sendRequest("New Radarflow call request", email, [
-    "Call request (homepage form)",
-    "",
-    `Work email: ${email}`,
-  ]);
-  return { email, result };
+  const result = await sendRequest("signup", email, {
+    heading: "New call request",
+    from: email,
+    rows: [
+      ["Work email", email],
+      ["Sent from", "Homepage email box"],
+    ],
+  });
+  return { email, ...result };
+}
+
+const noteSchema = z.object({
+  form: z.enum(["signup", "demo", "quote"]),
+  email: z.email().max(254),
+  note: z.string().trim().min(1).max(1000),
+});
+
+/** Sends the team an extra note from someone whose request we already have. */
+export async function submitNote(
+  form: RequestForm,
+  email: string,
+  note: string
+) {
+  const parsed = noteSchema.safeParse({ form, email, note });
+  if (!parsed.success) {
+    return "invalid";
+  }
+  const request = parsed.data;
+  const key = requestKey(request.form, request.email);
+  // Only a browser that already sent this request can add to it.
+  if (!(await readSentKeys()).includes(key)) {
+    return "failed";
+  }
+  const config = readConfig();
+  if (!config.success) {
+    return "unavailable";
+  }
+
+  const result = await sendEmail(
+    config.data,
+    `note-${key}-${shortHash(request.note)}`,
+    {
+      to: config.data.to,
+      replyTo: request.email,
+      subject: `[${ticketFor(key)}] Extra note from ${request.email}`,
+      ...teamEmail("Extra note on a request", [
+        ["Ticket", ticketFor(key)],
+        ["Work email", request.email],
+        [
+          "Added to",
+          request.form === "quote"
+            ? "Their quote request"
+            : "Their call request",
+        ],
+        ["Note", request.note],
+      ]),
+    }
+  );
+  return result === "duplicate" ? "sent" : result;
 }

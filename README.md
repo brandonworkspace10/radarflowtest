@@ -90,6 +90,8 @@ The **Book a demo** and **Request a custom quote** popups send requests through 
 
 Restart the dev server or redeploy after configuration. Submit a test request and confirm that replying addresses the visitor. Until all three values are configured, the form reports that requests are unavailable. It does not store or queue submissions.
 
+Each request emails the team and sends the visitor a branded confirmation. The same address can use each form once: a cookie remembers it for 180 days in that browser, and Resend blocks repeats from any device for 24 hours. Every request gets a ticket number, worked out from the form and email address, so repeats and extra notes carry the same one. Call times live in `app/demo-options.ts`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

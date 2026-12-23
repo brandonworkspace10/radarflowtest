@@ -2,6 +2,7 @@
 
 import { ArrowRight, Lock } from "lucide-react";
 import { useActionState } from "react";
+import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
 import { formatNumber, pilot } from "./site-data";
 import { submitCall } from "./submit-demo";
@@ -38,12 +39,17 @@ export function CallSignup({ contactEmail }: { contactEmail?: string }) {
         {pilot.days}-day pilot · Calls are free
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
-        {state?.result === "sent" &&
-          `Request sent. We’ll write to ${state.email} to set up your call.`}
-        {state?.result === "invalid" && "Enter a valid work email address."}
-        {(state?.result === "unavailable" || state?.result === "failed") &&
+        {state?.status === "sent" &&
+          `Request sent. Your ticket is ${state.ticket}. We’ll write to ${state.email} to set up your call.`}
+        {state?.status === "duplicate" &&
+          `We already have your request, ticket ${state.ticket}. We’ll write to ${state.email}.`}
+        {state?.status === "invalid" && "Enter a valid work email address."}
+        {(state?.status === "unavailable" || state?.status === "failed") &&
           `We couldn’t send your request. ${instead}`}
       </p>
+      {state?.status === "duplicate" && (
+        <NoteForm email={state.email} form="signup" key={state.email} />
+      )}
     </div>
   );
 }

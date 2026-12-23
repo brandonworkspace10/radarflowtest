@@ -3,9 +3,12 @@
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
+  Check,
   CheckCircle2,
   ChevronDown,
   Layers,
+  Lock,
   Search,
   Users,
 } from "lucide-react";
@@ -18,11 +21,18 @@ import {
   useState,
   useTransition,
 } from "react";
-import { DialogClose } from "@/components/ui/dialog";
+import {
+  DialogClose,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { demoAudiences, demoVolumes, enterpriseVolumes } from "./demo-options";
 import home from "./home-sections.module.css";
+import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
+import { formatNumber, pilot } from "./site-data";
 import { submitDemo } from "./submit-demo";
+import { TimePicker } from "./time-picker";
 
 const audienceIcons = [Search, Users, Layers] as const;
 const SelectedVolume = createContext("");
@@ -54,12 +64,158 @@ export function QuotePicker({ children }: { children: ReactNode }) {
     </SelectedVolume.Provider>
   );
 }
-type DemoResult = Awaited<ReturnType<typeof submitDemo>>;
+type DemoResult = Awaited<ReturnType<typeof submitDemo>>["status"];
 const errors = {
+  "no-time": "Pick a day and time for your call.",
   invalid: "Please check your answers and enter a valid work email.",
   unavailable: "Requests are temporarily unavailable. Please try again later.",
-  failed: "We couldn’t confirm your request. Please try again.",
+  failed:
+    "We couldn’t confirm your request. Please reload the page and try again.",
 };
+
+type Stage = "outreach" | "details" | "done";
+
+const panels = {
+  demo: {
+    outreach: {
+      lead: "See who we’d email",
+      accent: "for you",
+      text: "Tell us who you want to reach. On the call we’ll go through your list and tell you if a pilot is worth it.",
+      points: [],
+    },
+    details: {
+      lead: "Pick a time",
+      accent: "that works for you",
+      text: "Here’s what we’ll do on the call.",
+      points: [
+        "Go through your list of past leads",
+        "Talk about what you sell and who buys it",
+        "Tell you if a pilot is worth it",
+      ],
+    },
+    done: {
+      lead: "Here’s what",
+      accent: "happens next",
+      text: "You don’t need to do anything else right now.",
+      points: [
+        "Check your inbox for a note from us",
+        "We’ll email you to confirm the time",
+        "Have your list of past leads ready for the call",
+      ],
+    },
+  },
+  quote: {
+    outreach: {
+      lead: "How much outreach",
+      accent: "do you need?",
+      text: "Tell us who you want to reach and how many emails you plan to send, including follow-ups. We’ll email you about pricing.",
+      points: [],
+    },
+    details: {
+      lead: "Where should we",
+      accent: "send your price?",
+      text: "Your price will be based on:",
+      points: ["Who you want to reach", "How many emails you need each month"],
+    },
+    done: {
+      lead: "Here’s what",
+      accent: "happens next",
+      text: "You don’t need to do anything else right now.",
+      points: [
+        "Check your inbox for a note from us",
+        "We’ll look at who you want to reach",
+        "We’ll email you about pricing",
+      ],
+    },
+  },
+} as const;
+
+/** The left side of the popup, which changes with each step. */
+function DemoIntro({ quote, stage }: { quote: boolean; stage: Stage }) {
+  const panel = panels[quote ? "quote" : "demo"][stage];
+  return (
+    <div className={styles.demoIntro}>
+      <DialogTitle className="font-semibold text-[#275df5] text-xs uppercase tracking-[0.14em] max-md:px-7">
+        {quote ? "Request a custom quote" : "Book a call"}
+      </DialogTitle>
+      <p className={styles.demoHeadline}>
+        {panel.lead} <em>{panel.accent}</em>
+      </p>
+      <DialogDescription className="max-w-sm text-base text-slate-600 leading-relaxed max-md:sr-only">
+        {panel.text}
+      </DialogDescription>
+      {panel.points.length > 0 && (
+        <ul className={styles.demoPoints}>
+          {panel.points.map((point) => (
+            <li key={point}>
+              <Check aria-hidden size={16} />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!quote && stage === "outreach" && (
+        <div className={styles.demoBadges}>
+          <span>
+            <CalendarDays aria-hidden size={14} /> ${formatNumber(pilot.price)}{" "}
+            for a {pilot.days}-day pilot
+          </span>
+          <span>
+            <Lock aria-hidden size={13} /> Nothing to pay to book
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Submitted({
+  duplicate,
+  email,
+  nextStep,
+  quote,
+  ticket,
+}: {
+  duplicate: boolean;
+  email: string;
+  nextStep: string;
+  quote: boolean;
+  ticket?: string;
+}) {
+  const submitted = `${quote ? "Quote" : "Call"} request submitted`;
+  return (
+    <>
+      <DemoIntro quote={quote} stage="done" />
+      <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <CheckCircle2 aria-hidden className="text-emerald-600" size={40} />
+        <div aria-live="polite">
+          <h3 className={styles.demoStep}>
+            {duplicate ? "We already have your request" : submitted}
+          </h3>
+          <p className="mt-2 text-slate-600">{nextStep}</p>
+          {ticket && (
+            <p className="mt-3 text-slate-600">
+              Your ticket number is{" "}
+              <strong className="font-semibold text-slate-900">{ticket}</strong>
+            </p>
+          )}
+        </div>
+        {duplicate && (
+          <NoteForm email={email} form={quote ? "quote" : "demo"} />
+        )}
+        <DialogClose
+          className={
+            duplicate
+              ? "cursor-pointer font-semibold text-slate-600 hover:text-blue-700"
+              : styles.cta
+          }
+        >
+          {duplicate ? "Close" : "Done"}
+        </DialogClose>
+      </div>
+    </>
+  );
+}
 
 export function DemoForm({
   bookingUrl,
@@ -71,7 +227,9 @@ export function DemoForm({
   const [showDetails, setShowDetails] = useState(false);
   const initialVolume = useContext(SelectedVolume);
   const [pending, startTransition] = useTransition();
-  const [result, setResult] = useState<DemoResult | null>(null);
+  const [result, setResult] = useState<DemoResult | "no-time" | null>(null);
+  const [email, setEmail] = useState("");
+  const [ticket, setTicket] = useState<string>();
   const buttonLabel = showDetails ? "Submit" : "Continue";
   const nextStep = quote
     ? "We’ll email you about pricing for your campaign."
@@ -95,158 +253,155 @@ export function DemoForm({
       return;
     }
     const data = new FormData(event.currentTarget);
+    if (!(quote || data.has("time"))) {
+      setResult("no-time");
+      return;
+    }
+    setEmail(String(data.get("email")).trim());
     setResult(null);
     startTransition(async () => {
       try {
-        setResult(await submitDemo(data));
+        const answer = await submitDemo(data);
+        setTicket(answer.ticket);
+        setResult(answer.status);
       } catch {
         setResult("failed");
       }
     });
   }
 
-  if (result === "sent") {
+  if (result === "sent" || result === "duplicate") {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-        <CheckCircle2 aria-hidden className="text-emerald-600" size={40} />
-        <div aria-live="polite">
-          <h3 className={styles.demoStep}>
-            {quote ? "Quote" : "Call"} request submitted
-          </h3>
-          <p className="mt-2 text-slate-600">{nextStep}</p>
-        </div>
-        <DialogClose className={styles.cta}>Done</DialogClose>
-      </div>
+      <Submitted
+        duplicate={result === "duplicate"}
+        email={email}
+        nextStep={nextStep}
+        quote={quote}
+        ticket={ticket}
+      />
     );
   }
 
   return (
-    <form
-      className={styles.demoForm}
-      onChange={() => setResult(null)}
-      onSubmit={handleSubmit}
-    >
-      <input name="intent" type="hidden" value={quote ? "quote" : "demo"} />
-      <h3 className={styles.demoStep} ref={heading} tabIndex={-1}>
-        <span>Step {showDetails ? 2 : 1} of 2</span>
-        {showDetails ? "Your contact details" : "Tell us about your outreach"}
-      </h3>
-      <div hidden={showDetails}>
-        <fieldset className={styles.demoChoices}>
-          <legend>Who do you want to reach?</legend>
-          {demoAudiences.map((label, index) => {
-            const Icon = audienceIcons[index];
-            return (
-              <label key={label}>
-                <Icon aria-hidden size={18} />
-                {label}
-                <input name="audience" required type="radio" value={label} />
-              </label>
-            );
-          })}
-        </fieldset>
-        <label>
-          How many emails per month, including follow-ups?
-          <span className="relative block">
-            <select defaultValue={initialVolume} name="volume" required>
-              <option disabled value="">
-                Select a range
-              </option>
-              {demoVolumes.map((volume) => (
-                <option key={volume}>{volume}</option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
-              size={17}
-            />
-          </span>
-        </label>
-      </div>
-      <fieldset
-        className={styles.demoDetails}
-        disabled={!showDetails || pending}
-        hidden={!showDetails}
+    <>
+      <DemoIntro quote={quote} stage={showDetails ? "details" : "outreach"} />
+      <form
+        className={styles.demoForm}
+        onChange={() => setResult(null)}
+        onSubmit={handleSubmit}
       >
-        <label>
-          Full name
-          <input
-            autoComplete="name"
-            maxLength={100}
-            name="name"
-            pattern=".*\S.*"
-            placeholder="Alex Morgan"
-            required
-          />
-        </label>
-        <label>
-          Work email
-          <input
-            autoComplete="email"
-            maxLength={254}
-            name="email"
-            placeholder="alex@company.com"
-            required
-            type="email"
-          />
-        </label>
-        <label>
-          Company
-          <input
-            autoComplete="organization"
-            maxLength={120}
-            name="company"
-            pattern=".*\S.*"
-            placeholder="Company name"
-            required
-          />
-        </label>
-        {!quote && (
+        <input name="intent" type="hidden" value={quote ? "quote" : "demo"} />
+        <h3 className={styles.demoStep} ref={heading} tabIndex={-1}>
+          <span>Step {showDetails ? 2 : 1} of 2</span>
+          {showDetails ? "Your contact details" : "Tell us about your outreach"}
+        </h3>
+        <div hidden={showDetails}>
+          <fieldset className={styles.demoChoices}>
+            <legend>Who do you want to reach?</legend>
+            {demoAudiences.map((label, index) => {
+              const Icon = audienceIcons[index];
+              return (
+                <label key={label}>
+                  <Icon aria-hidden size={18} />
+                  {label}
+                  <input name="audience" required type="radio" value={label} />
+                </label>
+              );
+            })}
+          </fieldset>
           <label>
-            Availability{" "}
-            <span className="font-normal text-slate-500">(optional)</span>
+            How many emails per month, including follow-ups?
+            <span className="relative block">
+              <select defaultValue={initialVolume} name="volume" required>
+                <option disabled value="">
+                  Select a range
+                </option>
+                {demoVolumes.map((volume) => (
+                  <option key={volume}>{volume}</option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden
+                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
+                size={17}
+              />
+            </span>
+          </label>
+        </div>
+        <fieldset
+          className={styles.demoDetails}
+          disabled={!showDetails || pending}
+          hidden={!showDetails}
+        >
+          <label>
+            Full name
             <input
-              maxLength={200}
-              name="availability"
-              placeholder="Tuesdays after 2 pm ET"
+              autoComplete="name"
+              maxLength={100}
+              name="name"
+              pattern=".*\S.*"
+              placeholder="Alex Morgan"
+              required
             />
           </label>
-        )}
-      </fieldset>
-      <div className="flex gap-4">
-        {showDetails && (
-          <button
-            className="flex cursor-pointer items-center gap-1 font-semibold text-slate-600 hover:text-blue-700"
-            disabled={pending}
-            onClick={() => changeStep(false)}
-            type="button"
-          >
-            <ArrowLeft aria-hidden size={16} /> Back
-          </button>
-        )}
-        <button className={styles.cta} disabled={pending} type="submit">
-          {pending ? "Submitting…" : buttonLabel}
-          <ArrowRight aria-hidden size={18} />
-        </button>
-      </div>
-      {showDetails && (
-        <p aria-live="polite" className="text-center text-slate-600">
-          {result ? (
-            <span className="text-red-700">{errors[result]}</span>
-          ) : (
-            nextStep
-          )}
-          {!quote && bookingUrl && (
-            <a
-              className="mt-2 block font-semibold text-blue-700 underline underline-offset-4"
-              href={bookingUrl}
+          <label>
+            Work email
+            <input
+              autoComplete="email"
+              maxLength={254}
+              name="email"
+              placeholder="alex@company.com"
+              required
+              type="email"
+            />
+          </label>
+          <label>
+            Company
+            <input
+              autoComplete="organization"
+              maxLength={120}
+              name="company"
+              pattern=".*\S.*"
+              placeholder="Company name"
+              required
+            />
+          </label>
+          {!quote && <TimePicker onPick={() => setResult(null)} />}
+        </fieldset>
+        <div className="flex gap-4">
+          {showDetails && (
+            <button
+              className="flex cursor-pointer items-center gap-1 font-semibold text-slate-600 hover:text-blue-700"
+              disabled={pending}
+              onClick={() => changeStep(false)}
+              type="button"
             >
-              Choose a time on our calendar
-            </a>
+              <ArrowLeft aria-hidden size={16} /> Back
+            </button>
           )}
-        </p>
-      )}
-    </form>
+          <button className={styles.cta} disabled={pending} type="submit">
+            {pending ? "Submitting…" : buttonLabel}
+            <ArrowRight aria-hidden size={18} />
+          </button>
+        </div>
+        {showDetails && (
+          <p aria-live="polite" className="text-center text-slate-600">
+            {result ? (
+              <span className="text-red-700">{errors[result]}</span>
+            ) : (
+              nextStep
+            )}
+            {!quote && bookingUrl && (
+              <a
+                className="mt-2 block font-semibold text-blue-700 underline underline-offset-4"
+                href={bookingUrl}
+              >
+                Choose a time on our calendar
+              </a>
+            )}
+          </p>
+        )}
+      </form>
+    </>
   );
 }

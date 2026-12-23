@@ -346,6 +346,169 @@
   font-size: 12px;
 }
 
+.noteForm {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.noteForm form {
+  display: grid;
+  gap: 10px;
+}
+
+.noteForm label {
+  font-weight: 600;
+}
+
+.noteForm textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cdd9f3;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.noteForm textarea:focus-visible {
+  outline: 2px solid #275df5;
+  outline-offset: 1px;
+}
+
+.noteForm .cta {
+  justify-content: center;
+  padding: 11px 12px;
+  font-size: 16px;
+}
+
+.demoPoints {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.demoPoints li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demoPoints svg {
+  flex-shrink: 0;
+  color: #275df5;
+}
+
+.timeField {
+  font-weight: 600;
+}
+
+.timeTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #cdd9f3;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeTrigger[data-empty="true"] {
+  color: #64748b;
+}
+
+.timeTrigger svg {
+  flex-shrink: 0;
+  color: #275df5;
+}
+
+.timeTrigger:hover,
+.timeTrigger[data-popup-open] {
+  border-color: #275df5;
+}
+
+.timePopup.timePopup {
+  --primary: #275df5;
+  --primary-foreground: #fff;
+  width: 312px;
+  max-height: var(--available-height);
+  padding: 14px;
+  gap: 12px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: white;
+  color: #101728;
+}
+
+.timeCalendar.timeCalendar {
+  --cell-size: 36px;
+  width: 100%;
+  padding: 0;
+  background: none;
+}
+
+.timeSlots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #e6ecf7;
+}
+
+.timeSlots legend {
+  display: flex;
+  float: left;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 600;
+}
+
+.timeSlots legend span {
+  color: #5b6880;
+  font-weight: 400;
+}
+
+.timeSlots button {
+  padding: 9px 0;
+  border: 1px solid #cdd9f3;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.timeSlots:disabled button {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.timeSlots button:enabled:hover {
+  border-color: #275df5;
+  background: #f2f6ff;
+}
+
+.timeSlots button[aria-pressed="true"] {
+  border-color: #275df5;
+  background: #275df5;
+  color: white;
+}
+
+.timeTrigger:focus-visible,
+.timeSlots button:focus-visible {
+  outline: 2px solid #275df5;
+  outline-offset: 1px;
+}
+
 .demoForm {
   display: grid;
   gap: 24px;
@@ -463,7 +626,8 @@
     font-size: clamp(24px, 6.7vw, 32px);
   }
 
-  .demoBadges {
+  .demoBadges,
+  .demoPoints {
     display: none;
   }
 
