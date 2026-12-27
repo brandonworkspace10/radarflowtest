@@ -140,9 +140,7 @@ export function PricingBoard({
                       <span className={styles.planFlag}>Adds new buyers</span>
                     )}
                   </span>
-                  <h3 className={styles.planName} id={`tier-${plan.name}`}>
-                    {plan.name}
-                  </h3>
+                  <span className={styles.planName}>{plan.name}</span>
                   <span className={styles.planPrice}>
                     ${formatNumber(plan.price)}
                     <small> {plan.term}</small>
@@ -158,7 +156,7 @@ export function PricingBoard({
           {groups.map((group) => (
             <tbody key={group.name}>
               <tr className={styles.priceGroup}>
-                <th colSpan={plans.length + 1} scope="colgroup">
+                <th colSpan={plans.length + 1} scope="rowgroup">
                   {group.name}
                 </th>
               </tr>
@@ -183,7 +181,7 @@ export function PricingBoard({
       <article className={styles.enterpriseBand}>
         <div>
           <p className={styles.enterpriseKicker}>Need more than that?</p>
-          <h3 id="tier-higher-volume">Higher volume</h3>
+          <h2 id="tier-higher-volume">Higher volume</h2>
           <p>More than {formatNumber(plans[1].emails)} emails a month.</p>
         </div>
         <div className={styles.enterpriseBuy}>
@@ -193,10 +191,10 @@ export function PricingBoard({
         </div>
       </article>
       <p className={styles.priceFoot}>
-        These numbers assume 3 emails to each person. Follow-ups count toward the email
-        limit. The pilot covers up to {pilot.leads} of your past leads, with up
-        to {pilot.emailsPerLead} emails each. The {pilot.days} days start when
-        your first email goes out.
+        These numbers assume 3 emails to each person. Follow-ups count toward
+        the email limit. The pilot covers up to {pilot.leads} of your past
+        leads, with up to {pilot.emailsPerLead} emails each. The {pilot.days}{" "}
+        days start when your first email goes out.
       </p>
     </div>
   );

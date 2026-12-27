@@ -78,6 +78,9 @@ async function sendEmail(
   key: string,
   { replyTo, to, ...email }: Email
 ) {
+  const lost = key.startsWith("visitor-")
+    ? "Confirmation email not sent"
+    : "LEAD MAY BE LOST";
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -101,10 +104,12 @@ async function sendEmail(
     if (response.status === 409) {
       return "duplicate";
     }
-    console.error(`Resend refused a website email: ${response.status}`);
+    console.error(
+      `${lost}: Resend refused a website email with status ${response.status}`
+    );
   } catch {
     // Keep provider details and the visitor's personal information out of logs.
-    console.error("Could not reach Resend for a website email");
+    console.error(`${lost}: could not reach Resend for a website email`);
   }
   return "failed";
 }
@@ -116,6 +121,12 @@ const readConfig = () =>
     from: process.env.RESEND_FROM_EMAIL,
     to: process.env.RADARFLOW_DEMO_EMAIL,
   });
+
+/** Without this line in the logs, a lost request would leave no trace. */
+const reportMissingConfig = (form: RequestForm) =>
+  console.error(
+    `LEAD LOST: the ${form} form has no working email settings. Check RESEND_API_KEY, RESEND_FROM_EMAIL and RADARFLOW_DEMO_EMAIL.`
+  );
 
 const shortHash = (value: string) =>
   createHash("sha256").update(value).digest("hex").slice(0, 32);
@@ -141,6 +152,7 @@ async function sendRequest(
 ): Promise<RequestResult> {
   const config = readConfig();
   if (!config.success) {
+    reportMissingConfig(form);
     return { status: "unavailable" };
   }
 
@@ -260,6 +272,7 @@ export async function submitNote(
   }
   const config = readConfig();
   if (!config.success) {
+    reportMissingConfig(request.form);
     return "unavailable";
   }
 

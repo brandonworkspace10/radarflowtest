@@ -10,6 +10,8 @@ function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
     <AccordionPrimitive.Root
       data-slot="accordion"
       className={cn("flex w-full flex-col", className)}
+      // Keeps closed answers in the page, so search engines and find-in-page can read them.
+      hiddenUntilFound
       {...props}
     />
   )

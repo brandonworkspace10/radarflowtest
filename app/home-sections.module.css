@@ -46,7 +46,7 @@
   overflow-wrap: anywhere;
 }
 
-.wrap :is(h3, h4) {
+.wrap :is(h2, h3, h4) {
   text-wrap: balance;
 }
 
@@ -439,7 +439,7 @@
   text-transform: uppercase;
 }
 
-.enterpriseBand h3 {
+.enterpriseBand h2 {
   margin-top: 8px;
   font-size: clamp(28px, 3vw, 36px);
   letter-spacing: -0.045em;

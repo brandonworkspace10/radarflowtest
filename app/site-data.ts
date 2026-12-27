@@ -64,6 +64,18 @@ export const pages = [
   ["Resources", "/resources"],
 ] as const;
 
+/** When each page's words last changed. Search engines read these dates, so
+    change one only when that page's content really changes. */
+export const updated: Record<"/" | (typeof pages)[number][1], string> = {
+  "/": "2026-12-26",
+  "/service": "2026-12-26",
+  "/how-it-works": "2026-12-26",
+  "/solutions": "2026-12-26",
+  "/why-radarflow": "2026-12-26",
+  "/pricing": "2026-12-26",
+  "/resources": "2026-12-26",
+};
+
 export const faq = [
   [
     "Is this software?",
