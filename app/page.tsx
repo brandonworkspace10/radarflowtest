@@ -13,13 +13,14 @@ export default function Page() {
           <div className={styles.copy}>
             <p className={styles.eyebrow}>Fully managed, done for you</p>
             <h1 id="hero-title">
-              <span>We find your next customers.</span> You close{" "}
-              <em>the deals.</em>
+              <span>Find More Customers.</span> Turn More Conversations{" "}
+              <em>Into Business.</em>
             </h1>
             <p className={styles.summary}>
-              We research potential customers, contact decision-makers, and
-              build a custom email engine that answers questions and follows up.
-              You get the interested prospects.
+              RadarFlow researches potential buyers, reaches decision-makers,
+              and manages your email conversations. From finding new prospects
+              to handling incoming inquiries, we build and run the systems that
+              keep opportunities moving toward your business.
             </p>
             <CallSignup contactEmail={contact} />
           </div>
