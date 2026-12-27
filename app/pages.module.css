@@ -59,7 +59,7 @@
 }
 
 .note a,
-.guide :is(p, li) > a {
+.guide :is(p, li, th, dd) > a {
   color: var(--deep-blue);
   font-weight: 600;
   text-decoration: underline;
@@ -68,7 +68,7 @@
 }
 
 .note a:hover,
-.guide :is(p, li) > a:hover {
+.guide :is(p, li, th, dd) > a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -849,7 +849,8 @@
   max-width: 41em;
 }
 
-@media (min-width: 1101px) {
+/* Any narrower and the contents beside the text would break mid-word. */
+@media (min-width: 1240px) {
   .guide {
     display: grid;
     grid-template-columns: minmax(0, 41em) minmax(0, 1fr);
@@ -910,6 +911,47 @@
 .guide > table tbody th {
   width: 34%;
   font-weight: 650;
+}
+
+/* Prices side by side. On a phone, each company gets its own card. */
+.guide > .prices {
+  margin-block: 26px 28px;
+  overflow-wrap: normal;
+}
+
+.guide > .prices :is(th, td) {
+  padding: 13px 14px 13px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.guide > .prices tr > :first-child {
+  width: 21%;
+  padding-left: 14px;
+}
+
+.guide > .prices tbody td {
+  color: var(--muted);
+}
+
+.guide > .prices tbody td:nth-child(2) {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.guide > .prices [data-ours] > * {
+  background: var(--sky);
+}
+
+.guide > .prices [data-ours] > :first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.guide > .prices [data-ours] > :last-child {
+  border-radius: 0 12px 12px 0;
 }
 
 .byline {
@@ -1212,6 +1254,50 @@
   .simpleTable td::before {
     content: attr(data-label) ": ";
     color: var(--ink);
+  }
+
+  .guide > .prices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .guide > .prices :is(tr, th, td) {
+    display: block;
+  }
+
+  .guide > .prices tr {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guide > .prices tr > :is(th, td),
+  .guide > .prices tr > :first-child {
+    width: auto;
+    padding: 3px 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .guide > .prices tbody th {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .guide > .prices td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .guide > .prices [data-ours] {
+    margin-block: 12px;
+    padding-inline: 18px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--sky);
   }
 }
 

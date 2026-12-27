@@ -18,6 +18,8 @@ A new claim goes on the site only if it’s true. That includes results, reviews
 | Homepage | `app/page.tsx` and `app/home-sections.tsx` |
 | Any other page | `page.tsx` in the folder named after its address |
 | Sample emails for each industry | `app/examples.ts` |
+| The layout every guide shares | `app/resources/guide.tsx` |
+| What other agencies charge | `app/resources/cold-email-agency-pricing/page.tsx`. Read each company’s page again before you move the date. |
 | Company name, address and contact email | `company` in `app/site-data.ts`. The footer and search engine data show only what’s filled in. |
 | The date a page last changed | `updated` in `app/site-data.ts`. Move it only when the words change. |
 | Call times | `app/demo-options.ts` |

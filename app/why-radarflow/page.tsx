@@ -26,7 +26,7 @@ const tasks = [
     "Your time",
     "About $80,000 a year in target pay",
     "From about $47 a month, plus your time",
-    "About $1,250 to $2,500 a month, sometimes plus setup",
+    "From $500 to $3,500 a month, sometimes plus setup",
     `$${formatNumber(pilot.price)} once, then $${formatNumber(monthly.price)} a month`,
   ],
   [
@@ -201,8 +201,11 @@ export default function WhyPage() {
             >
               Instantly’s Growth plan
             </a>
-            , billed monthly. Agency figures are prices four cold email agencies
-            publish on their own sites. All checked on December 26, 2026.
+            , billed monthly. The agency prices are where{" "}
+            <Link href="/resources/cold-email-agency-pricing">
+              nine cold email agencies
+            </Link>{" "}
+            start. All checked on December 26, 2026.
           </p>
         </div>
       </section>

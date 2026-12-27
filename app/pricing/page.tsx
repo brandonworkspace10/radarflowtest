@@ -54,8 +54,11 @@ export default function PricingPage() {
           </div>
           <p className={styles.note}>
             Some agencies send 6,000 or more emails a month for a similar price.
-            If volume matters most to you,{" "}
-            <Link href="/why-radarflow">compare your options</Link> first.
+            If volume matters most to you, see{" "}
+            <Link href="/resources/cold-email-agency-pricing">
+              what nine agencies charge
+            </Link>{" "}
+            first.
           </p>
         </div>
       </section>

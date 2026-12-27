@@ -86,6 +86,7 @@ export const pages = [
 export const subpages = [
   ["IT services", "/solutions/it-services"],
   ["How to follow up on a quote", "/resources/how-to-follow-up-on-a-quote"],
+  ["Cold email agency pricing", "/resources/cold-email-agency-pricing"],
 ] as const;
 
 export type Path =
@@ -106,6 +107,7 @@ export const updated: Record<Path, string> = {
   "/pricing": "2026-12-26",
   "/resources": "2026-12-26",
   "/resources/how-to-follow-up-on-a-quote": "2026-12-26",
+  "/resources/cold-email-agency-pricing": "2026-12-26",
 };
 
 export type Question = readonly [question: string, answer: string];

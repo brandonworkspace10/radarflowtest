@@ -21,6 +21,11 @@ const guides = [
     href: "/resources/how-to-follow-up-on-a-quote",
   },
   {
+    title: "Cold email agency pricing: what 9 agencies charge",
+    text: "Nine published prices side by side, what each one buys and what to ask before you pay.",
+    href: "/resources/cold-email-agency-pricing",
+  },
+  {
     title: `How to pick your ${pilot.leads} old leads`,
     text: "Who to put on the list, who to leave off and what to write down for each person.",
     href: "#lead-list",
