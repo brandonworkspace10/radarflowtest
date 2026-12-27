@@ -31,6 +31,21 @@ const callDay = z.iso.date().refine((value) => {
   );
 });
 
+/** Where the visitor was. Nice to have, so a bad value never blocks a lead. */
+const visitSchema = z.object({
+  page: singleLine.max(200).catch(""),
+  cameFrom: singleLine.max(200).catch(""),
+});
+
+const visitRows = (formData: FormData): Row[] => {
+  const { page, cameFrom } = visitSchema.parse(Object.fromEntries(formData));
+  const rows: Row[] = [
+    ["Page they sent it from", page],
+    ["How they reached the site", cameFrom],
+  ];
+  return rows.filter(([, value]) => value);
+};
+
 const contactFields = {
   audience: z.enum(demoAudiences),
   volume: z.enum(demoVolumes),
@@ -93,7 +108,7 @@ async function sendEmail(
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         ...email,
-        from: `Radarflow <${from}>`,
+        from: `RadarFlow <${from}>`,
         to: [to],
         reply_to: replyTo,
       }),
@@ -222,6 +237,7 @@ export async function submitDemo(formData: FormData): Promise<RequestResult> {
         ["Company", request.company],
         ["Who they want to reach", request.audience],
         ["Emails a month", request.volume],
+        ...visitRows(formData),
       ],
     },
     slot
@@ -242,7 +258,8 @@ export async function submitCall(
     from: email,
     rows: [
       ["Work email", email],
-      ["Sent from", "Homepage email box"],
+      ["Sent with", "The homepage email box"],
+      ...visitRows(formData),
     ],
   });
   return { email, ...result };

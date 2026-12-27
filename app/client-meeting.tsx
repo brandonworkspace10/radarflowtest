@@ -73,7 +73,7 @@ export function ClientMeeting() {
 
   return (
     <figure
-      aria-label="Example: Radarflow handles email while you meet a client"
+      aria-label="Example: RadarFlow handles email while you meet a client"
       className={styles.scene}
     >
       <video
@@ -97,7 +97,7 @@ export function ClientMeeting() {
       <figcaption className={styles.notice}>
         <div className={styles.noticeHeader}>
           <Image alt="" height={17} src={radar} width={17} />{" "}
-          <strong translate="no">Radarflow</strong>
+          <strong translate="no">RadarFlow</strong>
           <span>Example</span>
         </div>
         <div className={styles.activity} key={activity.title}>

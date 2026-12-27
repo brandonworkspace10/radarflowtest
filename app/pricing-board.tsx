@@ -18,37 +18,44 @@ const everyPlan = plans.map(() => true as const);
 
 const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
-    name: "Reach",
+    name: "Who we write to",
+    rows: [
+      { label: "Your old leads", values: everyPlan },
+      {
+        label: "New prospects we find for you",
+        values: plans.map(({ newProspects }) => newProspects || null),
+      },
+    ],
+  },
+  {
+    name: "How many",
     rows: [
       {
         label: "People we email",
+        values: plans.map(({ id, emails }) =>
+          id === "monthly"
+            ? `About ${peopleReached(emails)} a month`
+            : `Up to ${pilot.leads}`
+        ),
+      },
+      {
+        label: "Emails, follow-ups included",
         values: plans.map(
           ({ id, emails }) =>
-            `About ${peopleReached(emails)}${id === "monthly" ? " a month" : ""}`
+            `Up to ${formatNumber(emails)}${id === "monthly" ? " a month" : ""}`
         ),
       },
       {
         label: "Follow-ups if they don’t answer",
         values: plans.map(({ followUps }) => followUps),
       },
-      { label: "Follow-up with people who reply", values: everyPlan },
-    ],
-  },
-  {
-    name: "Who we write to",
-    rows: [
-      {
-        label: "New customers we find for you",
-        values: plans.map(({ newBuyers }) => newBuyers || null),
-      },
-      { label: "Your past leads", values: everyPlan },
     ],
   },
   {
     name: "What we handle",
     rows: [
-      { label: "Custom email engine, set up for you", values: everyPlan },
-      { label: "Writing and sending emails", values: everyPlan },
+      { label: "Learning your business first", values: everyPlan },
+      { label: "Writing and sending the emails", values: everyPlan },
       { label: "Managing the follow-ups", values: everyPlan },
       { label: "Answering routine questions", values: everyPlan },
       { label: "Flagging replies that need you", values: everyPlan },
@@ -115,7 +122,7 @@ export function PricingBoard({
         </div>
         <table className={styles.priceTable}>
           <caption className={styles.srOnly}>
-            The pilot, the monthly plan and what each one includes
+            Old-lead recovery, the monthly service and what each one includes
           </caption>
           <thead>
             <tr>
@@ -137,7 +144,9 @@ export function PricingBoard({
                       <span className={styles.planFlag}>Start here</span>
                     )}
                     {plan.id === "monthly" && (
-                      <span className={styles.planFlag}>Adds new buyers</span>
+                      <span className={styles.planFlag}>
+                        Adds new prospects
+                      </span>
                     )}
                   </span>
                   <span className={styles.planName}>{plan.name}</span>
@@ -191,10 +200,9 @@ export function PricingBoard({
         </div>
       </article>
       <p className={styles.priceFoot}>
-        These numbers assume 3 emails to each person. Follow-ups count toward
-        the email limit. The pilot covers up to {pilot.leads} of your past
-        leads, with up to {pilot.emailsPerLead} emails each. The {pilot.days}{" "}
-        days start when your first email goes out.
+        The monthly number assumes 3 emails to each person: a first email and
+        two follow-ups. The {pilot.days} days of old-lead recovery start when
+        your first email goes out, not when you pay.
       </p>
     </div>
   );

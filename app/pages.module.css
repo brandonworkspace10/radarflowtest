@@ -7,12 +7,44 @@
   font-size: clamp(38px, 5.2vw, 74px);
 }
 
-.flush {
-  padding-top: 0;
+.introAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 30px;
 }
 
-.pullUp > div {
-  margin-top: 0;
+/* Where a page sits, for pages under a menu page */
+.trail {
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.trail li + li::before {
+  content: "/";
+  margin-inline: 10px;
+  color: #8794ab;
+}
+
+.trail a {
+  color: var(--deep-blue);
+  font-weight: 600;
+}
+
+.trail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.flush {
+  padding-top: 0;
 }
 
 .note {
@@ -26,7 +58,220 @@
   margin-bottom: 0;
 }
 
-/* Service: each job beside the thing it produces */
+.note a,
+.guide :is(p, li) > a {
+  color: var(--deep-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #275df555;
+  text-underline-offset: 3px;
+}
+
+.note a:hover,
+.guide :is(p, li) > a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* What a service includes, one fact a line */
+.facts {
+  margin-top: clamp(32px, 4vw, 52px);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 2px 28px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+}
+
+.subhead + .facts,
+.guide .facts {
+  margin-top: 22px;
+}
+
+.facts dt {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.facts dd {
+  color: var(--muted);
+}
+
+/* Old-lead recovery */
+.shortSteps {
+  margin-top: clamp(36px, 5vw, 60px);
+  border-bottom: 1px solid var(--line);
+}
+
+.shortSteps li {
+  display: grid;
+  grid-template-columns: clamp(52px, 8vw, 110px) minmax(0, 1fr);
+  padding-block: clamp(20px, 2.2vw, 30px);
+  border-top: 1px solid var(--line);
+}
+
+.shortSteps li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 8px 32px;
+}
+
+.shortSteps h3,
+.ways dt,
+.objections h3 {
+  letter-spacing: -0.035em;
+}
+
+.shortSteps h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.shortSteps p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-top: clamp(32px, 4vw, 52px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.calculatorFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 26px clamp(18px, 2.4vw, 32px);
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.numberField label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.numberField span {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+}
+
+.numberField span[data-prefix]::before {
+  content: attr(data-prefix);
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--muted);
+  font-size: 20px;
+  transform: translateY(-50%);
+}
+
+.numberField span[data-prefix] input {
+  padding-left: 32px;
+}
+
+.numberField input {
+  width: 100%;
+  height: 54px;
+  padding-inline: 16px;
+  border: 1px solid #a9b8d3;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberField input:hover {
+  border-color: var(--deep-blue);
+}
+
+.numberField input:focus-visible {
+  outline: 2px solid var(--deep-blue);
+  outline-offset: 2px;
+}
+
+.numberField small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.estimate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(28px, 3.4vw, 48px);
+  background: var(--deep-blue);
+  color: #dce7ff;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.estimate strong {
+  color: #fff;
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate .breakEven {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff4d;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.fit > div {
+  padding: clamp(22px, 3vw, 38px);
+  border-radius: 24px;
+  background: var(--sky);
+}
+
+.fit > div + div {
+  background: var(--oak);
+}
+
+.fit h3 {
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+
+.fit li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #14306624;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Service: each part of the job beside the thing it produces */
 .jobs {
   display: grid;
   gap: clamp(56px, 7vw, 104px);
@@ -40,17 +285,11 @@
 }
 
 .jobs h2 {
+  text-wrap: balance;
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 680;
   line-height: 1.1;
   letter-spacing: -0.045em;
-}
-
-.jobs h2 span {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--accent-blue);
-  font-weight: 450;
 }
 
 .jobs h2 + p {
@@ -243,9 +482,71 @@
   color: #5d3f1c;
 }
 
-.steps li[data-who="Radarflow"] .who {
+.steps li[data-who="RadarFlow"] .who {
   background: var(--deep-blue);
   color: #fff;
+}
+
+/* The two services, side by side in each step */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.key a {
+  display: grid;
+  min-width: 15em;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: var(--sky);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.key a + a {
+  background: var(--oak);
+}
+
+.key a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.key span {
+  color: #38445a;
+  font-size: 16px;
+  font-weight: 450;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 46em;
+  margin-top: 18px;
+}
+
+.ways div {
+  padding: 14px 20px 16px;
+  border-radius: 14px;
+  background: var(--sky);
+}
+
+.ways div + div {
+  background: var(--oak);
+}
+
+.ways dt {
+  font-weight: 650;
+}
+
+.ways dd {
+  margin-top: 3px;
+  color: #38445a;
+  line-height: 1.45;
 }
 
 /* Solutions */
@@ -294,7 +595,110 @@
   font-weight: 600;
 }
 
-/* Why Radarflow */
+.industries article a {
+  margin-top: 14px;
+}
+
+/* One industry */
+.simpleTable {
+  width: 100%;
+  margin-top: clamp(32px, 4vw, 52px);
+  border-collapse: collapse;
+}
+
+.simpleTable :is(th, td) {
+  padding: 18px 24px 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.simpleTable thead th {
+  padding-block: 0 14px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.simpleTable tbody th {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.simpleTable td {
+  color: var(--muted);
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.samples article {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--sky);
+}
+
+.samples article + article {
+  background: var(--oak);
+}
+
+.samples h3 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.samples h3 + p {
+  color: #38445a;
+  line-height: 1.45;
+}
+
+.objections {
+  margin-top: clamp(32px, 4vw, 52px);
+  border-bottom: 1px solid #bccdeb;
+}
+
+.objections li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 10.5em;
+  align-items: start;
+  gap: 8px 32px;
+  padding-block: 22px;
+  border-top: 1px solid #bccdeb;
+}
+
+.objections h3 {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.objections p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.objections li[data-who="RadarFlow"] .who {
+  background: var(--deep-blue);
+  color: #fff;
+}
+
+.objections li[data-who="You"] .who {
+  background: var(--oak);
+  color: #5d3f1c;
+}
+
+/* Why RadarFlow */
 .compare {
   width: 100%;
   border-collapse: separate;
@@ -311,16 +715,18 @@
 }
 
 .compare :is(th, td) {
-  padding: 19px clamp(12px, 1.8vw, 26px);
+  padding: 17px clamp(10px, 1.2vw, 18px);
   border-top: 1px solid var(--line);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.35;
   text-align: left;
 }
 
 .compare thead :is(th, td) {
   border-top: 0;
-  font-size: 19px;
+  font-size: 18px;
+  line-height: 1.2;
+  vertical-align: bottom;
   font-weight: 650;
   letter-spacing: -0.03em;
 }
@@ -379,7 +785,230 @@
   line-height: 1.55;
 }
 
+.promises.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.6vw, 38px);
+}
+
+.promises a {
+  color: var(--deep-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #275df555;
+  text-underline-offset: 3px;
+}
+
 /* Resources */
+.guides {
+  border-bottom: 1px solid var(--line);
+}
+
+.guides li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px clamp(24px, 5vw, 80px);
+  padding-block: clamp(22px, 2.6vw, 34px);
+  border-top: 1px solid var(--line);
+}
+
+.guides h3 {
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 680;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* The whole row opens the guide. */
+.guides a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.guides li:hover a {
+  color: var(--deep-blue);
+}
+
+.guides p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* A guide: one readable column, with its contents alongside on wide screens */
+.guide {
+  max-width: 1320px;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.guide > * {
+  max-width: 41em;
+}
+
+@media (min-width: 1101px) {
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 41em) minmax(0, 1fr);
+    column-gap: clamp(48px, 7vw, 110px);
+  }
+
+  .guide > * {
+    grid-column: 1;
+  }
+
+  .guide > .contents {
+    position: sticky;
+    top: calc(var(--header-height) + 28px);
+    grid-column: 2;
+    grid-row: 1 / span 60;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .guide > .contents ul {
+    columns: 1;
+  }
+}
+
+.guide h2 {
+  margin-top: clamp(52px, 6vw, 84px);
+  margin-bottom: 18px;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.guide > p + p {
+  margin-top: 18px;
+}
+
+.guide > table {
+  width: 100%;
+  margin-block: 24px;
+  border-collapse: collapse;
+}
+
+.guide > table :is(th, td) {
+  padding: 14px 20px 14px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.guide > table thead th {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.guide > table tbody th {
+  width: 34%;
+  font-weight: 650;
+}
+
+.byline {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.contents {
+  margin-top: 26px;
+  padding: 22px 28px;
+  border-radius: 20px;
+  background: var(--pale);
+}
+
+.contents ul {
+  columns: 2;
+  column-gap: 32px;
+}
+
+.contents li {
+  break-inside: avoid;
+}
+
+.contents a {
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--deep-blue);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contents a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.templates {
+  display: grid;
+  gap: clamp(36px, 4vw, 56px);
+  margin-top: 32px;
+}
+
+.templates li {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.templates h3 {
+  margin-bottom: 14px;
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+
+.templates .letter {
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px #14377c0d;
+}
+
+.templates .letter p {
+  margin-top: 12px;
+}
+
+.templates .letter + p {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.numbered {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.numbered li {
+  padding-left: 0.4em;
+}
+
+.numbered li::marker {
+  color: var(--accent-blue);
+  font-weight: 650;
+}
+
+.aside {
+  margin-top: 36px;
+  padding: 26px 30px 20px;
+  border-radius: 20px;
+  background: var(--oak);
+}
+
+.sourceList {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
 .pick {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -475,11 +1104,33 @@
   font-weight: 600;
 }
 
+@media (max-width: 1100px) {
+  .promises.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .jobs > li,
   .industries article,
+  .calculator,
+  .samples,
   .expect {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guides li,
+  .shortSteps li > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objections li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .objections .who {
+    grid-column: auto;
   }
 
   .panel {
@@ -516,10 +1167,56 @@
   }
 
   .promises,
+  .promises.four,
+  .fit,
+  .ways,
+  .facts div,
   .pick {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .guide {
+    font-size: 18px;
+  }
+
+  .contents ul {
+    columns: 1;
+  }
+
+  .key a {
+    flex: 1 1 100%;
+  }
+
+  .simpleTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .simpleTable :is(tr, th, td) {
+    display: block;
+  }
+
+  .simpleTable tr {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .simpleTable tbody :is(th, td) {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .simpleTable td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink);
+  }
+}
+
+/* Six columns need the room, so this one stacks sooner. */
+@media (max-width: 1080px) {
   .compare thead {
     position: absolute;
     width: 1px;

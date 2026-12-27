@@ -1,28 +1,36 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { examples } from "../examples";
-import { LeadSources } from "../home-sections";
+import { ServicesSection } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
+import { RequestButton } from "../request-button";
 
 export const metadata: Metadata = {
-  title: "Email outreach by industry",
+  title: "Lead follow-up and outreach by industry",
   description:
-    "Managed email outreach for IT services, marketing agencies, recruiting agencies and commercial insurance brokers. Read a sample email for each.",
+    "Sample emails and typical buyers for IT services, marketing agencies, recruiting agencies and commercial insurance brokers.",
+};
+
+/** Industries with a page of their own. Add one only when there’s something
+    specific to say about it. */
+const industryPages: Record<string, string> = {
+  "it-services": "/solutions/it-services",
 };
 
 export default function SolutionsPage() {
   return (
     <PageShell>
-      <PageIntro light="We find business customers" strong="in your industry.">
-        If your customers are other companies and nobody on your team has time
-        to write every email and chase every follow-up, this is for you.
+      <PageIntro
+        action={<RequestButton place="Industries intro" />}
+        light="Email follow-up and outreach"
+        strong="for B2B service companies."
+      >
+        This is for companies whose customers are other companies, and whose
+        team has no time to write every email and chase every follow-up. Here’s
+        who we’d write to in four industries.
       </PageIntro>
-      <section className={`${landing.band} ${styles.flush}`}>
-        <div className={`${landing.inner} ${styles.pullUp}`}>
-          <LeadSources />
-        </div>
-      </section>
       <section
         aria-labelledby="industries-title"
         className={`${landing.band} ${landing.pale}`}
@@ -48,6 +56,14 @@ export default function SolutionsPage() {
                         <dd>{buyer}</dd>
                       </div>
                     </dl>
+                    {industryPages[id] && (
+                      <Link
+                        className={landing.textLink}
+                        href={industryPages[id]}
+                      >
+                        Read more for {industry} companies
+                      </Link>
+                    )}
                   </div>
                   <div className={styles.letter}>
                     <span>Sample first email</span>
@@ -64,6 +80,7 @@ export default function SolutionsPage() {
           </p>
         </div>
       </section>
+      <ServicesSection />
     </PageShell>
   );
 }

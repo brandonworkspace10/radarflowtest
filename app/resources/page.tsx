@@ -1,15 +1,41 @@
 import { Check, X } from "lucide-react";
 import type { Metadata } from "next";
-import { CallLink, Questions } from "../home-sections";
+import Link from "next/link";
+import { QuestionSection } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
+import { RequestButton } from "../request-button";
 import { pilot } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "How to follow up with old leads",
-  description: `How to pick ${pilot.leads} past leads worth following up with, what reply rate to expect, and answers to common questions.`,
+  title: "Following up with old leads and quotes: guides",
+  description:
+    "How to choose which old leads to contact, what to write to them, and what reply rate to expect.",
 };
+
+const guides = [
+  {
+    title: "How to follow up on a quote, with email templates",
+    text: "Seven emails you can copy, when to send each one, and how to work through a pile of old quotes.",
+    href: "/resources/how-to-follow-up-on-a-quote",
+  },
+  {
+    title: `How to pick your ${pilot.leads} old leads`,
+    text: "Who to put on the list, who to leave off and what to write down for each person.",
+    href: "#lead-list",
+  },
+  {
+    title: "How many replies should you expect?",
+    text: "What the average is, and why nobody can promise you a number.",
+    href: "#reply-rates",
+  },
+  {
+    title: "Is it worth it? A calculator",
+    text: "Put in your own numbers and see how many sales would cover the cost.",
+    href: "/old-lead-recovery#calculator",
+  },
+] as const;
 
 const include = [
   "People who asked for a quote and never answered",
@@ -36,10 +62,34 @@ const columns = [
 export default function ResourcesPage() {
   return (
     <PageShell>
-      <PageIntro light="Get more from" strong="the leads you have.">
-        Two short guides to read before you start a pilot, and answers to the
-        questions people ask most.
+      <PageIntro
+        light="Guides to following up"
+        strong="on old quotes and leads."
+      >
+        Start with the quote guide if you want to do it yourself. The rest helps
+        you decide who to contact, what to expect and whether it’s worth paying
+        someone.
       </PageIntro>
+      <section
+        aria-labelledby="guides-title"
+        className={`${landing.band} ${styles.flush}`}
+      >
+        <div className={landing.inner}>
+          <h2 className="sr-only" id="guides-title">
+            All guides
+          </h2>
+          <ul className={styles.guides}>
+            {guides.map(({ title, text, href }) => (
+              <li key={href}>
+                <h3>
+                  <Link href={href}>{title}</Link>
+                </h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section
         aria-labelledby="list-title"
         className={`${landing.band} ${landing.oak}`}
@@ -47,11 +97,11 @@ export default function ResourcesPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="list-title">
-            <span>How to pick</span> your {pilot.leads} leads.
+            <span>How to pick</span> your {pilot.leads} old leads.
           </h2>
           <p className={landing.lead}>
-            Look through your inbox, your quotes and your CRM. You want people
-            who once had a reason to talk to you.
+            Look through your inbox, your quotes and your customer records. You
+            want people who once had a reason to talk to you.
           </p>
           <div className={styles.pick}>
             <div>
@@ -87,7 +137,7 @@ export default function ResourcesPage() {
           <p className={styles.note}>
             Missing a few details is fine. Send what you have.
           </p>
-          <CallLink>Book a call</CallLink>
+          <RequestButton place="Lead list guide" />
         </div>
       </section>
       <section
@@ -101,12 +151,12 @@ export default function ResourcesPage() {
               <span>How many replies</span> should you expect?
             </h2>
             <p className={landing.lead}>
-              Fewer than most ads suggest. Instantly’s benchmark report puts the
-              average cold email reply rate at 3.43%, or about 3 replies for
-              every 100 people.
+              Fewer than most ads suggest. Instantly’s 2026 benchmark report
+              puts the average cold email reply rate at 3.43%, or about 3
+              replies for every 100 people.
             </p>
             <p className={landing.lead}>
-              Past leads already know who you are, which gives you a better
+              Old leads already know who you are, which gives you a better
               reason to write. But nobody can promise you a number, and we
               don’t.
             </p>
@@ -133,18 +183,7 @@ export default function ResourcesPage() {
           </figure>
         </div>
       </section>
-      <section
-        aria-labelledby="questions-title"
-        className={`${landing.band} ${landing.pale}`}
-        id="questions"
-      >
-        <div className={`${landing.inner} ${landing.faq}`}>
-          <h2 className={landing.title} id="questions-title">
-            <span>Common</span> questions.
-          </h2>
-          <Questions />
-        </div>
-      </section>
+      <QuestionSection light="Common" strong="questions." tone={landing.pale} />
     </PageShell>
   );
 }

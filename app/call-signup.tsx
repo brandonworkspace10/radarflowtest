@@ -1,21 +1,38 @@
 "use client";
 
 import { ArrowRight, Lock } from "lucide-react";
-import { useActionState } from "react";
+import { type ReactNode, useActionState, useEffect } from "react";
+import { KnownEmail } from "./demo-form";
 import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
 import { formatNumber, pilot } from "./site-data";
 import { submitCall } from "./submit-demo";
+import { countStep, VisitFields } from "./visit";
 
-export function CallSignup({ contactEmail }: { contactEmail?: string }) {
+export function CallSignup({
+  contactEmail,
+  pickTime,
+}: {
+  contactEmail?: string;
+  /** Opens the booking window, for someone who wants to choose a time now. */
+  pickTime: ReactNode;
+}) {
   const [state, action, pending] = useActionState(submitCall, null);
+  const status = state?.status;
   const instead = contactEmail
     ? `Email ${contactEmail} instead.`
     : "Please try again later.";
 
+  useEffect(() => {
+    if (status === "sent") {
+      countStep("Request sent", "Homepage email box");
+    }
+  }, [status]);
+
   return (
     <div className={styles.signup}>
       <form action={action} className={styles.signupForm}>
+        <VisitFields />
         <input
           aria-describedby="call-terms call-status"
           aria-label="Work email"
@@ -30,24 +47,29 @@ export function CallSignup({ contactEmail }: { contactEmail?: string }) {
           type="email"
         />
         <button className={styles.cta} disabled={pending} type="submit">
-          {pending ? "Sending…" : "Book a call"}{" "}
+          {pending ? "Sending…" : "Request a call"}{" "}
           <ArrowRight aria-hidden size={18} />
         </button>
       </form>
       <p className={styles.trialNote} id="call-terms">
-        <Lock aria-hidden size={12} />${formatNumber(pilot.price)} for a{" "}
-        {pilot.days}-day pilot · Calls are free
+        <Lock aria-hidden size={12} />${formatNumber(pilot.price)} for{" "}
+        {pilot.days} days · Nothing renews · Calls are free
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
-        {state?.status === "sent" &&
-          `Request sent. Your ticket is ${state.ticket}. We’ll write to ${state.email} to set up your call.`}
-        {state?.status === "duplicate" &&
-          `We already have your request, ticket ${state.ticket}. We’ll write to ${state.email}.`}
-        {state?.status === "invalid" && "Enter a valid work email address."}
-        {(state?.status === "unavailable" || state?.status === "failed") &&
+        {status === "sent" &&
+          `Request sent. Your ticket is ${state?.ticket}. We’ll write to ${state?.email} to set up your call.`}
+        {status === "duplicate" &&
+          `We already have your request, ticket ${state?.ticket}. We’ll write to ${state?.email}.`}
+        {status === "invalid" && "Enter a valid work email address."}
+        {(status === "unavailable" || status === "failed") &&
           `We couldn’t send your request. ${instead}`}
       </p>
-      {state?.status === "duplicate" && (
+      {(status === "sent" || status === "duplicate") && (
+        <KnownEmail.Provider value={state?.email ?? ""}>
+          {pickTime}
+        </KnownEmail.Provider>
+      )}
+      {state && status === "duplicate" && (
         <NoteForm email={state.email} form="signup" key={state.email} />
       )}
     </div>

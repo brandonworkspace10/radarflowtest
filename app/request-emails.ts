@@ -44,7 +44,7 @@ function brandedEmail({
     : "";
 
   return {
-    html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;padding:0;background:#e9f0ff;${font}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9f0ff"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-radius:20px;background:#ffffff"><tr><td style="padding:32px 32px 16px;${font}"><table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:28px"><tr><td><img src="${siteUrl}/icon-192.png" width="32" height="32" alt="" style="display:block"></td><td style="padding-left:10px;color:#101728;font-size:20px;font-weight:700;letter-spacing:-0.03em;${font}">Radarflow</td></tr></table><h1 style="margin:0 0 16px;color:#101728;font-size:28px;line-height:1.15;letter-spacing:-0.04em">${escapeHtml(heading)}</h1>${paragraphs(intro)}${table}${paragraphs(outro)}</td></tr></table><p style="margin:20px 0 0;font-size:13px;${font}"><a href="${siteUrl}" style="color:#275df5;text-decoration:none">radarflow.tech</a></p></td></tr></table></body></html>`,
+    html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;padding:0;background:#e9f0ff;${font}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9f0ff"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-radius:20px;background:#ffffff"><tr><td style="padding:32px 32px 16px;${font}"><table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:28px"><tr><td><img src="${siteUrl}/icon-192.png" width="32" height="32" alt="" style="display:block"></td><td style="padding-left:10px;color:#101728;font-size:20px;font-weight:700;letter-spacing:-0.03em;${font}">RadarFlow</td></tr></table><h1 style="margin:0 0 16px;color:#101728;font-size:28px;line-height:1.15;letter-spacing:-0.04em">${escapeHtml(heading)}</h1>${paragraphs(intro)}${table}${paragraphs(outro)}</td></tr></table><p style="margin:20px 0 0;font-size:13px;${font}"><a href="${siteUrl}" style="color:#275df5;text-decoration:none">radarflow.tech</a></p></td></tr></table></body></html>`,
     text: [
       heading,
       "",
@@ -73,7 +73,7 @@ export function visitorEmail(quote: boolean, ticket: string, slot?: string) {
     return brandedEmail({
       heading: "We got your quote request",
       intro: [
-        "Thanks for asking about Radarflow. We’ll look at who you want to reach and how many emails you need, then email you about pricing.",
+        "Thanks for asking about RadarFlow. We’ll look at who you want to reach and how many emails you need, then email you about pricing.",
       ],
       rows: [ticketRow],
       outro: ["Didn’t ask for this? You can ignore this email."],
@@ -83,14 +83,14 @@ export function visitorEmail(quote: boolean, ticket: string, slot?: string) {
     heading: "We got your call request",
     intro: [
       slot
-        ? "Thanks for asking for a call with Radarflow. We’ll email you to confirm the time."
-        : "Thanks for asking for a call with Radarflow. We’ll email you to set up a time.",
+        ? "Thanks for asking for a call with RadarFlow. We’ll email you to confirm the time."
+        : "Thanks for asking for a call with RadarFlow. We’ll email you to set up a time.",
     ],
     rows: slot
       ? [ticketRow, ["The time you picked, not confirmed yet", slot]]
       : [ticketRow],
     outro: [
-      "On the call we’ll go through your list of past leads and tell you if a pilot is worth it.",
+      "On the call we’ll talk about who you want to reach and tell you which service fits, or if neither does.",
       "Didn’t ask for this? You can ignore this email.",
     ],
   });

@@ -11,6 +11,13 @@ import { pages } from "./site-data";
 
 export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
   const pathname = usePathname();
+  // A guide or an industry page still lights up its place in the menu.
+  const current = (href: string) => {
+    if (pathname === href) {
+      return "page";
+    }
+    return pathname.startsWith(`${href}/`) ? "true" : undefined;
+  };
   const [menuOpen, setMenuOpen] = useState(false);
   const navigation = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -49,9 +56,9 @@ export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
   return (
     <header className={styles.header}>
       <nav aria-label="Main" className={styles.nav}>
-        <Link aria-label="Radarflow home" className={styles.brand} href="/">
+        <Link aria-label="RadarFlow home" className={styles.brand} href="/">
           <Image alt="" height={32} src={radar} width={32} />
-          <span>Radarflow</span>
+          <span>RadarFlow</span>
         </Link>
         <div className={styles.navigation} ref={navigation}>
           <button
@@ -68,7 +75,7 @@ export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
           <div className={styles.navLinks} data-open={menuOpen} id="nav-links">
             {pages.map(([label, href]) => (
               <Link
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={current(href)}
                 className={styles.navLink}
                 href={href}
                 key={href}

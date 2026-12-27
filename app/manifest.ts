@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Radarflow",
-    short_name: "Radarflow",
+    name: "RadarFlow",
+    short_name: "RadarFlow",
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

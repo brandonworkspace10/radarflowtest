@@ -33,9 +33,13 @@ import styles from "./page.module.css";
 import { formatNumber, pilot } from "./site-data";
 import { submitDemo } from "./submit-demo";
 import { TimePicker } from "./time-picker";
+import { countStep, VisitFields } from "./visit";
 
-const audienceIcons = [Search, Users, Layers] as const;
+const audienceIcons = [Users, Search, Layers] as const;
 const SelectedVolume = createContext("");
+
+/** An address the visitor already typed, so they don’t type it twice. */
+export const KnownEmail = createContext("");
 
 export function QuotePicker({ children }: { children: ReactNode }) {
   const [volume, setVolume] = useState("");
@@ -80,7 +84,7 @@ const panels = {
     outreach: {
       lead: "See who we’d email",
       accent: "for you",
-      text: "Tell us who you want to reach. On the call we’ll go through your list and tell you if a pilot is worth it.",
+      text: "Tell us who you want to reach. On the call we’ll tell you which service fits, or if neither does.",
       points: [],
     },
     details: {
@@ -88,9 +92,9 @@ const panels = {
       accent: "that works for you",
       text: "Here’s what we’ll do on the call.",
       points: [
-        "Go through your list of past leads",
         "Talk about what you sell and who buys it",
-        "Tell you if a pilot is worth it",
+        "Go through the old leads you have",
+        "Tell you which service fits, or if neither does",
       ],
     },
     done: {
@@ -100,7 +104,7 @@ const panels = {
       points: [
         "Check your inbox for a note from us",
         "We’ll email you to confirm the time",
-        "Have your list of past leads ready for the call",
+        "Have your list of old leads ready if you have one",
       ],
     },
   },
@@ -157,8 +161,8 @@ function DemoIntro({ quote, stage }: { quote: boolean; stage: Stage }) {
       {!quote && stage === "outreach" && (
         <div className={styles.demoBadges}>
           <span>
-            <CalendarDays aria-hidden size={14} /> ${formatNumber(pilot.price)}{" "}
-            for a {pilot.days}-day pilot
+            <CalendarDays aria-hidden size={14} /> Starts at $
+            {formatNumber(pilot.price)} for {pilot.days} days
           </span>
           <span>
             <Lock aria-hidden size={13} /> Nothing to pay to book
@@ -226,6 +230,8 @@ export function DemoForm({
 }) {
   const [showDetails, setShowDetails] = useState(false);
   const initialVolume = useContext(SelectedVolume);
+  const knownEmail = useContext(KnownEmail);
+  const formName = quote ? "Custom quote" : "Booking window";
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<DemoResult | "no-time" | null>(null);
   const [email, setEmail] = useState("");
@@ -245,6 +251,7 @@ export function DemoForm({
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!showDetails) {
+      countStep("Booking form started", formName);
       changeStep(true);
       return;
     }
@@ -264,6 +271,9 @@ export function DemoForm({
         const answer = await submitDemo(data);
         setTicket(answer.ticket);
         setResult(answer.status);
+        if (answer.status === "sent") {
+          countStep("Request sent", formName);
+        }
       } catch {
         setResult("failed");
       }
@@ -291,6 +301,7 @@ export function DemoForm({
         onSubmit={handleSubmit}
       >
         <input name="intent" type="hidden" value={quote ? "quote" : "demo"} />
+        <VisitFields />
         <h3 className={styles.demoStep} ref={heading} tabIndex={-1}>
           <span>Step {showDetails ? 2 : 1} of 2</span>
           {showDetails ? "Your contact details" : "Tell us about your outreach"}
@@ -310,7 +321,7 @@ export function DemoForm({
             })}
           </fieldset>
           <label>
-            How many emails per month, including follow-ups?
+            How many emails a month, including follow-ups?
             <span className="relative block">
               <select defaultValue={initialVolume} name="volume" required>
                 <option disabled value="">
@@ -348,6 +359,7 @@ export function DemoForm({
             Work email
             <input
               autoComplete="email"
+              defaultValue={knownEmail}
               maxLength={254}
               name="email"
               placeholder="alex@company.com"

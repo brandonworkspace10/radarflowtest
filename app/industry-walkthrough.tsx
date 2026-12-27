@@ -5,19 +5,27 @@ import { useState } from "react";
 import { examples } from "./examples";
 import styles from "./landing.module.css";
 
+const kinds = ["An old lead", "A new prospect"] as const;
 const replies = ["Asks a question", "Needs your call", "Opts out"] as const;
 
-export function IndustryWalkthrough() {
+type Kind = (typeof kinds)[number];
+
+/** A sample campaign for each industry. Without `only`, visitors can switch
+    between the two services. */
+export function IndustryWalkthrough({ only }: { only?: Kind }) {
+  const [kind, setKind] = useState<Kind>(only ?? kinds[0]);
   const [selected, setSelected] = useState<(typeof examples)[number]>(
     examples[0]
   );
   const [reply, setReply] = useState<(typeof replies)[number]>(replies[0]);
+  const isOldLead = kind === "An old lead";
+  const sample = isOldLead ? selected.oldLead : selected;
 
   const outcomes = {
     "Asks a question": {
       message: selected.question,
       icon: CornerUpLeft,
-      title: "Radarflow answers",
+      title: "RadarFlow answers",
       text: selected.answer,
       note: "Written from details you’ve approved.",
     },
@@ -25,7 +33,7 @@ export function IndustryWalkthrough() {
       message: selected.decision,
       icon: Flag,
       title: "Flagged for you",
-      text: "Radarflow doesn’t guess. The follow-ups stop and the question goes to you.",
+      text: "RadarFlow doesn’t guess. The follow-ups stop and the question goes to you.",
       note: "You reply when you’re ready.",
     },
     "Opts out": {
@@ -40,23 +48,44 @@ export function IndustryWalkthrough() {
 
   return (
     <>
-      <fieldset className={styles.industries}>
-        <legend>Pick your industry</legend>
-        {examples.map((example) => (
-          <button
-            aria-controls="sample-campaign"
-            aria-pressed={example === selected}
-            key={example.industry}
-            onClick={() => {
-              setSelected(example);
-              setReply(replies[0]);
-            }}
-            type="button"
-          >
-            {example.industry}
-          </button>
-        ))}
-      </fieldset>
+      <div className={styles.pickers}>
+        {!only && (
+          <fieldset className={styles.industries}>
+            <legend>Who are we writing to?</legend>
+            {kinds.map((option) => (
+              <button
+                aria-controls="sample-campaign"
+                aria-pressed={option === kind}
+                key={option}
+                onClick={() => {
+                  setKind(option);
+                  setReply(replies[0]);
+                }}
+                type="button"
+              >
+                {option}
+              </button>
+            ))}
+          </fieldset>
+        )}
+        <fieldset className={styles.industries}>
+          <legend>Pick your industry</legend>
+          {examples.map((example) => (
+            <button
+              aria-controls="sample-campaign"
+              aria-pressed={example === selected}
+              key={example.industry}
+              onClick={() => {
+                setSelected(example);
+                setReply(replies[0]);
+              }}
+              type="button"
+            >
+              {example.industry}
+            </button>
+          ))}
+        </fieldset>
+      </div>
       <article
         aria-label="Sample campaign"
         className={styles.campaign}
@@ -64,30 +93,30 @@ export function IndustryWalkthrough() {
       >
         <dl aria-live="polite" className={styles.target}>
           <div>
-            <dt>We’d look for</dt>
-            <dd>{selected.company}</dd>
+            <dt>{isOldLead ? "They work at" : "We’d look for"}</dt>
+            <dd>{sample.company}</dd>
           </div>
           <div>
             <dt>We’d write to</dt>
-            <dd>{selected.buyer}</dd>
+            <dd>{sample.buyer}</dd>
           </div>
           <div>
-            <dt>Because</dt>
-            <dd className={styles.reason}>{selected.reason}</dd>
+            <dt>{isOldLead ? "What happened" : "Because"}</dt>
+            <dd className={styles.reason}>{sample.reason}</dd>
           </div>
         </dl>
         <ol className={styles.thread}>
           <li>
             <h3>First email</h3>
             <div className={styles.mail}>
-              <strong>{selected.subject}</strong>
-              <p>{selected.first}</p>
+              <strong>{sample.subject}</strong>
+              <p>{sample.first}</p>
             </div>
           </li>
           <li>
             <h3>No reply, so we follow up</h3>
             <div className={styles.mail}>
-              <p>{selected.followUp}</p>
+              <p>{sample.followUp}</p>
             </div>
           </li>
           <li>
@@ -120,8 +149,8 @@ export function IndustryWalkthrough() {
         </ol>
       </article>
       <p className={styles.sampleNote}>
-        Sample campaigns. Yours is written from what we learn about your
-        business.
+        Sample campaigns, not real customers. Yours is written from what we
+        learn about your business.
       </p>
     </>
   );

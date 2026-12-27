@@ -2,20 +2,21 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
-import { siteUrl } from "./site-data";
+import { definition, siteUrl } from "./site-data";
+import { OrganizationData } from "./structured-data";
+import { VisitSource } from "./visit";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   // "./" resolves to each page's own address, so search engines list the main domain only.
   alternates: { canonical: "./" },
-  openGraph: { siteName: "Radarflow", type: "website", url: "./" },
+  openGraph: { siteName: "RadarFlow", type: "website", url: "./" },
   twitter: { card: "summary_large_image" },
   title: {
-    default: "Radarflow: managed email follow-up and new leads",
-    template: "%s | Radarflow",
+    default: "B2B lead follow-up and prospecting, done for you | RadarFlow",
+    template: "%s | RadarFlow",
   },
-  description:
-    "Radarflow finds potential customers, identifies decision-makers, and handles targeted email outreach and follow-ups to bring new business opportunities to you.",
+  description: definition,
 };
 
 export default function RootLayout({
@@ -26,7 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <OrganizationData />
         {children}
+        <VisitSource />
         <Analytics />
       </body>
     </html>

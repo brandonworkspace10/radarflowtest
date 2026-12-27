@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { pages, siteUrl, updated } from "./site-data";
+import { siteUrl, updated } from "./site-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [["Home", "/"] as const, ...pages].map(([, path]) => ({
+  return Object.entries(updated).map(([path, lastModified]) => ({
     url: path === "/" ? siteUrl : `${siteUrl}${path}`,
-    lastModified: updated[path],
+    lastModified,
   }));
 }

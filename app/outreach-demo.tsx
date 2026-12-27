@@ -24,7 +24,7 @@ const steps = [
     color: "#7c3aed",
     title: "Not sure who makes the decision?",
     detail:
-      "Radarflow finds companies that fit your criteria and identifies who can approve the purchase.",
+      "RadarFlow finds companies that fit your criteria and identifies who can approve the purchase.",
     seconds: 5,
   },
   {
@@ -34,7 +34,7 @@ const steps = [
     color: "#087f66",
     title: "Still writing every email by hand?",
     detail:
-      "Radarflow writes and sends an introduction tailored to each buyer’s role and company.",
+      "RadarFlow writes and sends an introduction tailored to each buyer’s role and company.",
     seconds: 5.5,
   },
   {
@@ -44,7 +44,7 @@ const steps = [
     color: "#c45c09",
     title: "Losing track of follow-ups?",
     detail:
-      "Radarflow sends follow-ups on schedule and stops as soon as someone replies or opts out.",
+      "RadarFlow sends follow-ups on schedule and stops as soon as someone replies or opts out.",
     seconds: 6.5,
   },
   {
@@ -54,7 +54,7 @@ const steps = [
     color: "#c13776",
     title: "Interested buyers buried in your inbox?",
     detail:
-      "Radarflow answers routine questions using details you approve and flags replies that need your attention.",
+      "RadarFlow answers routine questions using details you approve and flags replies that need your attention.",
     seconds: 5.5,
   },
 ] as const;
@@ -259,7 +259,7 @@ export function OutreachDemo() {
 
   return (
     <figure
-      aria-label="How Radarflow manages your outreach"
+      aria-label="How RadarFlow manages your outreach"
       className={styles.demo}
       data-playing={playing}
       data-ready={ready}
@@ -291,7 +291,7 @@ export function OutreachDemo() {
             )}
           </div>
           <div className={styles.badge}>
-            Find prospects. Manage conversations. Win customers.
+            Old leads first. New prospects next.
           </div>
         </div>
       </div>

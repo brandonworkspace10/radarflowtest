@@ -87,7 +87,7 @@
 }
 
 .navLink:hover,
-.navLink[aria-current="page"] {
+.navLink[aria-current] {
   background: #275df50d;
   color: var(--accent-blue);
 }
