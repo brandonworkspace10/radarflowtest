@@ -13,6 +13,7 @@ import shared from "./home-sections.module.css";
 import radar from "./icon.svg";
 import { IndustryWalkthrough } from "./industry-walkthrough";
 import styles from "./landing.module.css";
+import { LeadGrid } from "./lead-grid";
 import parts from "./pages.module.css";
 import { PricingBoard } from "./pricing-board";
 import {
@@ -300,7 +301,6 @@ export function CallLink({ children }: { children: ReactNode }) {
 }
 
 function PilotOffer() {
-  const leads = Array.from({ length: pilot.leads }, (_, index) => index);
   return (
     <section
       aria-labelledby="pilot-title"
@@ -326,11 +326,7 @@ function PilotOffer() {
               start when your first email goes out, not when you pay.
             </p>
           </div>
-          <div aria-hidden="true" className={styles.leads}>
-            {leads.map((lead) => (
-              <i key={lead} />
-            ))}
-          </div>
+          <LeadGrid count={pilot.leads} />
         </div>
         <div className={styles.plans}>
           <h3>What it costs</h3>

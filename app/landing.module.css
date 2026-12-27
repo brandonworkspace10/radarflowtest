@@ -488,6 +488,42 @@
     center / contain no-repeat;
 }
 
+.leads[data-fill="empty"] i {
+  opacity: 0;
+}
+
+.leads[data-fill="filling"] i {
+  animation: ripple-lead 1500ms linear calc(var(--distance) * 90ms) both;
+}
+
+/* Each profile rises on the wave, is carried outward, then bobs to rest at its
+   normal size and place. */
+@keyframes ripple-lead {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * -9px), calc(var(--y) * -9px))
+      scale(0.5);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 4px), calc(var(--y) * 4px)) scale(1.14);
+    animation-timing-function: ease-in-out;
+  }
+  52% {
+    transform: translate(calc(var(--x) * -2.5px), calc(var(--y) * -2.5px))
+      scale(0.91);
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) scale(1.04);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
 .plans {
   margin-top: clamp(56px, 7vw, 100px);
 }
