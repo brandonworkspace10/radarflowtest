@@ -1,5 +1,5 @@
 import { CallSignup } from "./call-signup";
-import { Meeting, Offers, ServiceStory } from "./home-sections";
+import { LearnFirst, Meeting, Offers, ServiceStory } from "./home-sections";
 import { OutreachDemo } from "./outreach-demo";
 import styles from "./page.module.css";
 import { PageShell } from "./page-shell";
@@ -13,14 +13,14 @@ export default function Page() {
           <div className={styles.copy}>
             <p className={styles.eyebrow}>Fully managed, done for you</p>
             <h1 id="hero-title">
-              <span>We follow up with</span> your leads,{" "}
-              <em>or find you new ones.</em>
+              <span>Your next customer</span> may already be{" "}
+              <em>in your inbox.</em>
             </h1>
             <p className={styles.summary}>
-              We build a custom email engine for your business and run it for
-              you. It follows up with leads that went quiet, and on the monthly
-              plan it also writes to new buyers we find. You take the calls with
-              people who are interested.
+              You worked hard for every quote, but following up takes time you
+              don’t have. We follow up with your leads and find you new ones.
+              First we get on a call and learn your business. Then we build your
+              email engine, run it, and pass interested people to you.
             </p>
             <CallSignup contactEmail={contact} />
           </div>
@@ -28,6 +28,7 @@ export default function Page() {
         </section>
         <Meeting />
       </div>
+      <LearnFirst />
       <ServiceStory />
       <Offers />
     </PageShell>

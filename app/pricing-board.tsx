@@ -21,23 +21,17 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
     name: "Reach",
     rows: [
       {
-        label: "People reached",
+        label: "People we email",
         values: plans.map(
           ({ id, emails }) =>
             `About ${peopleReached(emails)}${id === "monthly" ? " a month" : ""}`
         ),
       },
       {
-        label: "Emails sent",
-        values: plans.map(
-          ({ id, emails }) =>
-            `Up to ${formatNumber(emails)}${id === "monthly" ? " a month" : ""}`
-        ),
-      },
-      {
-        label: "Follow-ups per person",
+        label: "Follow-ups if they don’t answer",
         values: plans.map(({ followUps }) => followUps),
       },
+      { label: "Follow-up with people who reply", values: everyPlan },
     ],
   },
   {
@@ -199,7 +193,7 @@ export function PricingBoard({
         </div>
       </article>
       <p className={styles.priceFoot}>
-        People reached assumes 3 emails each. Follow-ups count toward the email
+        These numbers assume 3 emails to each person. Follow-ups count toward the email
         limit. The pilot covers up to {pilot.leads} of your past leads, with up
         to {pilot.emailsPerLead} emails each. The {pilot.days} days start when
         your first email goes out.

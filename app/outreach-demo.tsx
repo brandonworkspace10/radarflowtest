@@ -290,7 +290,9 @@ export function OutreachDemo() {
               <OfficeMotion coffee playing={playing} standby={!sipping} />
             )}
           </div>
-          <div className={styles.badge}>Radarflow, on your follow-ups</div>
+          <div className={styles.badge}>
+            Follow-up systems, built and run for you
+          </div>
         </div>
       </div>
     </figure>

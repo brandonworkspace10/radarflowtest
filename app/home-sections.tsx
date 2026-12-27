@@ -13,6 +13,7 @@ import shared from "./home-sections.module.css";
 import radar from "./icon.svg";
 import { IndustryWalkthrough } from "./industry-walkthrough";
 import styles from "./landing.module.css";
+import parts from "./pages.module.css";
 import { PricingBoard } from "./pricing-board";
 import {
   faq,
@@ -69,7 +70,8 @@ export function Meeting() {
       <div className={styles.inner}>
         <div>
           <h2 className={styles.title} id="service-title">
-            <span>You’re with a client.</span> The outreach still goes out.
+            <span>You do the work you’re great at.</span> We keep the
+            follow-ups going.
           </h2>
           <p className={styles.lead}>
             Most outreach stops the week you get busy. Radarflow keeps writing
@@ -82,6 +84,48 @@ export function Meeting() {
         </div>
         <div className={shared.wrapTokens}>
           <ClientMeeting />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const callQuestions = [
+  {
+    title: "Who’s your target audience?",
+    text: "The customers you want more of, so we write to the right people.",
+  },
+  {
+    title: "How do you get customers now?",
+    text: "What already works for you, so we build on it.",
+  },
+  {
+    title: "How does a lead become a customer?",
+    text: "Your steps from first reply to paying customer, so our follow-ups fit.",
+  },
+] as const;
+
+export function LearnFirst() {
+  return (
+    <section
+      aria-labelledby="learn-title"
+      className={`${styles.band} ${styles.oak}`}
+      id="learn"
+    >
+      <div className={styles.inner}>
+        <h2 className={styles.title} id="learn-title">
+          <span>First, we get on a call</span> and learn your business.
+        </h2>
+        <div className={parts.promises}>
+          {callQuestions.map(({ title, text }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div className={styles.more}>
+          <CallLink>Book a call</CallLink>
         </div>
       </div>
     </section>
