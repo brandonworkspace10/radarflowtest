@@ -10,6 +10,7 @@ import {
   demoVolumes,
 } from "./demo-options";
 import { type Row, teamEmail, visitorEmail } from "./request-emails";
+import { contact } from "./site-data";
 
 const singleLine = z
   .string()
@@ -201,6 +202,8 @@ async function sendRequest(
     await sendEmail(config.data, `visitor-${key}`, {
       ...visitorEmail(quote, ticket, slot),
       to: visitor,
+      // The sending domain can't receive mail, so point replies somewhere that can.
+      replyTo: z.email().safeParse(contact).data,
       subject: `[${ticket}] We got your ${quote ? "quote" : "call"} request`,
     });
   }
