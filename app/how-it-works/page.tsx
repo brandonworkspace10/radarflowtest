@@ -6,7 +6,7 @@ import styles from "../pages.module.css";
 import { formatNumber, pilot, plans } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "How it works",
+  title: `How the ${pilot.days}-day follow-up pilot works`,
   description: `How a Radarflow pilot runs, from sending up to ${pilot.leads} past leads to seeing who replies over ${pilot.days} days.`,
 };
 
@@ -39,7 +39,7 @@ const steps = [
   {
     who: "You",
     title: "Decide what’s next",
-    text: `The pilot ends on its own and nothing renews. If it worked for you, keep going for $${formatNumber(plans[1].price)} a month.`,
+    text: `The pilot ends on its own and nothing renews. If it worked for you, keep going for $${formatNumber(plans[1].price)} a month, and we’ll find new buyers for you too.`,
   },
 ] as const;
 

@@ -53,9 +53,11 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
     name: "What we handle",
     rows: [
-      { label: "Learning your business", values: everyPlan },
+      { label: "Custom email engine, set up for you", values: everyPlan },
       { label: "Writing and sending emails", values: everyPlan },
+      { label: "Managing the follow-ups", values: everyPlan },
       { label: "Answering routine questions", values: everyPlan },
+      { label: "Flagging replies that need you", values: everyPlan },
     ],
   },
 ];

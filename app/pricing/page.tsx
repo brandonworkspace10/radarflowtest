@@ -3,11 +3,11 @@ import { PricingSection, Questions } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageShell } from "../page-shell";
 import { RequestButton } from "../request-button";
-import { faq, pilot, pricingAnswer } from "../site-data";
+import { faq, formatNumber, pilot, plans, pricingDescription } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Pricing",
-  description: pricingAnswer,
+  title: `Pricing: $${formatNumber(pilot.price)} pilot, then $${formatNumber(plans[1].price)} a month`,
+  description: pricingDescription,
 };
 
 const billingQuestions: readonly string[] = [

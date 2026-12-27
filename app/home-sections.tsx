@@ -25,7 +25,7 @@ import {
 
 const sources = [
   {
-    name: "Leads that went quiet",
+    name: "Leads you already have",
     artwork: "contacts",
     text: "Old quotes, past inquiries, people who said “maybe next quarter.” We pick up from the original conversation.",
     give: "Your list of past leads",
@@ -34,7 +34,7 @@ const sources = [
     href: "/#pilot",
   },
   {
-    name: "Buyers you haven’t met",
+    name: "New leads we find for you",
     artwork: "buyers",
     text: "Tell us which companies you want. We work out who makes the buying decision and write to that person.",
     give: "A description of your ideal customer",
@@ -45,11 +45,11 @@ const sources = [
 ] as const;
 
 const handledByRadarflow = [
-  "Learns what you sell and who you serve",
-  "Finds the companies and the right person",
+  "Builds your email engine around what you sell",
+  "Works your past leads, and finds new buyers on the monthly plan",
   "Writes and sends the first email",
-  "Follows up on schedule, and stops when they reply",
-  "Answers routine questions",
+  "Manages the follow-ups, and stops when they reply",
+  "Answers routine questions, and flags the rest for you",
   "Keeps past opt-outs off the list",
 ] as const;
 
@@ -169,7 +169,7 @@ export function ServiceStory() {
       >
         <div className={styles.inner}>
           <h2 className={styles.title} id="solutions-title">
-            <span>Two places to find</span> your next customer.
+            <span>Two ways to go after</span> extra revenue.
           </h2>
           <LeadSources />
           <More href="/solutions">See examples by industry</More>
@@ -342,7 +342,7 @@ export function Offers() {
             </h2>
             <More href="/resources">See all questions and guides</More>
           </div>
-          <Questions items={faq.slice(0, 5)} />
+          <Questions items={faq.slice(0, 6)} />
         </div>
       </section>
     </>

@@ -46,6 +46,9 @@ export const peopleReached = (emails: number) =>
 
 export const pricingAnswer = `The pilot is $${formatNumber(pilot.price)} for ${pilot.days} days and covers up to ${pilot.leads} past leads. After that, it’s $${formatNumber(monthly.price)} a month for up to ${formatNumber(monthly.emails)} emails, including follow-ups and finding new buyers. Both are fully managed.`;
 
+/** Shorter than pricingAnswer, so search results show all of it. */
+export const pricingDescription = `Start with a $${formatNumber(pilot.price)}, ${pilot.days}-day pilot on up to ${pilot.leads} past leads. Then $${formatNumber(monthly.price)} a month for up to ${formatNumber(monthly.emails)} emails, new buyers included.`;
+
 export const leadSources =
   "For the pilot, yes. It uses leads you already have, like old quotes and past inquiries. On the monthly plan we can also find new buyers for you, or do both.";
 
@@ -64,12 +67,13 @@ export const pages = [
 export const faq = [
   [
     "Is this software?",
-    "No. It’s a service, and there’s nothing for you to log in to or learn. We use AI to help write and send the emails. You approve the facts we can use, and we run the outreach for you.",
+    "No. We build your email engine and run it for you, so there’s nothing to log in to or learn. We use AI to help write and send the emails. You approve the facts we can use, and we run the outreach for you.",
   ],
   [
     "How does the pilot work?",
     `Book a call first. If it’s a fit, the pilot is $${formatNumber(pilot.price)}. You send us up to ${pilot.leads} past leads, and we email each one up to ${pilot.emailsPerLead} times. The ${pilot.days} days start when your first email goes out, not when you pay.`,
   ],
+  ["Do I need a lead list?", leadSources],
   [
     `What happens after the ${pilot.days} days?`,
     `The emails stop, and nothing renews on its own. If you want to keep going, it’s $${formatNumber(monthly.price)} a month.`,
@@ -79,7 +83,6 @@ export const faq = [
     "Are replies or bookings guaranteed?",
     "No. We manage the outreach, but each buyer decides whether to respond or move forward.",
   ],
-  ["Do I need a lead list?", leadSources],
   [
     "What counts toward my email limit?",
     "Each first email and each automatic follow-up counts as one email. The limit covers emails sent, not unique contacts or guaranteed delivery. Replies you receive and our answers to them don’t count.",

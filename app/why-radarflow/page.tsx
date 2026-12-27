@@ -5,7 +5,7 @@ import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Why Radarflow" },
+  title: "Why Radarflow, not email software",
   description:
     "Compare Radarflow with doing outreach yourself or running email software, and see what we will and won’t do.",
 };
@@ -32,7 +32,7 @@ const promises = [
   },
   {
     title: "We don’t promise results",
-    text: "Each buyer decides whether to reply. That’s why you start with a 30-day pilot, not a contract.",
+    text: "Each buyer decides whether to reply. That’s why you start with a 30-day pilot that ends on its own.",
   },
 ] as const;
 

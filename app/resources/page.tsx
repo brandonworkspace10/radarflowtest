@@ -7,7 +7,7 @@ import styles from "../pages.module.css";
 import { pilot } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: "How to follow up with old leads",
   description: `How to pick ${pilot.leads} past leads worth following up with, what reply rate to expect, and answers to common questions.`,
 };
 
