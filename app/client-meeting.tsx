@@ -12,7 +12,7 @@ import styles from "./home-sections.module.css";
 import radar from "./icon.svg";
 
 const activities = [
-  { title: "Introduction sent", detail: "Facilities manager", icon: Send },
+  { title: "Introduction sent", detail: "Director of operations", icon: Send },
   {
     title: "Follow-up scheduled",
     detail: "If there’s no reply",

@@ -8,7 +8,7 @@ import styles from "../pages.module.css";
 export const metadata: Metadata = {
   title: "Email outreach by industry",
   description:
-    "Managed email outreach for pest control, cleaning, IT services, staffing, marketing agencies and manufacturing. Read a sample email for each.",
+    "Managed email outreach for IT services, marketing agencies, recruiting agencies and commercial insurance brokers. Read a sample email for each.",
 };
 
 export default function SolutionsPage() {

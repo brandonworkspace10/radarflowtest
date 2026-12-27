@@ -41,7 +41,7 @@ export function IndustryWalkthrough() {
   return (
     <>
       <fieldset className={styles.industries}>
-        <legend>I run a business in</legend>
+        <legend>Pick your industry</legend>
         {examples.map((example) => (
           <button
             aria-controls="sample-campaign"

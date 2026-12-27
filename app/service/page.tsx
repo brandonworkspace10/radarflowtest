@@ -12,19 +12,19 @@ export const metadata: Metadata = {
     "What you get: a custom email engine built around your business, emails written and sent, follow-ups managed, and routine replies answered.",
 };
 
-const sample = examples.find(({ id }) => id === "cleaning") ?? examples[0];
+const [sample] = examples;
 
 const brief = [
-  ["What you sell", "After-hours office cleaning"],
-  ["Who buys it", "Property managers with several buildings"],
-  ["What we can say", "We bring supplies, including green products"],
-  ["Ask me first", "Pricing across more than one building"],
+  ["What you sell", "IT support for companies with several offices"],
+  ["Who buys it", "Law firms with more than one location"],
+  ["What we can say", "We support both Macs and PCs"],
+  ["Ask me first", "Matching another provider’s contract terms"],
 ] as const;
 
 const matches = [
-  ["Facilities manager", "Office property management firm"],
+  ["Director of operations", "Multi-location law firm"],
   ["Practice manager", "Group of medical offices"],
-  ["Operations director", "Coworking space operator"],
+  ["Office manager", "Regional accounting firm"],
   ["Business manager", "Private school"],
 ] as const;
 
@@ -103,7 +103,7 @@ export default function ServicePage() {
       <PageIntro light="We find the prospects." strong="We run the conversations.">
         We manage your email from the first bit of research to the last reply,
         with your own leads or leads we find. Here are the five jobs we do,
-        using a cleaning company as the example.
+        using an IT services company as the example.
       </PageIntro>
       <section className={`${landing.band} ${styles.flush}`}>
         <ol className={`${landing.inner} ${styles.jobs}`}>
@@ -120,8 +120,8 @@ export default function ServicePage() {
           ))}
         </ol>
         <p className={`${landing.inner} ${styles.note}`}>
-          The cleaning company and its emails are samples. The pilot covers past
-          leads, with up to {pilot.emailsPerLead} emails each.
+          The IT company and its emails are samples. The pilot covers past leads,
+          with up to {pilot.emailsPerLead} emails each.
         </p>
       </section>
     </PageShell>

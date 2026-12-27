@@ -1,40 +1,6 @@
 /** Sample campaigns. Written as illustrations, not real customers. */
 export const examples = [
   {
-    id: "pest-control",
-    industry: "Pest control",
-    company: "Restaurant with a recent pest citation",
-    buyer: "Owner or general manager",
-    reason:
-      "Inspection results are public, and a cited kitchen needs help before the next visit.",
-    subject: "Kitchen pest control, after hours",
-    first:
-      "Who handles pest control for your kitchen? We treat restaurants after closing and leave a written service report you can keep on file.",
-    followUp:
-      "Would it help to see the list of what we check in a restaurant kitchen?",
-    question: "Can you come after we close?",
-    answer:
-      "Yes, we do most restaurant visits at night, so you don’t lose any service time.",
-    decision: "Can you beat what we pay our current company?",
-  },
-  {
-    id: "cleaning",
-    industry: "Commercial cleaning",
-    company: "Office property management firm",
-    buyer: "Facilities manager",
-    reason:
-      "Every move-out leaves a space to turn around before the next lease.",
-    subject: "After-hours office cleaning",
-    first:
-      "How do you handle cleaning between tenants? We clean offices after hours so your team can turn a space around for the next tenant.",
-    followUp:
-      "Would it help to see a checklist of what we cover before a new tenant moves in?",
-    question: "Do you bring your own supplies?",
-    answer:
-      "Yes, our crew brings everything. If your building requires green products, we can use those too.",
-    decision: "Could you cover all six of our buildings for one flat rate?",
-  },
-  {
     id: "it-services",
     industry: "IT services",
     company: "Multi-location law firm",
@@ -49,22 +15,6 @@ export const examples = [
     answer:
       "Yes, we set up and support both, including shared printers and phones at each office.",
     decision: "Can you match the terms in our current provider’s contract?",
-  },
-  {
-    id: "staffing",
-    industry: "Staffing",
-    company: "Regional distribution center",
-    buyer: "Warehouse operations manager",
-    reason: "Busy weeks need more pickers and packers than the regular crew.",
-    subject: "Extra coverage for peak shifts",
-    first:
-      "Do you bring in extra pickers and packers during busy weeks? We help distribution centers cover temporary shifts.",
-    followUp:
-      "If you’re planning for a peak period, would a sample staffing schedule be useful?",
-    question: "How much notice do you need?",
-    answer:
-      "Two business days for most shifts. For weekends, we ask for the request by Wednesday.",
-    decision: "Could you hold 20 people for us through the whole season?",
   },
   {
     id: "marketing-agencies",
@@ -83,20 +33,37 @@ export const examples = [
     decision: "What discount would you give us if we booked ten?",
   },
   {
-    id: "manufacturing",
-    industry: "Manufacturing",
-    company: "Industrial equipment distributor",
-    buyer: "Purchasing manager",
+    id: "recruiting-agencies",
+    industry: "Recruiting agencies",
+    company: "Software company with open sales roles",
+    buyer: "VP of sales",
     reason:
-      "One late supplier can hold up every repair order that needs the part.",
-    subject: "A second source for machined parts",
+      "Job posts are public, and every open sales seat is a territory nobody is working.",
+    subject: "Your open account executive roles",
     first:
-      "Are you reviewing suppliers for machined components? We manufacture small batches of replacement parts for equipment distributors.",
+      "Are you still hiring account executives? We recruit salespeople for software companies and send a short list of candidates we’ve already interviewed.",
     followUp:
-      "Would it be useful to compare our materials and tolerances with one of your current specs?",
-    question: "What’s your minimum order?",
+      "Would it help to see a sample candidate profile, with the notes we take in each interview?",
+    question: "Do you only recruit for sales roles?",
     answer:
-      "25 pieces for most parts. Send a drawing and we’ll confirm it for yours.",
-    decision: "Will you sign our supplier agreement as written?",
+      "Sales is our focus. We also fill sales manager and customer success roles for the same teams.",
+    decision: "Would you lower your fee if we gave you all five roles?",
+  },
+  {
+    id: "commercial-insurance-brokers",
+    industry: "Commercial insurance brokers",
+    company: "Construction company that’s adding crews",
+    buyer: "Chief financial officer",
+    reason:
+      "Business policies usually renew every year, and new crews and trucks change what needs to be covered.",
+    subject: "Your next insurance renewal",
+    first:
+      "Has your insurance kept up with the crews and trucks you’ve added? We help construction companies compare coverage and quotes before their policies renew.",
+    followUp:
+      "Would a short checklist of what to review before your renewal be useful?",
+    question: "Do you work with more than one insurance company?",
+    answer:
+      "Yes. We’re an independent broker, so we can bring you quotes from several insurers to compare.",
+    decision: "Can you promise a lower premium than we pay now?",
   },
 ] as const;
