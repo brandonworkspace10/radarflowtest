@@ -6,20 +6,21 @@ import styles from "../pages.module.css";
 import { formatNumber, pilot, plans } from "../site-data";
 
 export const metadata: Metadata = {
-  title: `How the ${pilot.days}-day follow-up pilot works`,
-  description: `How a Radarflow pilot runs, from sending up to ${pilot.leads} past leads to seeing who replies over ${pilot.days} days.`,
+  title: "How we find you new customers",
+  description: 
+    "How Radarflow works, step by step: a call, prospect research, email outreach, replies, and interested prospects passed to you.",
 };
 
 const steps = [
   {
     who: "Both of us",
-    title: "Book a call",
-    text: `We look at what you sell and who went quiet. If it’s a fit, the pilot is $${formatNumber(pilot.price)}.`,
+    title: "Get on a call",
+    text: "We learn your business: who you want as customers, how you get them now, and how a lead becomes one.",
   },
   {
-    who: "Both of us",
-    title: "Go through your list",
-    text: `Send up to ${pilot.leads} past leads. We review the list with you and leave out anyone who has opted out.`,
+    who: "Radarflow",
+    title: "Research your prospects",
+    text: "We find companies that fit and work out who makes the decision. Anyone who has opted out stays off the list.",
   },
   {
     who: "You",
@@ -28,27 +29,27 @@ const steps = [
   },
   {
     who: "Radarflow",
-    title: "The campaign launches",
-    text: `Your ${pilot.days} days start with the first email, not when you pay. Each lead gets up to ${pilot.emailsPerLead} emails.`,
+    title: "Start the outreach",
+    text: "We write and send the first emails, then follow up with people who don’t answer.",
   },
   {
     who: "Radarflow",
-    title: "Replies get sorted",
-    text: "Follow-ups stop the moment someone replies. We answer the routine questions and flag the rest for you.",
+    title: "Handle the replies",
+    text: "Automatic follow-ups stop the moment someone replies. We answer the routine questions and flag the rest for you.",
   },
   {
     who: "You",
-    title: "Decide what’s next",
-    text: `The pilot ends on its own and nothing renews. If it worked for you, keep going for $${formatNumber(plans[1].price)} a month, and we’ll find new buyers for you too.`,
+    title: "Take the conversation",
+    text: "We pass interested prospects to you. You take the call and close the deal.",
   },
 ] as const;
 
 export default function HowItWorksPage() {
   return (
     <PageShell>
-      <PageIntro light="From your old leads" strong="to real replies.">
-        Here’s how a pilot runs, step by step, and who does the work at each
-        point.
+      <PageIntro light="From prospect research" strong="to interested leads.">
+        Here’s how we find you new customers, step by step, and who does the
+        work at each point.
       </PageIntro>
       <section className={`${landing.band} ${styles.flush}`}>
         <ol className={`${landing.inner} ${styles.steps}`}>
@@ -63,6 +64,12 @@ export default function HowItWorksPage() {
             </li>
           ))}
         </ol>
+        <p className={`${landing.inner} ${styles.note}`}>
+          This is the monthly plan, at ${formatNumber(plans[1].price)} a month.
+          The ${formatNumber(pilot.price)} pilot follows up with up to{" "}
+          {pilot.leads} past leads you send us instead of new prospects. It runs
+          for {pilot.days} days, ends on its own and nothing renews.
+        </p>
       </section>
       <section
         aria-labelledby="sample-title"
@@ -70,7 +77,7 @@ export default function HowItWorksPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="sample-title">
-            <span>Pick your industry.</span> Read the emails we’d send.
+            <span>See who we’d find</span> and what we’d send.
           </h2>
           <IndustryWalkthrough />
         </div>

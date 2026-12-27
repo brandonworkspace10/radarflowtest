@@ -44,8 +44,8 @@ const jobs = [
     ),
   },
   {
-    title: "Use your leads, or find new ones",
-    text: "Start with your past leads. On the monthly plan, we also find companies that fit your description, work out who can approve the purchase and write to that person.",
+    title: "Find new prospects",
+    text: "On the monthly plan, we find companies that fit your description, work out who can approve the purchase and write to that person. On either plan, we also work your past leads.",
     panel: (
       <ul className={styles.matches}>
         {matches.map(([buyer, company]) => (
@@ -100,7 +100,7 @@ const jobs = [
 export default function ServicePage() {
   return (
     <PageShell>
-      <PageIntro light="Your custom email engine," strong="built and run for you.">
+      <PageIntro light="We find the prospects." strong="We run the conversations.">
         We manage your email from the first bit of research to the last reply,
         with your own leads or leads we find. Here are the five jobs we do,
         using a cleaning company as the example.

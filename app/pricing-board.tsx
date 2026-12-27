@@ -37,11 +37,11 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
     name: "Who we write to",
     rows: [
-      { label: "Your past leads", values: everyPlan },
       {
-        label: "New buyers we find for you",
+        label: "New customers we find for you",
         values: plans.map(({ newBuyers }) => newBuyers || null),
       },
+      { label: "Your past leads", values: everyPlan },
     ],
   },
   {

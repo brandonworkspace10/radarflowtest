@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Radarflow",
   },
   description:
-    "We build and run a custom email engine that follows up with your past leads or finds you new buyers. Start with a $500, 30-day pilot.",
+    "Radarflow finds potential customers, identifies decision-makers, and handles targeted email outreach and follow-ups to bring new business opportunities to you.",
 };
 
 export default function RootLayout({

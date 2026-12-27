@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <PageShell>
-      <PageIntro light="For businesses" strong="that sell to businesses.">
+      <PageIntro light="We find business customers" strong="in your industry.">
         If your customers are other companies and nobody on your team has time
         to write every email and chase every follow-up, this is for you.
       </PageIntro>

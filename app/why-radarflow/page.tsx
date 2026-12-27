@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const options = ["Doing it yourself", "Running email software", "Radarflow"];
 
 const tasks = [
-  ["Building the list", "You", "You, with its search tools", "Radarflow"],
+  ["Finding prospects and decision-makers", "You", "You, with its search tools", "Radarflow"],
   ["Writing the emails", "You", "You, with templates or AI help", "Radarflow"],
   ["Setting up the campaign", "You", "You", "Radarflow"],
   ["Sending follow-ups", "You, if you remember", "The software", "Radarflow"],

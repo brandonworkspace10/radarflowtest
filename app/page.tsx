@@ -13,14 +13,13 @@ export default function Page() {
           <div className={styles.copy}>
             <p className={styles.eyebrow}>Fully managed, done for you</p>
             <h1 id="hero-title">
-              <span>Your next customer</span> may already be{" "}
-              <em>in your inbox.</em>
+              <span>We find your next customers.</span> You close{" "}
+              <em>the deals.</em>
             </h1>
             <p className={styles.summary}>
-              You worked hard for every quote, but following up takes time you
-              don’t have. We follow up with your leads and find you new ones.
-              First we get on a call and learn your business. Then we build your
-              email engine, run it, and pass interested people to you.
+              We research potential customers, contact decision-makers, and
+              build a custom email engine that answers questions and follows up.
+              You get the interested prospects.
             </p>
             <CallSignup contactEmail={contact} />
           </div>

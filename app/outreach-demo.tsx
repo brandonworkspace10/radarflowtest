@@ -291,7 +291,7 @@ export function OutreachDemo() {
             )}
           </div>
           <div className={styles.badge}>
-            Follow-up systems, built and run for you
+            Find prospects. Start conversations. Grow your business.
           </div>
         </div>
       </div>

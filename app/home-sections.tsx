@@ -26,28 +26,29 @@ import {
 
 const sources = [
   {
-    name: "Leads you already have",
-    artwork: "contacts",
-    text: "Old quotes, past inquiries, people who said “maybe next quarter.” We pick up from the original conversation.",
-    give: "Your list of past leads",
-    when: "The pilot and the monthly plan",
-    link: "Start with a pilot",
-    href: "/#pilot",
-  },
-  {
-    name: "New leads we find for you",
+    name: "Find new customers",
     artwork: "buyers",
-    text: "Tell us which companies you want. We work out who makes the buying decision and write to that person.",
+    text: "Tell us which companies you want. We research them, identify the decision-maker and start the conversation.",
     give: "A description of your ideal customer",
     when: "The monthly plan",
     link: "See pricing",
     href: "/pricing",
   },
+  {
+    name: "Follow up on existing interest",
+    artwork: "contacts",
+    text: "Past inquiries, unanswered quotes, people who said “maybe next quarter.” We pick up from the original conversation.",
+    give: "Your list of past leads",
+    when: "The pilot and the monthly plan",
+    link: "Start with a pilot",
+    href: "/#pilot",
+  },
 ] as const;
 
 const handledByRadarflow = [
+  "Researches new prospects and decision-makers on the monthly plan",
   "Builds your email engine around what you sell",
-  "Works your past leads, and finds new buyers on the monthly plan",
+  "Works your past leads",
   "Writes and sends the first email",
   "Manages the follow-ups, and stops when they reply",
   "Answers routine questions, and flags the rest for you",
@@ -70,13 +71,13 @@ export function Meeting() {
       <div className={styles.inner}>
         <div>
           <h2 className={styles.title} id="service-title">
-            <span>You do the work you’re great at.</span> We keep the
-            follow-ups going.
+            <span>We find the customers.</span> Our systems turn interest into
+            opportunities.
           </h2>
           <p className={styles.lead}>
-            Most outreach stops the week you get busy. Radarflow keeps writing
-            to buyers, following up, and sorting replies while you do the work
-            you’re paid for.
+            We research potential customers, reach decision-makers, and build
+            custom email systems that answer questions and follow up. You
+            receive interested prospects ready for a conversation.
           </p>
           <Link className={styles.textLink} href="/how-it-works">
             See how it works
@@ -126,6 +127,45 @@ export function LearnFirst() {
         </div>
         <div className={styles.more}>
           <CallLink>Book a call</CallLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const engineJobs = [
+  {
+    title: "Answers questions",
+    text: "It replies to routine questions using details you’ve approved.",
+  },
+  {
+    title: "Follows up",
+    text: "People who don’t answer hear from us again, on schedule.",
+  },
+  {
+    title: "Passes on interested prospects",
+    text: "When someone is interested, the conversation goes to you.",
+  },
+] as const;
+
+function EmailEngine() {
+  return (
+    <section
+      aria-labelledby="engine-title"
+      className={`${styles.band} ${styles.oak}`}
+      id="email-engine"
+    >
+      <div className={styles.inner}>
+        <h2 className={styles.title} id="engine-title">
+          <span>An email engine</span> built around your business.
+        </h2>
+        <div className={parts.promises}>
+          {engineJobs.map(({ title, text }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -200,7 +240,7 @@ export function ServiceStory() {
       >
         <div className={styles.inner}>
           <h2 className={styles.title} id="example-title">
-            <span>Pick your industry.</span> Read the emails we’d send.
+            <span>See who we’d find</span> and what we’d send.
           </h2>
           <IndustryWalkthrough />
         </div>
@@ -219,6 +259,8 @@ export function ServiceStory() {
           <More href="/solutions">See examples by industry</More>
         </div>
       </section>
+
+      <EmailEngine />
 
       <section
         aria-labelledby="why-title"
@@ -402,12 +444,12 @@ export function Closing() {
       <div className={styles.inner}>
         <div>
           <h2 className={styles.title} id="closing-title">
-            <span>Send us the leads</span> that went quiet.
+            <span>Let’s find</span> your next customers.
           </h2>
           <p className={styles.lead}>
-            We’ll follow up with {pilot.leads} of them over {pilot.days} days
-            for ${formatNumber(pilot.price)}. Book a call and we’ll tell you if
-            your list is worth it.
+            Book a call and tell us who you want to reach. Already have old
+            leads? The ${formatNumber(pilot.price)} pilot follows up with{" "}
+            {pilot.leads} of them over {pilot.days} days.
           </p>
           <div className={styles.actions}>
             <CallLink>Book a call</CallLink>
