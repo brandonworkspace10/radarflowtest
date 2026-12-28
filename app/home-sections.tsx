@@ -334,8 +334,8 @@ export function PlanList() {
             </span>
             <span>{summary}</span>
             <span>
-              {perDay} emails a workday, about {peopleReached(emails)} people a
-              month
+              Up to {perDay} emails a workday, about {peopleReached(emails)}{" "}
+              people a month
             </span>
           </li>
         ))}
@@ -393,8 +393,8 @@ export function PricingSection() {
             <span>Plans from ${formatNumber(starter.price)}</span> a month.
           </h1>
           <p className={shared.intro}>
-            We do the work on every plan. Bigger plans add private lead sources
-            and send more emails.
+            We do the work on every plan. Bigger plans add custom lead
+            generation and send more emails.
           </p>
         </div>
         <PricingBoard

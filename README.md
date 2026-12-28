@@ -9,7 +9,7 @@ Three monthly plans, with unlimited replies on each:
 | Plan | Price | Emails a workday | Emails a month | Leads |
 | --- | --- | --- | --- | --- |
 | Starter | $200 | 20 | 440 | Public records |
-| Growth | $500 | 50 | 1,100 | Adds private sources and old leads |
+| Growth | $500 | 50 | 1,100 | Adds custom lead generation and old leads |
 | Custom | $1,500 | 150 | 3,300 | Same as Growth |
 
 Anything larger is Enterprise, priced on a call. The plans are defined once in `app/site-data.ts`. Change prices, limits, the menu, the FAQ and the one-sentence description of RadarFlow there, and every page follows. The name is always spelled RadarFlow.

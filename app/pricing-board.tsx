@@ -21,21 +21,18 @@ interface Row {
 }
 
 const everyPlan = plans.map(() => true as const);
-const withPrivateSources = plans.map(
-  ({ privateSources }) => privateSources || null
-);
+const withCustomLeads = plans.map(({ customLeads }) => customLeads || null);
 
 const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
     name: "Where the leads come from",
     rows: [
       { label: "Public records", values: everyPlan },
-      { label: "Private sources", values: withPrivateSources },
+      { label: "Custom lead generation", values: withCustomLeads },
       {
         label: "Your old leads and past customers",
-        values: withPrivateSources,
+        values: withCustomLeads,
       },
-      { label: "Workflows built around you", values: withPrivateSources },
     ],
   },
   {
@@ -43,7 +40,7 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
     rows: [
       {
         label: "Emails each workday",
-        values: plans.map(({ perDay }) => String(perDay)),
+        values: plans.map(({ perDay }) => `Up to ${perDay}`),
       },
       {
         label: "Emails a month, follow-ups included",
