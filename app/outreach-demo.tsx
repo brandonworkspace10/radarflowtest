@@ -290,9 +290,7 @@ export function OutreachDemo() {
               <OfficeMotion coffee playing={playing} standby={!sipping} />
             )}
           </div>
-          <div className={styles.badge}>
-            Old leads first. New prospects next.
-          </div>
+          <div className={styles.badge}>New leads, plus your old ones.</div>
         </div>
       </div>
     </figure>

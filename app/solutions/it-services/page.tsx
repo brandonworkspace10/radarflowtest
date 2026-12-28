@@ -41,8 +41,8 @@ const buyers = [
 const [{ oldLead, ...prospect }] = examples;
 
 const samples = [
-  { ...oldLead, kind: "An old lead", part: "Part of old-lead recovery" },
-  { ...prospect, kind: "A new prospect", part: "Part of the monthly service" },
+  { ...oldLead, kind: "An old lead", part: "Included in Growth and Custom" },
+  { ...prospect, kind: "A new prospect", part: "Included in every plan" },
 ] as const;
 
 const objections = [
@@ -88,8 +88,8 @@ export default function ItServicesPage() {
         title={["IT services", path]}
       >
         We email the businesses you want to support, follow up when they don’t
-        answer and pass interested people to you. Start with the IT quotes that
-        went quiet, then add new prospects.
+        answer and pass interested people to you. On bigger plans, we work the
+        IT quotes that went quiet too.
       </PageIntro>
 
       <section
@@ -239,12 +239,12 @@ export default function ItServicesPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="start-title">
-            <span>Start with</span> the quotes you’ve already sent.
+            <span>Don’t forget</span> the quotes you’ve already sent.
           </h2>
           <p className={landing.lead}>
-            You spent time on every one of those quotes. We ask each person what
-            they decided, and you see who’s still interested before you pay for
-            new prospects.
+            You spent time on every one of those quotes. On Growth and Custom,
+            we ask each person what they decided and pass on anyone who’s still
+            interested.
           </p>
           <PlanList />
           <More href="/old-lead-recovery">See old-lead recovery</More>

@@ -16,65 +16,69 @@ export const company: {
   profiles?: readonly string[];
 } = {};
 
-/* The offer. Every page reads these, so change terms and prices here only.
-   Old-lead recovery is the way in. The monthly service is the larger job. */
-export const pilot = {
-  price: 500,
-  days: 30,
-  leads: 100,
-  emailsPerLead: 3,
-} as const;
-
-const monthlyEmails = 2500;
+/* The offer. Every page reads these, so change plans and prices here only.
+   Emails a month are emails a workday times 22 workdays. */
+const workdays = 22;
+export const emailsPerPerson = 3;
 
 const formatter = new Intl.NumberFormat("en-US");
 export const formatNumber = (value: number) => formatter.format(value);
 
 export const plans = [
   {
-    id: "pilot",
-    name: "Old-lead recovery",
-    href: "/old-lead-recovery",
-    price: pilot.price,
-    term: `for ${pilot.days} days`,
-    billing: "One payment, no renewal",
-    emails: pilot.leads * pilot.emailsPerLead,
-    followUps: `Up to ${pilot.emailsPerLead - 1} each`,
-    newProspects: false,
-    summary: "We follow up with leads that went quiet",
+    id: "starter",
+    name: "Starter",
+    price: 200,
+    perDay: 20,
+    emails: 20 * workdays,
+    privateSources: false,
+    flag: "Public records",
+    summary: "New leads from public records",
   },
   {
-    id: "monthly",
-    name: "Monthly service",
-    href: "/service",
+    id: "growth",
+    name: "Growth",
+    price: 500,
+    perDay: 50,
+    emails: 50 * workdays,
+    privateSources: true,
+    flag: "Adds private sources",
+    summary: "Adds private sources and your old leads",
+  },
+  {
+    id: "custom",
+    name: "Custom",
     price: 1500,
-    term: "a month",
-    billing: "Billed monthly",
-    emails: monthlyEmails,
-    followUps: `Part of your ${formatNumber(monthlyEmails)} emails`,
-    newProspects: true,
-    summary: "New prospects, plus ongoing follow-up",
+    perDay: 150,
+    emails: 150 * workdays,
+    privateSources: true,
+    flag: "Most outreach",
+    summary: "Everything in Growth, at three times the volume",
   },
 ] as const;
 
-export const [, monthly] = plans;
+export const [starter, growth, custom] = plans;
 
 /** People reached when everyone gets a first email and two follow-ups. */
 export const peopleReached = (emails: number) =>
-  formatNumber(Math.floor(emails / 3 / 10) * 10);
+  formatNumber(Math.floor(emails / emailsPerPerson / 10) * 10);
 
-export const pricingAnswer = `Old-lead recovery is $${formatNumber(pilot.price)} for ${pilot.days} days and covers up to ${pilot.leads} old leads. The monthly service is $${formatNumber(monthly.price)} a month for up to ${formatNumber(monthly.emails)} emails, including follow-ups and finding new prospects. We do the work on both.`;
+const planPrices = plans.map(
+  ({ name, price }) => `${name} is $${formatNumber(price)}`
+);
+
+export const pricingAnswer = `${planPrices[0]} a month for up to ${formatNumber(starter.emails)} emails. ${planPrices[1]} for up to ${formatNumber(growth.emails)}, and ${planPrices[2]} for up to ${formatNumber(custom.emails)}. Follow-ups are included in those numbers, and we do the work on every plan.`;
 
 /** Shorter than pricingAnswer, so search results show all of it. */
-export const pricingDescription = `Old-lead recovery is $${formatNumber(pilot.price)} for ${pilot.days} days and up to ${pilot.leads} old leads. The monthly service is $${formatNumber(monthly.price)} a month and finds new prospects too.`;
+export const pricingDescription = `Three done-for-you email plans: ${plans.map(({ name, price }) => `${name} at $${formatNumber(price)}`).join(", ")} a month. Compare lead sources and emails sent.`;
 
 export const stopRules =
   "As soon as someone replies or opts out. We also leave out anyone who has opted out before.";
 
 /** The main menu, in order. */
 export const pages = [
+  ["What we do", "/service"],
   ["Old-lead recovery", "/old-lead-recovery"],
-  ["Monthly service", "/service"],
   ["How it works", "/how-it-works"],
   ["Industries", "/solutions"],
   ["Why RadarFlow", "/why-radarflow"],
@@ -97,17 +101,17 @@ export type Path =
 /** When each page's words last changed. Search engines read these dates, so
     change one only when that page's content really changes. */
 export const updated: Record<Path, string> = {
-  "/": "2026-12-26",
-  "/old-lead-recovery": "2026-12-26",
-  "/service": "2026-12-26",
-  "/how-it-works": "2026-12-26",
-  "/solutions": "2026-12-26",
-  "/solutions/it-services": "2026-12-26",
-  "/why-radarflow": "2026-12-26",
-  "/pricing": "2026-12-26",
-  "/resources": "2026-12-26",
-  "/resources/how-to-follow-up-on-a-quote": "2026-12-26",
-  "/resources/cold-email-agency-pricing": "2026-12-26",
+  "/": "2026-12-28",
+  "/old-lead-recovery": "2026-12-28",
+  "/service": "2026-12-28",
+  "/how-it-works": "2026-12-28",
+  "/solutions": "2026-12-28",
+  "/solutions/it-services": "2026-12-28",
+  "/why-radarflow": "2026-12-28",
+  "/pricing": "2026-12-28",
+  "/resources": "2026-12-28",
+  "/resources/how-to-follow-up-on-a-quote": "2026-12-28",
+  "/resources/cold-email-agency-pricing": "2026-12-28",
 };
 
 export type Question = readonly [question: string, answer: string];
@@ -118,21 +122,17 @@ const answers = {
     "What is RadarFlow?",
     `${definition} It isn’t software, so there’s nothing to log in to or learn. We use AI to help write and send the emails, and we only use facts you’ve approved.`,
   ],
-  recovery: [
-    "How does old-lead recovery work?",
-    `Book a call first. If it’s a fit, it costs $${formatNumber(pilot.price)}. You send us up to ${pilot.leads} old leads, and we email each one up to ${pilot.emailsPerLead} times. The ${pilot.days} days start when your first email goes out, not when you pay.`,
+  plans: [
+    "What’s the difference between the plans?",
+    `Where the leads come from and how many emails we send. Starter uses public records and sends ${starter.perDay} emails a workday. Growth adds private sources and your old leads, and sends ${growth.perDay}. Custom has everything in Growth and sends ${custom.perDay}.`,
   ],
-  monthly: [
-    "What does the monthly service add?",
-    `New prospects. We find companies that fit your description, work out who makes the decision and write to that person. We keep following up with your old leads too. It’s $${formatNumber(monthly.price)} a month for up to ${formatNumber(monthly.emails)} emails.`,
+  sources: [
+    "Where do the leads come from?",
+    "Starter uses public records, such as city inspections and violations, to find businesses that may need what you sell. Growth and Custom add private sources that we choose for your business.",
   ],
   list: [
     "Do I need a lead list?",
-    "For old-lead recovery, yes. It uses leads you already have, like old quotes and past inquiries. For the monthly service, no. We can find new prospects for you, work your old leads, or do both.",
-  ],
-  after: [
-    `What happens after the ${pilot.days} days?`,
-    `The emails stop, and nothing renews on its own. If you want to keep going, the monthly service is $${formatNumber(monthly.price)} a month.`,
+    "No. We find new leads on every plan. If you have old quotes or past inquiries, Growth and Custom follow up with those too.",
   ],
   cost: ["How much does it cost?", pricingAnswer],
   guarantee: [
@@ -155,17 +155,17 @@ export const faq: readonly Question[] = Object.values(answers);
 /** The questions a first-time visitor asks, for the homepage. */
 export const homeFaq: readonly Question[] = [
   answers.whatIsIt,
-  answers.recovery,
-  answers.monthly,
+  answers.plans,
+  answers.sources,
   answers.list,
-  answers.after,
   answers.cost,
   answers.guarantee,
 ];
 
 export const pricingFaq: readonly Question[] = [
+  answers.plans,
+  answers.sources,
   answers.list,
-  answers.after,
   answers.limit,
   answers.guarantee,
 ];
@@ -180,20 +180,20 @@ export const recoveryFaq: readonly Question[] = [
     "A name, an email address and what the person asked about. When you last spoke and what happened help too, but a few gaps are fine.",
   ],
   [
-    `Can I send fewer than ${pilot.leads} old leads?`,
-    `Yes. The $${formatNumber(pilot.price)} covers any number up to ${pilot.leads}.`,
+    "Which plans include it?",
+    `Growth, at $${formatNumber(growth.price)} a month, and Custom, at $${formatNumber(custom.price)} a month. Starter only covers new leads from public records.`,
   ],
   [
     "Can I use a list I bought?",
     "No. This is for people who contacted you first. Leave off bought or scraped contacts, and anyone who asked you to stop emailing.",
   ],
-  answers.after,
   answers.stop,
   answers.guarantee,
 ];
 
 export const serviceFaq: readonly Question[] = [
-  answers.list,
+  answers.plans,
+  answers.sources,
   [
     "Do you use AI?",
     "Yes. We use AI to help write and send the emails. You approve the facts we can use, and any question that needs your judgment goes to you.",

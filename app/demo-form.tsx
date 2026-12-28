@@ -30,7 +30,7 @@ import { demoAudiences, demoVolumes, enterpriseVolumes } from "./demo-options";
 import home from "./home-sections.module.css";
 import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
-import { formatNumber, pilot } from "./site-data";
+import { formatNumber, starter } from "./site-data";
 import { submitDemo } from "./submit-demo";
 import { TimePicker } from "./time-picker";
 import { countStep, VisitFields } from "./visit";
@@ -84,7 +84,7 @@ const panels = {
     outreach: {
       lead: "See who we’d email",
       accent: "for you",
-      text: "Tell us who you want to reach. On the call we’ll tell you which service fits, or if neither does.",
+      text: "Tell us who you want to reach. On the call we’ll tell you which plan fits, or if none do.",
       points: [],
     },
     details: {
@@ -93,8 +93,8 @@ const panels = {
       text: "Here’s what we’ll do on the call.",
       points: [
         "Talk about what you sell and who buys it",
-        "Go through the old leads you have",
-        "Tell you which service fits, or if neither does",
+        "Work out which leads to go after",
+        "Tell you which plan fits, or if none do",
       ],
     },
     done: {
@@ -140,7 +140,7 @@ function DemoIntro({ quote, stage }: { quote: boolean; stage: Stage }) {
   return (
     <div className={styles.demoIntro}>
       <DialogTitle className="font-semibold text-[#275df5] text-xs uppercase tracking-[0.14em] max-md:px-7">
-        {quote ? "Request a custom quote" : "Book a call"}
+        {quote ? "Request a quote" : "Book a call"}
       </DialogTitle>
       <p className={styles.demoHeadline}>
         {panel.lead} <em>{panel.accent}</em>
@@ -161,8 +161,8 @@ function DemoIntro({ quote, stage }: { quote: boolean; stage: Stage }) {
       {!quote && stage === "outreach" && (
         <div className={styles.demoBadges}>
           <span>
-            <CalendarDays aria-hidden size={14} /> Starts at $
-            {formatNumber(pilot.price)} for {pilot.days} days
+            <CalendarDays aria-hidden size={14} /> Plans from $
+            {formatNumber(starter.price)} a month
           </span>
           <span>
             <Lock aria-hidden size={13} /> Nothing to pay to book

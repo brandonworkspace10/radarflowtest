@@ -4,7 +4,7 @@ import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
-import { formatNumber, monthly, pilot } from "../site-data";
+import { custom, formatNumber, starter } from "../site-data";
 
 export const metadata: Metadata = {
   title: { absolute: "RadarFlow vs. hiring an SDR, software or an agency" },
@@ -27,7 +27,7 @@ const tasks = [
     "About $80,000 a year in target pay",
     "From about $47 a month, plus your time",
     "From $500 to $3,500 a month, sometimes plus setup",
-    `$${formatNumber(pilot.price)} once, then $${formatNumber(monthly.price)} a month`,
+    `$${formatNumber(starter.price)} to $${formatNumber(custom.price)} a month`,
   ],
   [
     "Emails a month",
@@ -35,7 +35,7 @@ const tasks = [
     "Depends on the person",
     "Up to 5,000 on that plan",
     "6,000 or more on published plans",
-    `Up to ${formatNumber(monthly.emails)}`,
+    `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)}, depending on the plan`,
   ],
   [
     "Getting going",
@@ -43,7 +43,7 @@ const tasks = [
     "About 3 months to reach full speed",
     "You set it up and learn it",
     "Varies. Some ask for 90 days",
-    `A call, then a $${formatNumber(pilot.price)} first job`,
+    "A call, then you pick a plan",
   ],
   [
     "Finding prospects",
@@ -51,7 +51,7 @@ const tasks = [
     "The SDR",
     "You, with its search tools",
     "The agency",
-    "RadarFlow, on the monthly service",
+    "RadarFlow",
   ],
   [
     "Writing the emails",
@@ -117,7 +117,7 @@ const wrongChoice = [
   },
   {
     title: "You want volume above all",
-    text: `The monthly service sends up to ${formatNumber(monthly.emails)} emails. Several agencies send more for a similar price.`,
+    text: `Our largest plan sends up to ${formatNumber(custom.emails)} emails a month. Several agencies send more for a similar price.`,
   },
   {
     title: "You want calls or ads",
@@ -136,7 +136,7 @@ const promises = [
   },
   {
     title: "We don’t promise results",
-    text: `Each person decides whether to reply. That’s why you can start with ${pilot.days} days that end on their own.`,
+    text: "Each person decides whether to reply or buy, so we never promise you a number.",
   },
 ] as const;
 
@@ -149,9 +149,9 @@ export default function WhyPage() {
         strong="a sales hire, software and agencies."
       >
         RadarFlow writes, sends and answers your email for you, starting at $
-        {formatNumber(pilot.price)}. A sales hire costs more and can do more.
-        Software costs less and leaves the work to you. Other agencies send more
-        emails.
+        {formatNumber(starter.price)} a month. A sales hire costs more and can
+        do more. Software costs less and leaves the work to you. Other agencies
+        send more emails.
       </PageIntro>
       <section className={`${landing.band} ${styles.flush}`}>
         <div className={landing.inner}>

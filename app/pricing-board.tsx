@@ -4,7 +4,13 @@ import { Check } from "lucide-react";
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
-import { formatNumber, peopleReached, pilot, plans } from "./site-data";
+import {
+  custom,
+  emailsPerPerson,
+  formatNumber,
+  peopleReached,
+  plans,
+} from "./site-data";
 
 type PlanId = (typeof plans)[number]["id"];
 type Cell = string | true | null;
@@ -15,40 +21,43 @@ interface Row {
 }
 
 const everyPlan = plans.map(() => true as const);
+const withPrivateSources = plans.map(
+  ({ privateSources }) => privateSources || null
+);
 
 const groups: readonly { name: string; rows: readonly Row[] }[] = [
   {
-    name: "Who we write to",
+    name: "Where the leads come from",
     rows: [
-      { label: "Your old leads", values: everyPlan },
+      { label: "Public records", values: everyPlan },
+      { label: "Private sources", values: withPrivateSources },
       {
-        label: "New prospects we find for you",
-        values: plans.map(({ newProspects }) => newProspects || null),
+        label: "Your old leads and past customers",
+        values: withPrivateSources,
       },
+      { label: "Workflows built around you", values: withPrivateSources },
     ],
   },
   {
     name: "How many",
     rows: [
       {
-        label: "People we email",
-        values: plans.map(({ id, emails }) =>
-          id === "monthly"
-            ? `About ${peopleReached(emails)} a month`
-            : `Up to ${pilot.leads}`
-        ),
+        label: "Emails each workday",
+        values: plans.map(({ perDay }) => String(perDay)),
       },
       {
-        label: "Emails, follow-ups included",
-        values: plans.map(
-          ({ id, emails }) =>
-            `Up to ${formatNumber(emails)}${id === "monthly" ? " a month" : ""}`
-        ),
+        label: "Emails a month, follow-ups included",
+        values: plans.map(({ emails }) => `Up to ${formatNumber(emails)}`),
+      },
+      {
+        label: "People we email a month",
+        values: plans.map(({ emails }) => `About ${peopleReached(emails)}`),
       },
       {
         label: "Follow-ups if they don’t answer",
-        values: plans.map(({ followUps }) => followUps),
+        values: plans.map(() => `Up to ${emailsPerPerson - 1} each`),
       },
+      { label: "Replies", values: plans.map(() => "Unlimited") },
     ],
   },
   {
@@ -96,7 +105,7 @@ export function PricingBoard({
   demoAction: ReactNode;
   quoteAction: ReactNode;
 }) {
-  const [selected, setSelected] = useState<PlanId>("pilot");
+  const [selected, setSelected] = useState<PlanId>("starter");
 
   return (
     <div className={styles.priceStack}>
@@ -112,7 +121,7 @@ export function PricingBoard({
             >
               <span>{plan.name}</span>
               <strong>${formatNumber(plan.price)}</strong>
-              <small>{plan.id === "monthly" ? "/mo" : ""}</small>
+              <small>/mo</small>
             </button>
           ))}
           <p>Tap a plan to compare.</p>
@@ -122,14 +131,14 @@ export function PricingBoard({
         </div>
         <table className={styles.priceTable}>
           <caption className={styles.srOnly}>
-            Old-lead recovery, the monthly service and what each one includes
+            Starter, Growth, Custom and what each one includes
           </caption>
           <thead>
             <tr>
               <th scope="col">
                 <span className={styles.choosePlan}>Fully managed</span>
                 <span className={styles.chooseNote}>
-                  What you get with each.
+                  What you get with each plan.
                 </span>
               </th>
               {plans.map((plan) => (
@@ -140,21 +149,14 @@ export function PricingBoard({
                   scope="col"
                 >
                   <span className={styles.planFlagSlot}>
-                    {plan.id === "pilot" && (
-                      <span className={styles.planFlag}>Start here</span>
-                    )}
-                    {plan.id === "monthly" && (
-                      <span className={styles.planFlag}>
-                        Adds new prospects
-                      </span>
-                    )}
+                    <span className={styles.planFlag}>{plan.flag}</span>
                   </span>
                   <span className={styles.planName}>{plan.name}</span>
                   <span className={styles.planPrice}>
                     ${formatNumber(plan.price)}
-                    <small> {plan.term}</small>
+                    <small> a month</small>
                   </span>
-                  <span className={styles.planBill}>{plan.billing}</span>
+                  <span className={styles.planBill}>Billed monthly</span>
                   <span className={styles.priceCta}>
                     <DemoCta action={demoAction} />
                   </span>
@@ -189,20 +191,19 @@ export function PricingBoard({
       </div>
       <article className={styles.enterpriseBand}>
         <div>
-          <p className={styles.enterpriseKicker}>Need more than that?</p>
-          <h2 id="tier-higher-volume">Higher volume</h2>
-          <p>More than {formatNumber(plans[1].emails)} emails a month.</p>
+          <p className={styles.enterpriseKicker}>Need more than Custom?</p>
+          <h2 id="tier-enterprise">Enterprise</h2>
+          <p>More than {formatNumber(custom.emails)} emails a month.</p>
         </div>
         <div className={styles.enterpriseBuy}>
-          <p className={styles.planPrice}>Custom</p>
+          <p className={styles.planPrice}>Let’s talk</p>
           <p>Priced on your monthly volume.</p>
           <QuotePicker>{quoteAction}</QuotePicker>
         </div>
       </article>
       <p className={styles.priceFoot}>
-        The monthly number assumes 3 emails to each person: a first email and
-        two follow-ups. The {pilot.days} days of old-lead recovery start when
-        your first email goes out, not when you pay.
+        The number of people assumes 3 emails to each one: a first email and two
+        follow-ups. A month is about 22 workdays.
       </p>
     </div>
   );

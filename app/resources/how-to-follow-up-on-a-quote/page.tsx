@@ -2,7 +2,12 @@ import Link from "next/link";
 import { Questions } from "../../home-sections";
 import landing from "../../landing.module.css";
 import styles from "../../pages.module.css";
-import { formatNumber, pilot, type Question } from "../../site-data";
+import {
+  emailsPerPerson,
+  formatNumber,
+  growth,
+  type Question,
+} from "../../site-data";
 import { Guide, type GuideFacts, guideMetadata, Source } from "../guide";
 
 const facts: GuideFacts = {
@@ -268,8 +273,9 @@ export default function QuoteGuidePage() {
       <aside className={styles.aside}>
         <p>
           <strong>No time to do this?</strong> That’s our job. Old-lead recovery
-          follows up with up to {pilot.leads} of your old leads over{" "}
-          {pilot.days} days, for ${formatNumber(pilot.price)}.
+          is part of our Growth plan, at ${formatNumber(growth.price)} a month.
+          We email each person up to {emailsPerPerson} times and answer the
+          routine replies.
         </p>
         <Link className={landing.textLink} href="/old-lead-recovery">
           See old-lead recovery

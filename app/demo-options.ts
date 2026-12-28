@@ -5,15 +5,16 @@ export const demoAudiences = [
 ] as const;
 
 export const enterpriseVolumes = [
-  "2,501–5,000",
+  "3,301–5,000",
   "5,001–10,000",
   "More than 10,000",
   "Not sure yet",
 ] as const;
 
 export const demoVolumes = [
-  "Up to 300 (100 old leads)",
-  "301–2,500",
+  "Up to 440 (Starter)",
+  "441–1,100 (Growth)",
+  "1,101–3,300 (Custom)",
   ...enterpriseVolumes,
 ] as const;
 

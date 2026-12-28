@@ -19,52 +19,57 @@ import { PricingBoard } from "./pricing-board";
 import { RequestButton } from "./request-button";
 import {
   company,
+  custom,
   definition,
+  emailsPerPerson,
   faq,
   formatNumber,
+  growth,
   homeFaq,
-  monthly,
   pages,
   peopleReached,
-  pilot,
   plans,
   type Question,
+  starter,
   subpages,
 } from "./site-data";
 
 const services = [
   {
-    name: "Old-lead recovery",
-    artwork: "contacts",
-    text: `Old quotes, missed inquiries, people who said “maybe next quarter.” We pick up the original conversation and email each person up to ${pilot.emailsPerLead} times.`,
-    rows: [
-      ["You give us", `Up to ${pilot.leads} old leads`],
-      ["You get", `${pilot.days} days of follow-up, routine replies answered`],
-      ["Price", `$${formatNumber(pilot.price)}, paid once`],
-    ],
-    link: "See old-lead recovery",
-    href: "/old-lead-recovery",
-  },
-  {
-    name: "New prospects and ongoing follow-up",
+    name: "New leads",
     artwork: "buyers",
-    text: "Tell us which companies you want as customers. We find them, write to the person who decides and keep following up, month after month.",
+    text: "Tell us who you want as customers. We find companies that may need you, write to the person who decides and keep following up, month after month.",
     rows: [
       ["You give us", "A description of your ideal customer"],
       [
         "You get",
-        `Up to ${formatNumber(monthly.emails)} emails a month, or about ${peopleReached(monthly.emails)} people`,
+        `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)} emails a month, routine replies answered`,
       ],
-      ["Price", `$${formatNumber(monthly.price)} a month`],
+      ["Price", `Every plan, from $${formatNumber(starter.price)} a month`],
     ],
-    link: "See the monthly service",
+    link: "See what we do",
     href: "/service",
+  },
+  {
+    name: "Your old leads",
+    artwork: "contacts",
+    text: `Old quotes, missed inquiries, people who said “maybe next quarter.” We pick up the original conversation and email each person up to ${emailsPerPerson} times.`,
+    rows: [
+      ["You give us", "Your old quotes and inquiries"],
+      ["You get", "Follow-up as part of your monthly emails"],
+      [
+        "Price",
+        `Growth and Custom, from $${formatNumber(growth.price)} a month`,
+      ],
+    ],
+    link: "See old-lead recovery",
+    href: "/old-lead-recovery",
   },
 ] as const;
 
 const handledByRadarFlow = [
-  "Follows up with your old leads",
-  "Finds new prospects and decision-makers on the monthly service",
+  "Finds new leads and the person who decides",
+  "Follows up with your old leads on Growth and Custom",
   "Writes and sends the first email",
   "Manages the follow-ups, and stops when they reply",
   "Answers routine questions, and flags the rest for you",
@@ -106,7 +111,7 @@ export function Meeting() {
   );
 }
 
-/** The two services side by side: the first purchase, then the larger job. */
+/** The two kinds of leads side by side: new ones, then old ones. */
 export function TwoServices() {
   return (
     <div className={styles.sources}>
@@ -147,8 +152,7 @@ export function ServicesSection({ more }: { more?: boolean }) {
     >
       <div className={styles.inner}>
         <h2 className={styles.title} id="solutions-title">
-          <span>Start with old leads.</span> Add new prospects when you’re
-          ready.
+          <span>We find new leads.</span> We can work your old ones too.
         </h2>
         <TwoServices />
         {more && <More href="/solutions">See examples by industry</More>}
@@ -313,39 +317,38 @@ export function More({
   );
 }
 
-/** Both services and what they cost, in two lines. */
+/** The three plans and what they cost, one line each. */
 export function PlanList() {
   return (
     <div className={styles.plans}>
       <h3>What it costs</h3>
       <ul>
-        {plans.map(({ id, name, href, price, term, emails, summary }) => (
+        {plans.map(({ id, name, price, perDay, emails, summary }) => (
           <li key={id}>
             <strong>
-              <Link href={href}>{name}</Link>
+              <Link href="/pricing">{name}</Link>
             </strong>
             <span className={styles.price}>
               ${formatNumber(price)}
-              <small> {term}</small>
+              <small> a month</small>
             </span>
             <span>{summary}</span>
             <span>
-              {id === "monthly"
-                ? `About ${peopleReached(emails)} people a month`
-                : `Up to ${pilot.leads} people`}
+              {perDay} emails a workday, about {peopleReached(emails)} people a
+              month
             </span>
           </li>
         ))}
       </ul>
       <p className={styles.small}>
-        The monthly number assumes a first email and two follow-ups each.{" "}
+        The number of people assumes a first email and two follow-ups each.{" "}
         <Link href="/pricing">See what’s included</Link>
       </p>
     </div>
   );
 }
 
-export function PilotOffer() {
+export function OldLeadOffer() {
   return (
     <section
       aria-labelledby="pilot-title"
@@ -356,23 +359,20 @@ export function PilotOffer() {
         <div className={styles.trial}>
           <div>
             <h2 className={styles.title} id="pilot-title">
-              <span>Give us {pilot.leads} old leads.</span> We’ll work them for{" "}
-              {pilot.days}&nbsp;days.
+              <span>Got old quotes</span> that nobody chased?
             </h2>
             <p className={styles.lead}>
-              Send the quotes and inquiries that went quiet. We write to each
-              person up to {pilot.emailsPerLead} times and answer the routine
-              replies. You see who’s still interested before you commit to
-              anything monthly.
+              Growth and Custom work those too. We write to each person up to{" "}
+              {emailsPerPerson} times, pick up the original conversation and
+              answer the routine replies. You see who’s still interested.
             </p>
             <RequestButton place="Old-lead recovery section" />
             <p className={styles.small}>
-              ${formatNumber(pilot.price)}, paid once. The {pilot.days} days
-              start when your first email goes out, not when you pay.{" "}
+              Included from ${formatNumber(growth.price)} a month.{" "}
               <Link href="/old-lead-recovery">See how it works</Link>
             </p>
           </div>
-          <LeadGrid count={pilot.leads} />
+          <LeadGrid count={100} />
         </div>
         <PlanList />
       </div>
@@ -390,20 +390,18 @@ export function PricingSection() {
       <div className={shared.wrap}>
         <div className={shared.center}>
           <h1 className={styles.title} id="pricing-title">
-            <span>Start with ${formatNumber(pilot.price)}.</span> Then $
-            {formatNumber(monthly.price)} a month.
+            <span>Plans from ${formatNumber(starter.price)}</span> a month.
           </h1>
           <p className={shared.intro}>
-            We do the work on both. Old-lead recovery follows up with leads you
-            already have. The monthly service finds new prospects and keeps
-            following up.
+            We do the work on every plan. Bigger plans add private lead sources
+            and send more emails.
           </p>
         </div>
         <PricingBoard
           demoAction={<RequestButton look="plan" place="Pricing table" />}
           quoteAction={
-            <RequestButton look="quote" place="Higher volume">
-              Request a custom quote
+            <RequestButton look="quote" place="Enterprise">
+              Request a quote
             </RequestButton>
           }
         />
@@ -488,10 +486,9 @@ export function Closing() {
             <span>Let’s find</span> your next customers.
           </h2>
           <p className={styles.lead}>
-            Start with people who already know you. We follow up with up to{" "}
-            {pilot.leads} old leads over {pilot.days} days, for $
-            {formatNumber(pilot.price)}. When you want new prospects too, move
-            to the monthly service.
+            Plans start at ${formatNumber(starter.price)} a month. We find the
+            leads, write the emails, follow up and answer the routine replies.
+            You talk to the people who are interested.
           </p>
           <div className={styles.actions}>
             <RequestButton place="End of page" />

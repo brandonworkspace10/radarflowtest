@@ -6,7 +6,6 @@ import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
-import { pilot } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Following up with old leads and quotes: guides",
@@ -26,7 +25,7 @@ const guides = [
     href: "/resources/cold-email-agency-pricing",
   },
   {
-    title: `How to pick your ${pilot.leads} old leads`,
+    title: "How to pick which old leads to send",
     text: "Who to put on the list, who to leave off and what to write down for each person.",
     href: "#lead-list",
   },
@@ -37,7 +36,7 @@ const guides = [
   },
   {
     title: "Is it worth it? A calculator",
-    text: "Put in your own numbers and see how many sales would cover the cost.",
+    text: "Put in your own numbers and see how many sales would cover a month.",
     href: "/old-lead-recovery#calculator",
   },
 ] as const;
@@ -102,7 +101,7 @@ export default function ResourcesPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="list-title">
-            <span>How to pick</span> your {pilot.leads} old leads.
+            <span>How to pick</span> which old leads to send.
           </h2>
           <p className={landing.lead}>
             Look through your inbox, your quotes and your customer records. You

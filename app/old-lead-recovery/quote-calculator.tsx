@@ -2,12 +2,14 @@
 
 import { type ReactNode, useId, useState } from "react";
 import styles from "../pages.module.css";
-import { formatNumber, pilot } from "../site-data";
+import { emailsPerPerson, formatNumber, growth } from "../site-data";
 
 const clamp = (value: string, most: number) =>
   Math.min(Math.max(Math.floor(Number(value) || 0), 0), most);
 
 const highestValue = 10_000_000;
+/** The most people a month of Growth can reach at three emails each. */
+const mostLeads = Math.floor(growth.emails / emailsPerPerson);
 
 function NumberField({
   help,
@@ -51,21 +53,21 @@ function breakEven(jobValue: number, leads: number) {
   if (jobValue === 0) {
     return "Enter what an average sale is worth to see how many cover the cost.";
   }
-  const needed = Math.ceil(pilot.price / jobValue);
+  const needed = Math.ceil(growth.price / jobValue);
   return needed > leads
-    ? `At that value, ${leads} old leads can’t cover the $${pilot.price}.`
-    : `${sales(needed)} would cover the $${pilot.price}.`;
+    ? `At that value, ${leads} old leads can’t cover a month at $${growth.price}.`
+    : `${sales(needed)} would cover a month at $${growth.price}.`;
 }
 
-/** Lets someone test the $500 against their own numbers. Every assumption is
+/** Lets someone test a month of Growth against their own numbers. Every assumption is
     theirs to change, and the low end can be nothing. */
 export function QuoteCalculator() {
-  const [leads, setLeads] = useState(String(pilot.leads));
+  const [leads, setLeads] = useState("100");
   const [value, setValue] = useState("5000");
   const [low, setLow] = useState("0");
   const [high, setHigh] = useState("2");
 
-  const leadCount = clamp(leads, pilot.leads);
+  const leadCount = clamp(leads, mostLeads);
   const jobValue = clamp(value, highestValue);
   const guesses = [clamp(low, leadCount), clamp(high, leadCount)];
   const fewest = Math.min(...guesses);
@@ -80,9 +82,9 @@ export function QuoteCalculator() {
     <div className={styles.calculator}>
       <div className={styles.calculatorFields}>
         <NumberField
-          help={`Old-lead recovery covers up to ${pilot.leads}.`}
+          help={`A month of Growth covers up to ${mostLeads}.`}
           label="Old leads you’d send us"
-          most={pilot.leads}
+          most={mostLeads}
           onChange={setLeads}
           value={leads}
         />

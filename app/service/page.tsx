@@ -2,17 +2,17 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { examples } from "../examples";
-import { More, QuestionSection } from "../home-sections";
+import { PlanList, QuestionSection } from "../home-sections";
 import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
 import {
+  custom,
   formatNumber,
-  monthly,
   peopleReached,
-  pilot,
   serviceFaq,
+  starter,
 } from "../site-data";
 import { ServiceData } from "../structured-data";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "We write, send and answer outreach and follow-up emails for B2B companies. See what is included, who does what, and how replies are handled.",
 };
 
-const price = `$${formatNumber(monthly.price)}`;
+const price = `$${formatNumber(starter.price)}`;
 const [sample] = examples;
 
 const brief = [
@@ -42,7 +42,7 @@ const matches = [
 const jobs = [
   {
     title: "New prospects who fit",
-    text: "We find companies that match your description, work out who can approve the purchase and write to that person. Your old leads can go in too.",
+    text: "We find companies that match your description, work out who can approve the purchase and write to that person. On Growth and Custom, your old leads can go in too.",
     panel: (
       <ul className={styles.matches}>
         {matches.map(([buyer, company]) => (
@@ -109,16 +109,22 @@ const jobs = [
 ] as const;
 
 const facts = [
-  ["Price", `${price} a month, billed monthly`],
+  [
+    "Price",
+    `${price} to $${formatNumber(custom.price)} a month, depending on the plan`,
+  ],
   [
     "Emails",
-    `Up to ${formatNumber(monthly.emails)} a month, follow-ups included`,
+    `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)} a month, follow-ups included`,
   ],
   [
     "People",
-    `About ${peopleReached(monthly.emails)} a month, at three emails each`,
+    `About ${peopleReached(starter.emails)} to ${peopleReached(custom.emails)} a month, at three emails each`,
   ],
-  ["Who we write to", "New prospects we find, your old leads, or both"],
+  [
+    "Who we write to",
+    "New prospects we find, plus your old leads on Growth and Custom",
+  ],
   ["Replies", "Routine questions answered, the rest flagged for you"],
   ["Interested people", "Passed to you, so you take the conversation"],
 ] as const;
@@ -128,12 +134,12 @@ export default function ServicePage() {
     <PageShell>
       <ServiceData
         description="We find companies that fit, write to the person who decides, follow up and answer routine replies. Interested people are passed to the client."
-        id="monthly"
+        id="service"
       />
       <PageIntro
         action={
           <>
-            <RequestButton place="Monthly service intro" />
+            <RequestButton place="Service intro" />
             <Link className={landing.textLink} href="/pricing">
               See pricing
             </Link>
@@ -142,10 +148,9 @@ export default function ServicePage() {
         light="Managed cold email"
         strong="and lead follow-up for B2B companies."
       >
-        This is our monthly service: outsourced lead generation by email, for{" "}
-        {price} a month. We find companies that fit, write to the person who
-        decides, follow up and answer the routine replies. You take over when
-        someone is interested.
+        Outsourced lead generation by email, from {price} a month. We find
+        companies that fit, write to the person who decides, follow up and
+        answer the routine replies. You take over when someone is interested.
       </PageIntro>
       <section className={`${landing.band} ${styles.flush}`}>
         <ul className={`${landing.inner} ${styles.jobs}`}>
@@ -188,20 +193,15 @@ export default function ServicePage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="start-title">
-            <span>Not ready for monthly?</span> Start with your old leads.
+            <span>Pick the plan</span> that fits.
           </h2>
-          <p className={landing.lead}>
-            Old-lead recovery costs ${formatNumber(pilot.price)}, once. We
-            follow up with up to {pilot.leads} people who asked about your work
-            and went quiet. It ends after {pilot.days} days and nothing renews.
-          </p>
-          <More href="/old-lead-recovery">See old-lead recovery</More>
+          <PlanList />
         </div>
       </section>
       <QuestionSection
         items={serviceFaq}
         light="Questions about"
-        strong="the monthly service."
+        strong="the service."
       />
     </PageShell>
   );

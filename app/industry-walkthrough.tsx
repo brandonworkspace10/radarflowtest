@@ -5,7 +5,7 @@ import { useState } from "react";
 import { examples } from "./examples";
 import styles from "./landing.module.css";
 
-const kinds = ["An old lead", "A new prospect"] as const;
+const kinds = ["A new prospect", "An old lead"] as const;
 const replies = ["Asks a question", "Needs your call", "Opts out"] as const;
 
 type Kind = (typeof kinds)[number];

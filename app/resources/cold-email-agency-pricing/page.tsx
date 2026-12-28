@@ -4,11 +4,12 @@ import { Questions } from "../../home-sections";
 import landing from "../../landing.module.css";
 import styles from "../../pages.module.css";
 import {
+  custom,
   formatNumber,
-  monthly,
+  growth,
   peopleReached,
-  pilot,
   type Question,
+  starter,
 } from "../../site-data";
 import { Guide, type GuideFacts, guideMetadata, Source } from "../guide";
 
@@ -51,6 +52,17 @@ const agencyColumns = [
 ] as const;
 
 const agencies: readonly Row[] = [
+  {
+    name: "RadarFlow (us)",
+    href: "/pricing",
+    ours: true,
+    cells: [
+      `$${formatNumber(starter.price)}`,
+      `Up to ${formatNumber(starter.emails)} emails to about ${peopleReached(starter.emails)} people`,
+      "We answer the routine ones",
+      "Billed monthly",
+    ],
+  },
   {
     name: "ProspectOut",
     href: "https://prospectout.com/pricing/",
@@ -104,17 +116,6 @@ const agencies: readonly Row[] = [
       "Up to 10,000 emails",
       "They do",
       "90 days paid up front, no setup fee",
-    ],
-  },
-  {
-    name: "RadarFlow (us)",
-    href: monthly.href,
-    ours: true,
-    cells: [
-      `$${formatNumber(monthly.price)}`,
-      `Up to ${formatNumber(monthly.emails)} emails to about ${peopleReached(monthly.emails)} people`,
-      "We answer the routine ones",
-      monthly.billing,
     ],
   },
   {
@@ -199,16 +200,6 @@ const campaignColumns = [
 ] as const;
 
 const campaigns: readonly Row[] = [
-  {
-    name: "RadarFlow (us)",
-    href: "/old-lead-recovery",
-    ours: true,
-    cells: [
-      `$${formatNumber(pilot.price)}`,
-      `Up to ${pilot.leads} old leads, emailed up to ${pilot.emailsPerLead} times each over ${pilot.days} days`,
-      "We send, and answer routine replies",
-    ],
-  },
   {
     name: "Flamcom",
     href: "https://flamcom.com/services/database-reactivation/",
@@ -318,9 +309,11 @@ export default function PricingGuidePage() {
       </p>
       <PriceTable columns={agencyColumns} rows={agencies} />
       <p>
-        Ours sends the fewest emails of any plan here that gives a number. Each
-        one is written for the person’s role and company. If volume is what you
-        want, pick one of the others.
+        Ours costs the least and sends the fewest emails of any plan here that
+        gives a number. Our largest plan sends up to{" "}
+        {formatNumber(custom.emails)} a month for ${formatNumber(custom.price)}.
+        Each email is written for the person’s role and company. If volume is
+        what you want, pick one of the others.
       </p>
       <p>
         Agencies that publish a price may well be cheaper than the ones that
@@ -363,16 +356,15 @@ export default function PricingGuidePage() {
       <h2 id="one-off">One campaign to old leads</h2>
       <p>
         If you already have a list of old quotes or inquiries, you don’t need a
-        monthly plan to find out whether email works for you. We found three
-        companies, including us, that publish a price for a single campaign.
+        monthly plan to find out whether email works for you. We found two
+        companies that publish a price for a single campaign.
       </p>
       <PriceTable columns={campaignColumns} rows={campaigns} />
       <aside className={styles.aside}>
         <p>
-          <strong>Have quotes that nobody chased?</strong> Old-lead recovery
-          follows up with up to {pilot.leads} old leads for $
-          {formatNumber(pilot.price)}, once. It’s a small way to see whether
-          email works for you.
+          <strong>Have quotes that nobody chased?</strong> Our Growth plan
+          follows up with them and finds new leads too, for $
+          {formatNumber(growth.price)} a month.
         </p>
         <Link className={landing.textLink} href="/old-lead-recovery">
           See old-lead recovery

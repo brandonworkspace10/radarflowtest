@@ -6,27 +6,40 @@ import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
-import { formatNumber, monthly, pilot, recoveryFaq } from "../site-data";
+import {
+  custom,
+  emailsPerPerson,
+  formatNumber,
+  growth,
+  recoveryFaq,
+  starter,
+} from "../site-data";
 import { ServiceData } from "../structured-data";
 import { QuoteCalculator } from "./quote-calculator";
 
-const price = `$${formatNumber(pilot.price)}`;
+const price = `$${formatNumber(growth.price)}`;
 
 export const metadata: Metadata = {
-  title: `Old lead and quote follow-up service, ${price}`,
-  description: `Send us up to ${pilot.leads} old quotes and leads. We email each one up to ${pilot.emailsPerLead} times over ${pilot.days} days and pass interested people to you. ${price}, once.`,
+  title: `Old lead and quote follow-up service from ${price} a month`,
+  description: `Send us your old quotes and leads. We email each one up to ${emailsPerPerson} times and pass interested people to you. Part of Growth, from ${price} a month.`,
 };
 
 const facts = [
-  ["Who we email", `Up to ${pilot.leads} old leads you send us`],
+  ["Who we email", "The old quotes, inquiries and past customers you send us"],
   [
     "Emails",
-    `Up to ${pilot.emailsPerLead} to each person: a first email and ${pilot.emailsPerLead - 1} follow-ups`,
+    `Up to ${emailsPerPerson} to each person: a first email and ${emailsPerPerson - 1} follow-ups`,
   ],
   ["Replies", "Routine questions answered, using facts you’ve approved"],
   ["Interested people", "Passed to you, so you take the conversation"],
-  ["Length", `${pilot.days} days from the day your first email goes out`],
-  ["Price", `${price}, paid once. Nothing renews`],
+  [
+    "Volume",
+    `Part of your ${formatNumber(growth.emails)} emails a month on Growth, or ${formatNumber(custom.emails)} on Custom`,
+  ],
+  [
+    "Price",
+    `Included in Growth, at ${price} a month, and Custom, at $${formatNumber(custom.price)}`,
+  ],
 ] as const;
 
 const steps = [
@@ -44,18 +57,18 @@ const steps = [
   },
   {
     title: "We write and follow up",
-    text: `Each person gets up to ${pilot.emailsPerLead} emails. The emails stop when they reply or opt out.`,
+    text: `Each person gets up to ${emailsPerPerson} emails. The emails stop when they reply or opt out.`,
   },
   {
     title: "You talk to the interested ones",
-    text: `After ${pilot.days} days the emails stop on their own. You decide if you want more.`,
+    text: "We pass them to you. Meanwhile, we use the rest of your emails to find new leads.",
   },
 ] as const;
 
 const goodFit = [
   "You sell to other businesses",
   "You have old quotes or inquiries that nobody chased",
-  "One sale is worth a good deal more than the price",
+  "One sale is worth a good deal more than a month’s price",
 ] as const;
 
 const badFit = [
@@ -68,25 +81,25 @@ export default function OldLeadRecoveryPage() {
   return (
     <PageShell>
       <ServiceData
-        description={`We email up to ${pilot.leads} old leads up to ${pilot.emailsPerLead} times each over ${pilot.days} days, answer routine questions and pass interested people to the client.`}
-        id="pilot"
+        description={`We email old leads up to ${emailsPerPerson} times each, answer routine questions and pass interested people to the client.`}
+        id="old-leads"
       />
       <PageIntro
         action={
           <>
             <RequestButton place="Old-lead recovery intro" />
             <Link className={landing.textLink} href="#calculator">
-              See if {price} is worth it
+              See if it’s worth it
             </Link>
           </>
         }
         light="Old-lead recovery"
         strong="for quotes and inquiries that went quiet."
       >
-        Send us up to {pilot.leads} people who asked about your work and never
-        bought. We email each one up to {pilot.emailsPerLead} times over{" "}
-        {pilot.days} days, answer the routine questions and pass interested
-        people to you. It costs {price}, once.
+        Send us the people who asked about your work and never bought. We email
+        each one up to {emailsPerPerson} times, answer the routine questions and
+        pass interested people to you. It’s part of Growth, at {price} a month,
+        and Custom.
       </PageIntro>
 
       <section
@@ -95,7 +108,7 @@ export default function OldLeadRecoveryPage() {
       >
         <div className={landing.inner}>
           <h2 className={styles.subhead} id="included-title">
-            What {price} covers
+            What’s included
           </h2>
           <dl className={styles.facts}>
             {facts.map(([label, value]) => (
@@ -128,7 +141,7 @@ export default function OldLeadRecoveryPage() {
       <section aria-labelledby="steps-title" className={landing.band}>
         <div className={landing.inner}>
           <h2 className={landing.title} id="steps-title">
-            <span>How it runs,</span> from the first call to day {pilot.days}.
+            <span>How it runs,</span> from the first call to a reply.
           </h2>
           <ol className={styles.shortSteps}>
             {steps.map(({ title, text }, index) => (
@@ -144,7 +157,7 @@ export default function OldLeadRecoveryPage() {
           <p className={styles.note}>
             Not sure who to include? Read{" "}
             <Link href="/resources#lead-list">
-              how to pick your {pilot.leads} leads
+              how to pick which old leads to send
             </Link>
             .
           </p>
@@ -160,7 +173,7 @@ export default function OldLeadRecoveryPage() {
       >
         <div className={landing.inner}>
           <h2 className={landing.title} id="calculator-title">
-            <span>Is {price} worth it?</span> Try your own numbers.
+            <span>Is {price} a month worth it?</span> Try your own numbers.
           </h2>
           <p className={landing.lead}>
             Every number below is a guess you can change. We’ve started with
@@ -208,11 +221,11 @@ export default function OldLeadRecoveryPage() {
             </div>
           </div>
           <p className={styles.note}>
-            No old leads yet? The{" "}
-            <Link href="/service">
-              monthly service, at ${formatNumber(monthly.price)} a month
+            No old leads yet?{" "}
+            <Link href="/pricing">
+              Starter, at ${formatNumber(starter.price)} a month
             </Link>
-            , finds new prospects for you.
+            , finds new ones for you.
           </p>
         </div>
       </section>

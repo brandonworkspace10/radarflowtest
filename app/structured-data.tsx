@@ -1,4 +1,4 @@
-import { company, definition, monthly, pilot, siteUrl } from "./site-data";
+import { company, definition, growth, plans, siteUrl } from "./site-data";
 
 const organizationId = `${siteUrl}/#organization`;
 
@@ -49,23 +49,25 @@ export function OrganizationData() {
   );
 }
 
-/** One of the two services, with its published price. */
+/** What we do, with the published price of each plan that includes it. */
 export function ServiceData({
   description,
   id,
 }: {
   description: string;
-  id: "pilot" | "monthly";
+  id: "service" | "old-leads";
 }) {
-  const plan = id === "monthly" ? monthly : pilot;
   const [name, path, serviceType] =
-    id === "monthly"
-      ? ["Monthly service", "/service", "Cold email and lead follow-up"]
+    id === "service"
+      ? ["Done-for-you B2B email", "/service", "Cold email and lead follow-up"]
       : [
           "Old-lead recovery",
           "/old-lead-recovery",
           "Lead and quote follow-up by email",
         ];
+  const included = plans.filter(
+    ({ price }) => id === "service" || price >= growth.price
+  );
   return (
     <StructuredData
       data={{
@@ -79,21 +81,19 @@ export function ServiceData({
           "@type": "BusinessAudience",
           audienceType: "Companies that sell to other businesses",
         },
-        offers: {
+        offers: included.map((plan) => ({
           "@type": "Offer",
-          url: `${siteUrl}${path}`,
+          name: plan.name,
+          url: `${siteUrl}/pricing`,
           priceCurrency: "USD",
           price: plan.price,
-          priceSpecification:
-            id === "monthly"
-              ? {
-                  "@type": "UnitPriceSpecification",
-                  price: plan.price,
-                  priceCurrency: "USD",
-                  unitCode: "MON",
-                }
-              : undefined,
-        },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: plan.price,
+            priceCurrency: "USD",
+            unitCode: "MON",
+          },
+        })),
       }}
     />
   );

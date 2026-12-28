@@ -5,7 +5,7 @@ import { type ReactNode, useActionState, useEffect } from "react";
 import { KnownEmail } from "./demo-form";
 import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
-import { formatNumber, pilot } from "./site-data";
+import { formatNumber, starter } from "./site-data";
 import { submitCall } from "./submit-demo";
 import { countStep, VisitFields } from "./visit";
 
@@ -52,8 +52,8 @@ export function CallSignup({
         </button>
       </form>
       <p className={styles.trialNote} id="call-terms">
-        <Lock aria-hidden size={12} />${formatNumber(pilot.price)} for{" "}
-        {pilot.days} days · Nothing renews · Calls are free
+        <Lock aria-hidden size={12} />
+        Plans from ${formatNumber(starter.price)} a month · Calls are free
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {status === "sent" &&

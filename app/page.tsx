@@ -3,7 +3,7 @@ import {
   HomeQuestions,
   LearnFirst,
   Meeting,
-  PilotOffer,
+  OldLeadOffer,
   SampleCampaigns,
   ServicesSection,
   WhenTheyReply,
@@ -13,7 +13,7 @@ import { OutreachDemo } from "./outreach-demo";
 import styles from "./page.module.css";
 import { PageShell } from "./page-shell";
 import { RequestButton } from "./request-button";
-import { contact, pilot } from "./site-data";
+import { contact } from "./site-data";
 
 export default function Page() {
   return (
@@ -25,15 +25,14 @@ export default function Page() {
               Done-for-you email for B2B companies
             </p>
             <h1 id="hero-title">
-              <span>We follow up with your old leads.</span> Then we find you{" "}
-              <em>new ones.</em>
+              <span>We find you new leads.</span> We revive your{" "}
+              <em>old ones.</em>
             </h1>
             <p className={styles.summary}>
               RadarFlow is a done-for-you email service for companies that sell
-              to other businesses. Start with old-lead recovery: we email up to{" "}
-              {pilot.leads} people who asked about your work and went quiet.
-              Then move to the monthly service, which finds new prospects and
-              keeps following up.
+              to other businesses. We find companies that may need you, write to
+              the right person, follow up and answer the routine replies. Pick a
+              bigger plan and we work your old leads too.
             </p>
             <CallSignup
               contactEmail={contact}
@@ -53,7 +52,7 @@ export default function Page() {
       <LearnFirst />
       <WorkSplit />
       <WhenTheyReply tone="" />
-      <PilotOffer />
+      <OldLeadOffer />
       <HomeQuestions />
     </PageShell>
   );

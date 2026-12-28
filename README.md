@@ -4,10 +4,15 @@ The site at [www.radarflow.tech](https://www.radarflow.tech). It’s a Next.js a
 
 ## The offer
 
-- **Old-lead recovery** is the first purchase: $500 for 30 days and up to 100 old leads.
-- **The monthly service** is the larger job: $1,500 a month for new prospects and ongoing follow-up.
+Three monthly plans, with unlimited replies on each:
 
-Both are defined once in `app/site-data.ts`. Change prices, limits, the menu, the FAQ and the one-sentence description of RadarFlow there, and every page follows. The name is always spelled RadarFlow.
+| Plan | Price | Emails a workday | Emails a month | Leads |
+| --- | --- | --- | --- | --- |
+| Starter | $200 | 20 | 440 | Public records |
+| Growth | $500 | 50 | 1,100 | Adds private sources and old leads |
+| Custom | $1,500 | 150 | 3,300 | Same as Growth |
+
+Anything larger is Enterprise, priced on a call. The plans are defined once in `app/site-data.ts`. Change prices, limits, the menu, the FAQ and the one-sentence description of RadarFlow there, and every page follows. The name is always spelled RadarFlow.
 
 A new claim goes on the site only if it’s true. That includes results, reviews and what a competitor charges.
 
