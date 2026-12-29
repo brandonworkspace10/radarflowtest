@@ -108,26 +108,28 @@ export function PricingBoard({
     <div className={styles.priceStack}>
       <div className={styles.priceBoard}>
         <div className={styles.planSwitch}>
-          <span
-            aria-hidden
-            className={styles.planGlow}
-            style={{
-              transform: `translateX(calc(${plans.findIndex(({ id }) => id === selected)} * (100% + var(--plan-gap))))`,
-            }}
-          />
-          {plans.map((plan) => (
-            <button
-              aria-pressed={selected === plan.id}
-              className={styles.planChoice}
-              key={plan.id}
-              onClick={() => setSelected(plan.id)}
-              type="button"
-            >
-              <span>{plan.name}</span>
-              <strong>${formatNumber(plan.price)}</strong>
-              <small>/mo</small>
-            </button>
-          ))}
+          <div className={styles.planTrack}>
+            <span
+              aria-hidden
+              className={styles.planGlow}
+              style={{
+                transform: `translateX(calc(${plans.findIndex(({ id }) => id === selected)} * 100%))`,
+              }}
+            />
+            {plans.map((plan) => (
+              <button
+                aria-pressed={selected === plan.id}
+                className={styles.planChoice}
+                key={plan.id}
+                onClick={() => setSelected(plan.id)}
+                type="button"
+              >
+                <span>{plan.name}</span>
+                <strong>${formatNumber(plan.price)}</strong>
+                <small>/mo</small>
+              </button>
+            ))}
+          </div>
           <p>Tap a plan to compare.</p>
           <div className={styles.mobileAction}>
             <DemoCta action={demoAction} />
@@ -184,7 +186,9 @@ export function PricingBoard({
                       data-plan={plans[index].id}
                       key={plans[index].id}
                     >
-                      <PlanValue value={value} />
+                      <span className={styles.planValue}>
+                        <PlanValue value={value} />
+                      </span>
                     </td>
                   ))}
                 </tr>
