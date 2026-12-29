@@ -92,12 +92,11 @@ export function Meeting() {
       <div className={styles.inner}>
         <div>
           <h2 className={styles.title} id="service-title">
-            <span>You meet with clients.</span> We handle the email.
+            <span>We send emails.</span> You close deals.
           </h2>
           <p className={styles.lead}>
-            We write the emails, send them and follow up when nobody answers. We
-            also answer routine questions, using facts you’ve approved. When
-            someone is interested, the conversation comes to you.
+            We find the right people, email them, follow up, and send you the
+            ones ready to talk.
           </p>
           <Link className={styles.textLink} href="/how-it-works">
             See how it works
