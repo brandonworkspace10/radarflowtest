@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ClientMeeting } from "./client-meeting";
+import { HomeLink } from "./home-link";
 import shared from "./home-sections.module.css";
 import radar from "./icon.svg";
 import { IndustryWalkthrough } from "./industry-walkthrough";
@@ -516,9 +517,9 @@ export function HomeFooter() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.about}>
-          <Link className={styles.brand} href="/" translate="no">
+          <HomeLink className={styles.brand} translate="no">
             <Image alt="" height={28} src={radar} width={28} /> RadarFlow
-          </Link>
+          </HomeLink>
           <p>{definition}</p>
         </div>
         <nav aria-label="Footer">

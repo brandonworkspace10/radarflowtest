@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { HomeLink } from "./home-link";
 import radar from "./icon.svg";
 import styles from "./page.module.css";
 import { pages } from "./site-data";
@@ -56,10 +57,10 @@ export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
   return (
     <header className={styles.header}>
       <nav aria-label="Main" className={styles.nav}>
-        <Link aria-label="RadarFlow home" className={styles.brand} href="/">
+        <HomeLink aria-label="RadarFlow home" className={styles.brand}>
           <Image alt="" height={32} src={radar} width={32} />
           <span>RadarFlow</span>
-        </Link>
+        </HomeLink>
         <div className={styles.navigation} ref={navigation}>
           <button
             aria-controls="nav-links"
