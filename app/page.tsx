@@ -35,7 +35,7 @@ export default function Page() {
               contactEmail={contact}
               pickTime={
                 <RequestButton look="link" place="Homepage email box">
-                  Rather talk first? Book a call
+                  Pick a time now
                 </RequestButton>
               }
             />

@@ -86,12 +86,6 @@ interface RequestResult {
 
 export type RequestForm = "signup" | "demo" | "quote";
 
-const requestNames: Record<RequestForm, string> = {
-  signup: "request for 3 free leads",
-  demo: "call request",
-  quote: "quote request",
-};
-
 const sentCookie = "radarflow_requests";
 const rememberForSeconds = 60 * 60 * 24 * 180;
 
@@ -203,13 +197,14 @@ async function sendRequest(
     secure: process.env.NODE_ENV === "production",
   });
   if (status === "sent") {
+    const quote = form === "quote";
     // The request already reached the team, so a failed confirmation is not an error.
     await sendEmail(config.data, `visitor-${key}`, {
-      ...visitorEmail(form, ticket, slot),
+      ...visitorEmail(quote, ticket, slot),
       to: visitor,
       // The sending domain can't receive mail, so point replies somewhere that can.
       replyTo: z.email().safeParse(contact).data,
-      subject: `[${ticket}] We got your ${requestNames[form]}`,
+      subject: `[${ticket}] We got your ${quote ? "quote" : "call"} request`,
     });
   }
   return { status, ticket };
@@ -262,7 +257,7 @@ export async function submitCall(
     return { email, status: "invalid" };
   }
   const result = await sendRequest("signup", email, {
-    heading: "New request for 3 free leads",
+    heading: "New call request",
     from: email,
     rows: [
       ["Work email", email],
@@ -311,7 +306,12 @@ export async function submitNote(
       ...teamEmail("Extra note on a request", [
         ["Ticket", ticketFor(key)],
         ["Work email", request.email],
-        ["Added to", `Their ${requestNames[request.form]}`],
+        [
+          "Added to",
+          request.form === "quote"
+            ? "Their quote request"
+            : "Their call request",
+        ],
         ["Note", request.note],
       ]),
     }

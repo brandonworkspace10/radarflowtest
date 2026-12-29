@@ -47,36 +47,30 @@ export function CallSignup({
           type="email"
         />
         <button className={styles.cta} disabled={pending} type="submit">
-          {pending ? "Sending…" : "Get 3 free leads"}{" "}
+          {pending ? "Sending…" : "Request a call"}{" "}
           <ArrowRight aria-hidden size={18} />
         </button>
       </form>
       <p className={styles.trialNote} id="call-terms">
         <Lock aria-hidden size={12} />
-        No card needed · Plans from ${formatNumber(starter.price)} a month
+        Plans from ${formatNumber(starter.price)} a month · Calls are free
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {status === "sent" &&
-          `Got it. We’ll email your 3 free leads to ${state?.email}. Your ticket is ${state?.ticket}.`}
+          `Request sent. Your ticket is ${state?.ticket}. We’ll write to ${state?.email} to set up your call.`}
         {status === "duplicate" &&
           `We already have your request, ticket ${state?.ticket}. We’ll write to ${state?.email}.`}
         {status === "invalid" && "Enter a valid work email address."}
         {(status === "unavailable" || status === "failed") &&
           `We couldn’t send your request. ${instead}`}
       </p>
-      {state && (status === "sent" || status === "duplicate") && (
-        <NoteForm
-          email={state.email}
-          form="signup"
-          key={state.email}
-          label="What do you sell, and in what area?"
-          placeholder="Commercial pest control in Queens"
-        />
-      )}
       {(status === "sent" || status === "duplicate") && (
         <KnownEmail.Provider value={state?.email ?? ""}>
           {pickTime}
         </KnownEmail.Provider>
+      )}
+      {state && status === "duplicate" && (
+        <NoteForm email={state.email} form="signup" key={state.email} />
       )}
     </div>
   );

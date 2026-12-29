@@ -14,13 +14,9 @@ const problems = {
 export function NoteForm({
   email,
   form,
-  label = "Anything you want to add?",
-  placeholder = "Extra notes for us",
 }: {
   email: string;
   form: RequestForm;
-  label?: string;
-  placeholder?: string;
 }) {
   const id = useId();
   const [pending, startTransition] = useTransition();
@@ -47,12 +43,12 @@ export function NoteForm({
         <p>Thanks, we got your note. We’ll read it with your request.</p>
       ) : (
         <form onSubmit={handleSubmit}>
-          <label htmlFor={id}>{label}</label>
+          <label htmlFor={id}>Anything you want to add?</label>
           <textarea
             id={id}
             maxLength={1000}
             name="note"
-            placeholder={placeholder}
+            placeholder="Extra notes for us"
             required
             rows={3}
           />
