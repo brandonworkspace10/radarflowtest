@@ -496,12 +496,24 @@
     center / contain no-repeat;
 }
 
-.ripple[data-fill="empty"] i {
+.leads[data-fill="empty"] i,
+.checks[data-fill="empty"] i::after {
   opacity: 0;
 }
 
-.ripple[data-fill="filling"] i {
+.leads[data-fill="filling"] i {
   animation: ripple-out 1500ms linear calc(var(--distance) * 90ms) both;
+}
+
+/* Each check grows inside its own circle, which stays still. */
+.checks[data-fill="filling"] i::after {
+  animation: grow-check 500ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+@keyframes grow-check {
+  from {
+    transform: scale(0);
+  }
 }
 
 /* Each item rises on the wave, is carried outward, then bobs to rest at its

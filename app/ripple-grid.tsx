@@ -1,7 +1,6 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import styles from "./landing.module.css";
 
 type Fill = "full" | "empty" | "filling";
 
@@ -17,15 +16,16 @@ function ripple(index: number, columns: number, rowStep: number) {
   } as CSSProperties;
 }
 
-/** One item per person. They ripple out from the top left on scroll. */
+/** One item per person. The grid’s own styles choose which ones ripple in. */
 export function RippleGrid({
-  className = "",
+  className,
   columns,
   count,
   replied = 0,
   rowStep = 1,
 }: {
-  className?: string;
+  /** From landing.module.css, where the motion is defined. */
+  className: string;
   /** Must match the columns in the grid’s own styles. */
   columns: number;
   count: number;
@@ -62,12 +62,7 @@ export function RippleGrid({
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className={`${styles.ripple} ${className}`}
-      data-fill={fill}
-      ref={grid}
-    >
+    <div aria-hidden="true" className={className} data-fill={fill} ref={grid}>
       {Array.from({ length: count }, (_, index) => index).map((person) => (
         <i
           data-replied={person < replied}

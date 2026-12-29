@@ -1131,16 +1131,21 @@
 }
 
 .people i {
+  position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--sky);
 }
 
-.people i[data-replied="true"] {
+.people i[data-replied="true"]::after {
+  position: absolute;
+  inset: 0;
   background:
     #17a34a
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3.4 3.4L17 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / contain no-repeat;
+  border-radius: 50%;
+  content: "";
 }
 
 .people figcaption {

@@ -175,7 +175,12 @@ export default function ResourcesPage() {
             </a>
           </div>
           <figure className={styles.people}>
-            <RippleGrid columns={10} count={100} replied={3} />
+            <RippleGrid
+              className={landing.checks}
+              columns={10}
+              count={100}
+              replied={3}
+            />
             <figcaption>
               About 3 in every 100 people reply to a cold email
             </figcaption>
