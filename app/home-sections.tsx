@@ -92,7 +92,7 @@ export function Meeting() {
       <div className={styles.inner}>
         <div>
           <h2 className={styles.title} id="service-title">
-            <span>We send emails.</span> You close deals.
+            <span>We find them.</span> You close them.
           </h2>
           <p className={styles.lead}>
             We find the right people, email them, follow up, and send you the
