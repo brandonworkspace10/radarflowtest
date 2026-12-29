@@ -152,11 +152,12 @@
 }
 
 .opening .hero {
-  min-height: min(100svh - var(--header-height), 740px);
+  min-height: min(100svh - var(--header-height), 590px);
 }
 
 .opening .hero + section {
-  padding-top: clamp(16px, 3vw, 44px);
+  padding-top: clamp(8px, 1vw, 16px);
+  padding-bottom: clamp(44px, 5vw, 72px);
 }
 
 .copy {
@@ -710,9 +711,9 @@
     width: 90%;
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 68px;
+    gap: 40px;
     min-height: auto;
-    padding-block: 72px 36px;
+    padding-block: 48px 24px;
   }
 
   .copy {

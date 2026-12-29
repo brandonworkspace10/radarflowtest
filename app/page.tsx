@@ -21,9 +21,7 @@ export default function Page() {
       <div className={styles.opening}>
         <section aria-labelledby="hero-title" className={styles.hero}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>
-              Done-for-you email for B2B companies
-            </p>
+            <p className={styles.eyebrow}>Fully managed, done for you</p>
             <h1 id="hero-title">
               <span>Your team for</span> <em>email outreach.</em>
             </h1>
