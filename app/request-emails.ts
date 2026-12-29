@@ -1,4 +1,5 @@
 import { siteUrl } from "./site-data";
+import type { RequestForm } from "./submit-demo";
 
 export type Row = readonly [label: string, value: string];
 
@@ -67,9 +68,20 @@ export const teamEmail = (heading: string, rows: Row[]) =>
  * The email the visitor gets. It repeats only choices we control, never free
  * text, so the form can't be used to send someone else a custom message.
  */
-export function visitorEmail(quote: boolean, ticket: string, slot?: string) {
+export function visitorEmail(form: RequestForm, ticket: string, slot?: string) {
   const ticketRow: Row = ["Your ticket number", ticket];
-  if (quote) {
+  if (form === "signup") {
+    return brandedEmail({
+      heading: "We got your request for 3 free leads",
+      intro: [
+        "Thanks for trying RadarFlow. We’ll look for three businesses that may need you and email them to you.",
+        "If we need to know more about what you sell or where you work, we’ll ask you first.",
+      ],
+      rows: [ticketRow],
+      outro: ["Didn’t ask for this? You can ignore this email."],
+    });
+  }
+  if (form === "quote") {
     return brandedEmail({
       heading: "We got your quote request",
       intro: [
@@ -90,7 +102,7 @@ export function visitorEmail(quote: boolean, ticket: string, slot?: string) {
       ? [ticketRow, ["The time you picked, not confirmed yet", slot]]
       : [ticketRow],
     outro: [
-      "On the call we’ll talk about who you want to reach and tell you which service fits, or if neither does.",
+      "On the call we’ll talk about who you want to reach and tell you which plan fits, or if none do.",
       "Didn’t ask for this? You can ignore this email.",
     ],
   });

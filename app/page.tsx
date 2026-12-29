@@ -25,20 +25,17 @@ export default function Page() {
               Done-for-you email for B2B companies
             </p>
             <h1 id="hero-title">
-              <span>We find you new leads.</span> We revive your{" "}
-              <em>old ones.</em>
+              <span>Your team</span> for email <em>outreach.</em>
             </h1>
             <p className={styles.summary}>
-              RadarFlow is a done-for-you email service for companies that sell
-              to other businesses. We find companies that may need you, write to
-              the right person, follow up and answer the routine replies. Pick a
-              bigger plan and we work your old leads too.
+              We reach the right people, follow up for you, and send them your
+              way the moment they’re ready.
             </p>
             <CallSignup
               contactEmail={contact}
               pickTime={
                 <RequestButton look="link" place="Homepage email box">
-                  Pick a time now
+                  Rather talk first? Book a call
                 </RequestButton>
               }
             />
