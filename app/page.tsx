@@ -25,7 +25,7 @@ export default function Page() {
               Done-for-you email for B2B companies
             </p>
             <h1 id="hero-title">
-              <span>Your team</span> for email <em>outreach.</em>
+              <span>Your team for</span> <em>email outreach.</em>
             </h1>
             <p className={styles.summary}>
               We reach the right people, follow up for you, and send them your
