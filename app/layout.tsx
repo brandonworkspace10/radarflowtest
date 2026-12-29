@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import { GoogleTag } from "./google-tag";
 import { definition, siteUrl } from "./site-data";
 import { OrganizationData } from "./structured-data";
 import { VisitSource } from "./visit";
@@ -26,6 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <GoogleTag />
+      </head>
       <body className="antialiased">
         <OrganizationData />
         {children}
