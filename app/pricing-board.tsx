@@ -108,6 +108,13 @@ export function PricingBoard({
     <div className={styles.priceStack}>
       <div className={styles.priceBoard}>
         <div className={styles.planSwitch}>
+          <span
+            aria-hidden
+            className={styles.planGlow}
+            style={{
+              transform: `translateX(calc(${plans.findIndex(({ id }) => id === selected)} * (100% + var(--plan-gap))))`,
+            }}
+          />
           {plans.map((plan) => (
             <button
               aria-pressed={selected === plan.id}
