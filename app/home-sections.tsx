@@ -14,10 +14,10 @@ import shared from "./home-sections.module.css";
 import radar from "./icon.svg";
 import { IndustryWalkthrough } from "./industry-walkthrough";
 import styles from "./landing.module.css";
-import { LeadGrid } from "./lead-grid";
 import parts from "./pages.module.css";
 import { PricingBoard } from "./pricing-board";
 import { RequestButton } from "./request-button";
+import { RippleGrid } from "./ripple-grid";
 import {
   company,
   custom,
@@ -372,7 +372,12 @@ export function OldLeadOffer() {
               <Link href="/old-lead-recovery">See how it works</Link>
             </p>
           </div>
-          <LeadGrid count={100} />
+          <RippleGrid
+            className={styles.leads}
+            columns={20}
+            count={100}
+            rowStep={1.2}
+          />
         </div>
         <PlanList />
       </div>

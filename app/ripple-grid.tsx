@@ -5,15 +5,10 @@ import styles from "./landing.module.css";
 
 type Fill = "full" | "empty" | "filling";
 
-// Matches the columns of .leads in landing.module.css.
-const COLUMNS = 20;
-// A row is this much taller than a column is wide, so the ripple stays round.
-const ROW_STEP = 1.2;
-
-/** How far a profile sits from the first one, and in which direction. */
-function ripple(index: number) {
-  const x = index % COLUMNS;
-  const y = Math.floor(index / COLUMNS) * ROW_STEP;
+/** How far an item sits from the first one, and in which direction. */
+function ripple(index: number, columns: number, rowStep: number) {
+  const x = index % columns;
+  const y = Math.floor(index / columns) * rowStep;
   const distance = Math.hypot(x, y);
   return {
     "--distance": distance.toFixed(2),
@@ -22,8 +17,23 @@ function ripple(index: number) {
   } as CSSProperties;
 }
 
-/** One profile per past lead. They ripple out from the top left on scroll. */
-export function LeadGrid({ count }: { count: number }) {
+/** One item per person. They ripple out from the top left on scroll. */
+export function RippleGrid({
+  className = "",
+  columns,
+  count,
+  replied = 0,
+  rowStep = 1,
+}: {
+  className?: string;
+  /** Must match the columns in the grid’s own styles. */
+  columns: number;
+  count: number;
+  /** How many of the first people are marked as having replied. */
+  replied?: number;
+  /** How much taller a row is than a column is wide, so the ripple stays round. */
+  rowStep?: number;
+}) {
   const grid = useRef<HTMLDivElement>(null);
   const [fill, setFill] = useState<Fill>("full");
 
@@ -54,12 +64,16 @@ export function LeadGrid({ count }: { count: number }) {
   return (
     <div
       aria-hidden="true"
-      className={styles.leads}
+      className={`${styles.ripple} ${className}`}
       data-fill={fill}
       ref={grid}
     >
-      {Array.from({ length: count }, (_, index) => index).map((lead) => (
-        <i key={lead} style={ripple(lead)} />
+      {Array.from({ length: count }, (_, index) => index).map((person) => (
+        <i
+          data-replied={person < replied}
+          key={person}
+          style={ripple(person, columns, rowStep)}
+        />
       ))}
     </div>
   );

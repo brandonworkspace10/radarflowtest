@@ -496,17 +496,17 @@
     center / contain no-repeat;
 }
 
-.leads[data-fill="empty"] i {
+.ripple[data-fill="empty"] i {
   opacity: 0;
 }
 
-.leads[data-fill="filling"] i {
-  animation: ripple-lead 1500ms linear calc(var(--distance) * 90ms) both;
+.ripple[data-fill="filling"] i {
+  animation: ripple-out 1500ms linear calc(var(--distance) * 90ms) both;
 }
 
-/* Each profile rises on the wave, is carried outward, then bobs to rest at its
+/* Each item rises on the wave, is carried outward, then bobs to rest at its
    normal size and place. */
-@keyframes ripple-lead {
+@keyframes ripple-out {
   0% {
     opacity: 0;
     transform: translate(calc(var(--x) * -9px), calc(var(--y) * -9px))

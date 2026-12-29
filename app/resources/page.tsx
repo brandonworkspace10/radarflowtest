@@ -6,6 +6,7 @@ import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
+import { RippleGrid } from "../ripple-grid";
 
 export const metadata: Metadata = {
   title: "Following up with old leads and quotes: guides",
@@ -174,13 +175,7 @@ export default function ResourcesPage() {
             </a>
           </div>
           <figure className={styles.people}>
-            <div aria-hidden="true">
-              {Array.from({ length: 100 }, (_, person) => person).map(
-                (person) => (
-                  <i data-replied={person < 3} key={person} />
-                )
-              )}
-            </div>
+            <RippleGrid columns={10} count={100} replied={3} />
             <figcaption>
               About 3 in every 100 people reply to a cold email
             </figcaption>
