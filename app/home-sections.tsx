@@ -283,6 +283,12 @@ export function WorkSplit() {
                 <li key={task}>{task}</li>
               ))}
             </ul>
+            <p className={styles.fromPrice}>
+              <strong>
+                All of this from ${formatNumber(starter.price)}/mo
+              </strong>{" "}
+              · Starts with a free 15-min call
+            </p>
           </div>
           <div className={styles.you}>
             <h3>You</h3>

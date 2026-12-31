@@ -450,6 +450,19 @@
   letter-spacing: -0.032em;
 }
 
+/* The starting price, under everything it pays for */
+.fromPrice {
+  padding-top: 20px;
+  border-top: 1px solid #bccdeb;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.fromPrice strong {
+  color: var(--deep-blue);
+  font-weight: 680;
+}
+
 .you {
   padding: clamp(22px, 2.6vw, 36px);
   border-radius: 24px;
