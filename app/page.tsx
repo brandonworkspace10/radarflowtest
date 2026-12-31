@@ -26,8 +26,8 @@ export default function Page() {
               <span>Your team for</span> <em>email outreach.</em>
             </h1>
             <p className={styles.summary}>
-              We reach the right people, follow up for you, and send them your
-              way the moment they’re ready.
+              We search for the right people, reach out, and follow up—sending
+              warm replies your way the moment they’re ready.
             </p>
             <CallSignup
               contactEmail={contact}
