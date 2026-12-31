@@ -52,7 +52,7 @@ export function CallSignup({
       </form>
       <p className={styles.trialNote} id="call-terms">
         <Lock aria-hidden size={12} />
-        Free 15-min ICP check — we map who to target first
+        Free 15-min fit check — we map who to target first
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {status === "sent" &&
