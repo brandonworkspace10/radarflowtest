@@ -5,7 +5,6 @@ import { type ReactNode, useActionState, useEffect } from "react";
 import { KnownEmail } from "./demo-form";
 import { NoteForm } from "./note-form";
 import styles from "./page.module.css";
-import { formatNumber, starter } from "./site-data";
 import { submitCall } from "./submit-demo";
 import { countStep, VisitFields } from "./visit";
 
@@ -53,7 +52,7 @@ export function CallSignup({
       </form>
       <p className={styles.trialNote} id="call-terms">
         <Lock aria-hidden size={12} />
-        Managed setups from ${formatNumber(starter.price)}/mo · Free discovery call
+        Free 15-min ICP check — we map who to target first
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {status === "sent" &&
