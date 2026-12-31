@@ -96,8 +96,8 @@ export function Meeting() {
             <span>We find them.</span> You close them.
           </h2>
           <p className={styles.lead}>
-            We find the right people, email them, follow up, and send you the
-            ones ready to talk.
+            We meet, map who to target first, and stay in touch as the replies
+            come in.
           </p>
           <Link className={styles.textLink} href="/how-it-works">
             See how it works

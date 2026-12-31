@@ -73,11 +73,11 @@ export function ClientMeeting() {
 
   return (
     <figure
-      aria-label="Example: RadarFlow handles email while you meet a client"
+      aria-label="Example: RadarFlow’s team meets yours and handles your email"
       className={styles.scene}
     >
       <video
-        aria-label="Business owner meeting a client"
+        aria-label="RadarFlow’s team meeting with a client"
         height={1208}
         loop
         muted
@@ -92,7 +92,7 @@ export function ClientMeeting() {
       </video>
       <div className={styles.meetingLabel}>
         <CalendarDays aria-hidden size={17} />
-        Client meeting
+        Our team and yours
       </div>
       <figcaption className={styles.notice}>
         <div className={styles.noticeHeader}>
