@@ -53,7 +53,7 @@ export function CallSignup({
       </form>
       <p className={styles.trialNote} id="call-terms">
         <Lock aria-hidden size={12} />
-        Plans from ${formatNumber(starter.price)} a month · Calls are free
+        Managed setups from ${formatNumber(starter.price)}/mo · Free discovery call
       </p>
       <p aria-live="polite" className={styles.signupHelp} id="call-status">
         {status === "sent" &&
