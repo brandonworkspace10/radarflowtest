@@ -4,11 +4,11 @@ import { Questions } from "../../home-sections";
 import landing from "../../landing.module.css";
 import styles from "../../pages.module.css";
 import {
-  custom,
   formatNumber,
   growth,
   peopleReached,
   type Question,
+  scale,
   starter,
 } from "../../site-data";
 import { Guide, type GuideFacts, guideMetadata, Source } from "../guide";
@@ -311,7 +311,7 @@ export default function PricingGuidePage() {
       <p>
         Ours costs the least and sends the fewest emails of any plan here that
         gives a number. Our largest plan sends up to{" "}
-        {formatNumber(custom.emails)} a month for ${formatNumber(custom.price)}.
+        {formatNumber(scale.emails)} a month for ${formatNumber(scale.price)}.
         Each email is written for the person’s role and company. If volume is
         what you want, pick one of the others.
       </p>

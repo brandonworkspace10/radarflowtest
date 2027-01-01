@@ -7,11 +7,11 @@ import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
 import {
-  custom,
   emailsPerPerson,
   formatNumber,
   growth,
   recoveryFaq,
+  scale,
   starter,
 } from "../site-data";
 import { ServiceData } from "../structured-data";
@@ -34,11 +34,11 @@ const facts = [
   ["Interested people", "Passed to you, so you take the conversation"],
   [
     "Volume",
-    `Part of your ${formatNumber(growth.emails)} emails a month on Growth, or ${formatNumber(custom.emails)} on Custom`,
+    `Part of your ${formatNumber(growth.emails)} emails a month on Growth, or ${formatNumber(scale.emails)} on Scale`,
   ],
   [
     "Price",
-    `Included in Growth, at ${price} a month, and Custom, at $${formatNumber(custom.price)}`,
+    `Included in Growth, at ${price} a month, and Scale, at $${formatNumber(scale.price)}`,
   ],
 ] as const;
 
@@ -99,7 +99,7 @@ export default function OldLeadRecoveryPage() {
         Send us the people who asked about your work and never bought. We email
         each one up to {emailsPerPerson} times, answer the routine questions and
         pass interested people to you. It’s part of Growth, at {price} a month,
-        and Custom.
+        and Scale.
       </PageIntro>
 
       <section

@@ -8,9 +8,9 @@ import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
 import {
-  custom,
   formatNumber,
   peopleReached,
+  scale,
   serviceFaq,
   starter,
 } from "../site-data";
@@ -42,7 +42,7 @@ const matches = [
 const jobs = [
   {
     title: "New prospects who fit",
-    text: "We find companies that match your description, work out who can approve the purchase and write to that person. On Growth and Custom, your old leads can go in too.",
+    text: "We find companies that match your description, work out who can approve the purchase and write to that person. On Growth and Scale, your old leads can go in too.",
     panel: (
       <ul className={styles.matches}>
         {matches.map(([buyer, company]) => (
@@ -111,19 +111,19 @@ const jobs = [
 const facts = [
   [
     "Price",
-    `${price} to $${formatNumber(custom.price)} a month, depending on the plan`,
+    `${price} to $${formatNumber(scale.price)} a month, depending on the plan`,
   ],
   [
     "Emails",
-    `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)} a month, follow-ups included`,
+    `${formatNumber(starter.emails)} to ${formatNumber(scale.emails)} a month, follow-ups included`,
   ],
   [
     "People",
-    `About ${peopleReached(starter.emails)} to ${peopleReached(custom.emails)} a month, at three emails each`,
+    `About ${peopleReached(starter.emails)} to ${peopleReached(scale.emails)} a month, at three emails each`,
   ],
   [
     "Who we write to",
-    "New prospects we find, plus your old leads on Growth and Custom",
+    "New prospects we find, plus your old leads on Growth and Scale",
   ],
   ["Replies", "Routine questions answered, the rest flagged for you"],
   ["Interested people", "Passed to you, so you take the conversation"],

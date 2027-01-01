@@ -4,7 +4,7 @@ import landing from "../landing.module.css";
 import { PageIntro, PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import { RequestButton } from "../request-button";
-import { custom, formatNumber, starter } from "../site-data";
+import { formatNumber, scale, starter } from "../site-data";
 
 export const metadata: Metadata = {
   title: { absolute: "RadarFlow vs. hiring an SDR, software or an agency" },
@@ -27,7 +27,7 @@ const tasks = [
     "About $80,000 a year in target pay",
     "From about $47 a month, plus your time",
     "From $500 to $3,500 a month, sometimes plus setup",
-    `$${formatNumber(starter.price)} to $${formatNumber(custom.price)} a month`,
+    `$${formatNumber(starter.price)} to $${formatNumber(scale.price)} a month`,
   ],
   [
     "Emails a month",
@@ -35,7 +35,7 @@ const tasks = [
     "Depends on the person",
     "Up to 5,000 on that plan",
     "6,000 or more on published plans",
-    `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)}, depending on the plan`,
+    `${formatNumber(starter.emails)} to ${formatNumber(scale.emails)}, depending on the plan`,
   ],
   [
     "Getting going",
@@ -117,7 +117,7 @@ const wrongChoice = [
   },
   {
     title: "You want volume above all",
-    text: `Our largest plan sends up to ${formatNumber(custom.emails)} emails a month. Several agencies send more for a similar price.`,
+    text: `Our largest plan sends up to ${formatNumber(scale.emails)} emails a month. Several agencies send more for a similar price.`,
   },
   {
     title: "You want calls or ads",

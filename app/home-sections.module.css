@@ -369,6 +369,16 @@
   letter-spacing: -0.02em;
 }
 
+.priceTable .fitRow td {
+  padding-block: 12px;
+}
+
+.priceTable .fitCheck {
+  color: var(--muted-ink);
+  font-size: 14px;
+  font-weight: 550;
+}
+
 .planTrial {
   background: var(--accent-solid);
   color: var(--text-inverse);
@@ -502,6 +512,10 @@
     color: var(--muted-ink);
     font-size: 13px;
     text-align: center;
+  }
+
+  .mobileAction .fitCheck {
+    margin: 10px 0 0;
   }
 
   /* One track, with a single pill that slides under the chosen plan. The

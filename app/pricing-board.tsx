@@ -5,11 +5,11 @@ import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
 import {
-  custom,
   emailsPerPerson,
   formatNumber,
   peopleReached,
   plans,
+  scale,
 } from "./site-data";
 
 type PlanId = (typeof plans)[number]["id"];
@@ -19,6 +19,8 @@ interface Row {
   label: string;
   values: readonly Cell[];
 }
+
+const fitCheck = "Starts with a free 15-min fit check";
 
 const everyPlan = plans.map(() => true as const);
 const withCustomLeads = plans.map(({ customLeads }) => customLeads || null);
@@ -133,11 +135,12 @@ export function PricingBoard({
           <p>Tap a plan to compare.</p>
           <div className={styles.mobileAction}>
             <DemoCta action={demoAction} />
+            <p className={styles.fitCheck}>{fitCheck}</p>
           </div>
         </div>
         <table className={styles.priceTable}>
           <caption className={styles.srOnly}>
-            Starter, Growth, Custom and what each one includes
+            Starter, Growth, Scale and what each one includes
           </caption>
           <thead>
             <tr>
@@ -169,6 +172,12 @@ export function PricingBoard({
                 </th>
               ))}
             </tr>
+            <tr className={styles.fitRow}>
+              <td />
+              <td className={styles.fitCheck} colSpan={plans.length}>
+                {fitCheck}
+              </td>
+            </tr>
           </thead>
           {groups.map((group) => (
             <tbody key={group.name}>
@@ -199,9 +208,9 @@ export function PricingBoard({
       </div>
       <article className={styles.enterpriseBand}>
         <div>
-          <p className={styles.enterpriseKicker}>Need more than Custom?</p>
+          <p className={styles.enterpriseKicker}>Need more than Scale?</p>
           <h2 id="tier-enterprise">Enterprise</h2>
-          <p>More than {formatNumber(custom.emails)} emails a month.</p>
+          <p>More than {formatNumber(scale.emails)} emails a month.</p>
         </div>
         <div className={styles.enterpriseBuy}>
           <p className={styles.planPrice}>Let’s talk</p>

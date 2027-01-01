@@ -20,7 +20,6 @@ import { RequestButton } from "./request-button";
 import { RippleGrid } from "./ripple-grid";
 import {
   company,
-  custom,
   definition,
   emailsPerPerson,
   faq,
@@ -31,6 +30,7 @@ import {
   peopleReached,
   plans,
   type Question,
+  scale,
   starter,
   subpages,
 } from "./site-data";
@@ -44,7 +44,7 @@ const services = [
       ["You give us", "A description of your ideal customer"],
       [
         "You get",
-        `${formatNumber(starter.emails)} to ${formatNumber(custom.emails)} emails a month, routine replies answered`,
+        `${formatNumber(starter.emails)} to ${formatNumber(scale.emails)} emails a month, routine replies answered`,
       ],
       ["Price", `Every plan, from $${formatNumber(starter.price)} a month`],
     ],
@@ -60,7 +60,7 @@ const services = [
       ["You get", "Follow-up as part of your monthly emails"],
       [
         "Price",
-        `Growth and Custom, from $${formatNumber(growth.price)} a month`,
+        `Growth and Scale, from $${formatNumber(growth.price)} a month`,
       ],
     ],
     link: "See old-lead recovery",
@@ -70,7 +70,7 @@ const services = [
 
 const handledByRadarFlow = [
   "Finds new leads and the person who decides",
-  "Follows up with your old leads on Growth and Custom",
+  "Follows up with your old leads on Growth and Scale",
   "Writes and sends the first email",
   "Manages the follow-ups, and stops when they reply",
   "Answers routine questions, and flags the rest for you",
@@ -368,7 +368,7 @@ export function OldLeadOffer() {
               <span>Got old quotes</span> that nobody chased?
             </h2>
             <p className={styles.lead}>
-              Growth and Custom work those too. We write to each person up to{" "}
+              Growth and Scale work those too. We write to each person up to{" "}
               {emailsPerPerson} times, pick up the original conversation and
               answer the routine replies. You see who’s still interested.
             </p>

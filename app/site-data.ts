@@ -46,8 +46,8 @@ export const plans = [
     summary: "Adds custom lead generation and your old leads",
   },
   {
-    id: "custom",
-    name: "Custom",
+    id: "scale",
+    name: "Scale",
     price: 1500,
     perDay: 150,
     emails: 150 * workdays,
@@ -57,7 +57,7 @@ export const plans = [
   },
 ] as const;
 
-export const [starter, growth, custom] = plans;
+export const [starter, growth, scale] = plans;
 
 /** People reached when everyone gets a first email and two follow-ups. */
 export const peopleReached = (emails: number) =>
@@ -67,7 +67,7 @@ const planPrices = plans.map(
   ({ name, price }) => `${name} is $${formatNumber(price)}`
 );
 
-export const pricingAnswer = `${planPrices[0]} a month for up to ${formatNumber(starter.emails)} emails. ${planPrices[1]} for up to ${formatNumber(growth.emails)}, and ${planPrices[2]} for up to ${formatNumber(custom.emails)}. Follow-ups are included in those numbers, and we do the work on every plan.`;
+export const pricingAnswer = `${planPrices[0]} a month for up to ${formatNumber(starter.emails)} emails. ${planPrices[1]} for up to ${formatNumber(growth.emails)}, and ${planPrices[2]} for up to ${formatNumber(scale.emails)}. Follow-ups are included in those numbers, and we do the work on every plan.`;
 
 /** Shorter than pricingAnswer, so search results show all of it. */
 export const pricingDescription = `Three done-for-you email plans: ${plans.map(({ name, price }) => `${name} at $${formatNumber(price)}`).join(", ")} a month. Compare lead sources and emails sent.`;
@@ -132,15 +132,15 @@ const answers = {
   ],
   plans: [
     "What’s the difference between the plans?",
-    `Where the leads come from and how many emails we send. Starter uses public records and sends up to ${starter.perDay} emails a workday. Growth adds custom lead generation and your old leads, and sends up to ${growth.perDay}. Custom has everything in Growth and sends up to ${custom.perDay}.`,
+    `Where the leads come from and how many emails we send. Starter uses public records and sends up to ${starter.perDay} emails a workday. Growth adds custom lead generation and your old leads, and sends up to ${growth.perDay}. Scale has everything in Growth and sends up to ${scale.perDay}.`,
   ],
   sources: [
     "Where do the leads come from?",
-    "Starter uses public records, such as city inspections and violations, to find businesses that may need what you sell. Growth and Custom add custom lead generation, where we look for the kind of customers you describe.",
+    "Starter uses public records, such as city inspections and violations, to find businesses that may need what you sell. Growth and Scale add custom lead generation, where we look for the kind of customers you describe.",
   ],
   list: [
     "Do I need a lead list?",
-    "No. We find new leads on every plan. If you have old quotes or past inquiries, Growth and Custom follow up with those too.",
+    "No. We find new leads on every plan. If you have old quotes or past inquiries, Growth and Scale follow up with those too.",
   ],
   cost: ["How much does it cost?", pricingAnswer],
   guarantee: [
@@ -189,7 +189,7 @@ export const recoveryFaq: readonly Question[] = [
   ],
   [
     "Which plans include it?",
-    `Growth, at $${formatNumber(growth.price)} a month, and Custom, at $${formatNumber(custom.price)} a month. Starter only covers new leads from public records.`,
+    `Growth, at $${formatNumber(growth.price)} a month, and Scale, at $${formatNumber(scale.price)} a month. Starter only covers new leads from public records.`,
   ],
   [
     "Can I use a list I bought?",

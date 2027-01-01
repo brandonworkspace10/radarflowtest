@@ -14,7 +14,7 @@ export const enterpriseVolumes = [
 export const demoVolumes = [
   "Up to 440 (Starter)",
   "441–1,100 (Growth)",
-  "1,101–3,300 (Custom)",
+  "1,101–3,300 (Scale)",
   ...enterpriseVolumes,
 ] as const;
 

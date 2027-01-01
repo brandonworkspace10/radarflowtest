@@ -33,7 +33,7 @@ const steps: readonly Step[] = [
     title: "Build the list",
     text: "Anyone who has opted out before stays off it.",
     newLeads: "We find companies that fit and work out who makes the decision.",
-    oldLeads: "On Growth and Custom, you can send us yours.",
+    oldLeads: "On Growth and Scale, you can send us yours.",
   },
   {
     who: "You",

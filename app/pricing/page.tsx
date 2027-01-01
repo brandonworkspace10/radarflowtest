@@ -5,12 +5,12 @@ import landing from "../landing.module.css";
 import { PageShell } from "../page-shell";
 import styles from "../pages.module.css";
 import {
-  custom,
   emailsPerPerson,
   formatNumber,
   peopleReached,
   pricingDescription,
   pricingFaq,
+  scale,
   starter,
 } from "../site-data";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const volume = [
   {
     title: `${emailsPerPerson} emails to each person`,
-    text: `A first email and two follow-ups. That’s how ${starter.emails} emails on Starter reach about ${peopleReached(starter.emails)} people, and ${formatNumber(custom.emails)} on Custom reach about ${peopleReached(custom.emails)}.`,
+    text: `A first email and two follow-ups. That’s how ${starter.emails} emails on Starter reach about ${peopleReached(starter.emails)} people, and ${formatNumber(scale.emails)} on Scale reach about ${peopleReached(scale.emails)}.`,
   },
   {
     title: "Written for the reader",
@@ -53,7 +53,7 @@ export default function PricingPage() {
           </div>
           <p className={styles.note}>
             Some agencies send 6,000 or more emails a month for the price of
-            Custom. If volume matters most to you, see{" "}
+            Scale. If volume matters most to you, see{" "}
             <Link href="/resources/cold-email-agency-pricing">
               what nine agencies charge
             </Link>{" "}

@@ -41,7 +41,7 @@ const buyers = [
 const [{ oldLead, ...prospect }] = examples;
 
 const samples = [
-  { ...oldLead, kind: "An old lead", part: "Included in Growth and Custom" },
+  { ...oldLead, kind: "An old lead", part: "Included in Growth and Scale" },
   { ...prospect, kind: "A new prospect", part: "Included in every plan" },
 ] as const;
 
@@ -242,8 +242,8 @@ export default function ItServicesPage() {
             <span>Don’t forget</span> the quotes you’ve already sent.
           </h2>
           <p className={landing.lead}>
-            You spent time on every one of those quotes. On Growth and Custom,
-            we ask each person what they decided and pass on anyone who’s still
+            You spent time on every one of those quotes. On Growth and Scale, we
+            ask each person what they decided and pass on anyone who’s still
             interested.
           </p>
           <PlanList />
