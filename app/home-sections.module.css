@@ -480,16 +480,6 @@
   text-align: left;
 }
 
-.priceFoot {
-  max-width: 68ch;
-  margin-inline: auto;
-  color: var(--muted-ink);
-  font-size: 14px;
-  line-height: 1.55;
-  text-align: center;
-  text-wrap: pretty;
-}
-
 @keyframes value-in {
   from {
     opacity: 0;

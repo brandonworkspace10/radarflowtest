@@ -4,13 +4,7 @@ import { Check } from "lucide-react";
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { QuotePicker } from "./demo-form";
 import styles from "./home-sections.module.css";
-import {
-  emailsPerPerson,
-  formatNumber,
-  peopleReached,
-  plans,
-  scale,
-} from "./site-data";
+import { formatNumber, plans, scale } from "./site-data";
 
 type PlanId = (typeof plans)[number]["id"];
 type Cell = string | true | null;
@@ -32,7 +26,7 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
       { label: "Public records", values: everyPlan },
       { label: "Custom lead generation", values: withCustomLeads },
       {
-        label: "Your old leads and past customers",
+        label: "Your data",
         values: withCustomLeads,
       },
     ],
@@ -41,28 +35,15 @@ const groups: readonly { name: string; rows: readonly Row[] }[] = [
     name: "How many",
     rows: [
       {
-        label: "Emails each workday",
-        values: plans.map(({ perDay }) => `Up to ${perDay}`),
-      },
-      {
         label: "Emails a month, follow-ups included",
         values: plans.map(({ emails }) => `Up to ${formatNumber(emails)}`),
       },
-      {
-        label: "People we email a month",
-        values: plans.map(({ emails }) => `About ${peopleReached(emails)}`),
-      },
-      {
-        label: "Follow-ups if they don’t answer",
-        values: plans.map(() => `Up to ${emailsPerPerson - 1} each`),
-      },
-      { label: "Replies", values: plans.map(() => "Unlimited") },
+      { label: "Replies we handle", values: plans.map(() => "Unlimited") },
     ],
   },
   {
     name: "What we handle",
     rows: [
-      { label: "Learning your business first", values: everyPlan },
       { label: "Writing and sending the emails", values: everyPlan },
       { label: "Managing the follow-ups", values: everyPlan },
       { label: "Answering routine questions", values: everyPlan },
@@ -218,10 +199,6 @@ export function PricingBoard({
           <QuotePicker>{quoteAction}</QuotePicker>
         </div>
       </article>
-      <p className={styles.priceFoot}>
-        The number of people assumes 3 emails to each one: a first email and two
-        follow-ups. A month is about 22 workdays.
-      </p>
     </div>
   );
 }
