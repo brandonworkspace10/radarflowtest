@@ -76,8 +76,10 @@
 }
 
 .navLink {
+  --tab-padding: 8px;
+  position: relative;
   gap: 6px;
-  padding: 10px 8px;
+  padding: 10px var(--tab-padding);
   border-radius: 8px;
   color: #656565;
   cursor: pointer;
@@ -91,10 +93,47 @@
   display: none;
 }
 
-.navLink:hover,
+.navLink:hover {
+  color: var(--ink);
+}
+
 .navLink[aria-current] {
-  background: #275df50d;
   color: var(--accent-blue);
+}
+
+/* A blue line fills in from both ends of the word and meets in the middle. */
+.navLink::before,
+.navLink::after {
+  position: absolute;
+  bottom: 5px;
+  width: calc(50% - var(--tab-padding));
+  height: 1.5px;
+  background: var(--accent-blue);
+  content: "";
+  transform: scaleX(0);
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.navLink::before {
+  left: var(--tab-padding);
+  transform-origin: left center;
+}
+
+.navLink::after {
+  right: var(--tab-padding);
+  transform-origin: right center;
+}
+
+.navLink:is(:hover, :focus-visible, [aria-current])::before,
+.navLink:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink::before,
+  .navLink::after {
+    transition: none;
+  }
 }
 
 .navActions {
@@ -659,7 +698,7 @@
 
 @media (min-width: 1366px) {
   .navLink {
-    padding-inline: 12px;
+    --tab-padding: 12px;
   }
 }
 
@@ -710,6 +749,17 @@
     display: flex;
     width: 100%;
     justify-content: space-between;
+  }
+
+  .navLink:hover,
+  .navLink[aria-current] {
+    background: #275df50d;
+    color: var(--accent-blue);
+  }
+
+  .navLink::before,
+  .navLink::after {
+    display: none;
   }
 }
 
