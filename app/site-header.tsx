@@ -8,7 +8,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { HomeLink } from "./home-link";
 import radar from "./icon.svg";
 import styles from "./page.module.css";
-import { pages } from "./site-data";
+import { pages, tabs } from "./site-data";
 
 export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
   const pathname = usePathname();
@@ -77,7 +77,7 @@ export function SiteHeader({ demoAction }: { demoAction: ReactNode }) {
             {pages.map(([label, href]) => (
               <Link
                 aria-current={current(href)}
-                className={styles.navLink}
+                className={`${styles.navLink} ${tabs.includes(href) ? "" : styles.menuOnly}`}
                 href={href}
                 key={href}
                 onClick={() => setMenuOpen(false)}

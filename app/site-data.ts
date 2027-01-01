@@ -86,6 +86,14 @@ export const pages = [
   ["Guides", "/resources"],
 ] as const;
 
+/** The tabs on a computer. The phone menu and the footer list every page. */
+export const tabs: readonly string[] = [
+  "/how-it-works",
+  "/solutions",
+  "/why-radarflow",
+  "/pricing",
+];
+
 /** Pages that sit under one of the menu pages. */
 export const subpages = [
   ["IT services", "/solutions/it-services"],
