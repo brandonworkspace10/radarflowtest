@@ -94,12 +94,9 @@
   display: none;
 }
 
-.navLink:hover {
-  color: var(--ink);
-}
-
+.navLink:hover,
 .navLink[aria-current] {
-  color: var(--accent-blue);
+  color: var(--ink);
 }
 
 /* An orange line fills in from both ends of the word and meets in the middle. */
@@ -227,8 +224,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-orange);
-  box-shadow: 0 0 0 5px #ff7a1a2e;
+  background: var(--accent-blue);
+  box-shadow: 0 0 0 5px #275df51c;
 }
 
 .copy h1 {
