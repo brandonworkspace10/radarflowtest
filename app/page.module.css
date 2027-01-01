@@ -227,8 +227,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-blue);
-  box-shadow: 0 0 0 5px #275df51c;
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 5px #ff7a1a2e;
 }
 
 .copy h1 {
